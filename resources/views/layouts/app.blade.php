@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'P2JAPSI – Layanan Jasa Psikologi | Konsultan Psikologi Bekasi')</title>
+    <meta name="description" content="@yield('meta_description', 'P2JAPSI adalah konsultan dan biro layanan jasa psikologi di Harapan Indah, Bekasi. Layanan psikolog anak, remaja, dewasa, pasangan, pendidikan, industri & organisasi, serta hipnoterapi. #melayani dengan hati dan empati.')">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/P2JAPSI.png') }}">
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:title" content="@yield('title', 'P2JAPSI – Layanan Jasa Psikologi')">
+    <meta property="og:description" content="@yield('meta_description', 'P2JAPSI adalah konsultan dan biro layanan jasa psikologi di Harapan Indah, Bekasi. #melayani dengan hati dan empati.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="P2JAPSI – Layanan Jasa Psikologi">
+    <meta property="og:image" content="@yield('og_image', asset('assets/images/hero-konsultasi.webp'))">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'P2JAPSI – Layanan Jasa Psikologi')">
+    <meta name="twitter:description" content="@yield('meta_description', 'P2JAPSI adalah konsultan dan biro layanan jasa psikologi di Harapan Indah, Bekasi.')">
+    <meta name="twitter:image" content="@yield('og_image', asset('assets/images/hero-konsultasi.webp'))">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Custom P2JAPSI Stylesheet -->
+    <link rel="stylesheet" href="{{ asset('assets/css/p2japsi.css') }}">
+
+    <!-- Organization Schema Markup (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "ProfessionalService",
+        "name": "P2JAPSI – Layanan Jasa Psikologi",
+        "description": "Konsultan dan biro layanan jasa psikologi berlokasi di kawasan Harapan Indah, Bekasi. Menyediakan layanan konsultasi psikologi anak dan remaja, dewasa dan pasangan, psikologi pendidikan, psikologi industri dan organisasi, hipnoterapi, psikoterapi, psikotes, serta kelas pengembangan diri.",
+        "slogan": "P2Japsi #melayani dengan hati dan empati",
+        "url": "{{ url('/') }}",
+        "logo": "{{ asset('assets/P2JAPSI.png') }}",
+        "image": "{{ asset('assets/images/hero-konsultasi.webp') }}",
+        "telephone": "+6281299984321",
+        "founder": {
+            "@@type": "Person",
+            "name": "Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog"
+        },
+        "address": {
+            "@@type": "PostalAddress",
+            "streetAddress": "Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya",
+            "addressLocality": "Kabupaten Bekasi",
+            "addressRegion": "Jawa Barat",
+            "postalCode": "17211",
+            "addressCountry": "ID"
+        },
+        "openingHoursSpecification": [
+            {
+                "@@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "08:00",
+                "closes": "21:00"
+            }
+        ],
+        "sameAs": [
+            "https://www.instagram.com/p2japsi.id/",
+            "https://www.youtube.com/@p2japsichannel",
+            "https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29"
+        ]
+    }
+    </script>
+    @stack('schema')
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+    @include('partials.navbar')
+
+    <main id="main-content">
+        @yield('content')
+    </main>
+
+    @include('partials.footer')
+    @include('partials.floating-whatsapp')
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Custom P2JAPSI Scripts -->
+    <script src="{{ asset('assets/js/p2japsi.js') }}"></script>
+    @stack('scripts')
+</body>
+</html>
