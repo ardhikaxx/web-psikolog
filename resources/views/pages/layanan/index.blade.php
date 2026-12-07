@@ -1,0 +1,231 @@
+@extends('layouts.app')
+
+@section('title', 'Layanan Psikologi Lengkap | P2JAPSI Bekasi')
+@section('meta_description', 'Daftar lengkap layanan P2JAPSI: Konsultasi Psikologi Anak & Remaja, Dewasa & Pasangan, Psikologi Pendidikan, Industri & Organisasi, Hipnoterapi, Psikoterapi, Psikotes, dan Pengembangan Diri.')
+
+@section('content')
+@php
+    $otherServices = [
+        [
+            'title' => 'Konsultasi Psikologi Individu',
+            'desc' => 'Sesi tatap muka maupun konsultasi terjadwal untuk anak, remaja, dan dewasa sesuai tantangan pribadi yang dialami.',
+            'icon' => 'user',
+            'tone' => 'blue',
+        ],
+        [
+            'title' => 'Konsultasi Psikologi Pasangan',
+            'desc' => 'Ruang diskusi netral bagi pasangan untuk memperbaiki komunikasi, menumbuhkan saling pengertian, dan mengurai konflik.',
+            'icon' => 'heart-handshake',
+            'tone' => 'orange',
+        ],
+        [
+            'title' => 'Hipnoterapi',
+            'desc' => 'Pendampingan berbasis relaksasi terfokus untuk membantu mengelola beban emosional dan membangun kebiasaan positif.',
+            'icon' => 'sparkles',
+            'tone' => 'green',
+        ],
+        [
+            'title' => 'Psikoterapi',
+            'desc' => 'Intervensi psikologis profesional yang disesuaikan dengan kondisi dan kebutuhan pemulihan kesehatan mental klien.',
+            'icon' => 'heart-pulse',
+            'tone' => 'blue',
+        ],
+        [
+            'title' => 'Psikotes Lengkap',
+            'desc' => 'Pemeriksaan Inteligensi/IQ, Kesiapan Masuk SD, Minat dan Bakat, Kepribadian, hingga psikotes seleksi karyawan.',
+            'icon' => 'clipboard-check',
+            'tone' => 'orange',
+        ],
+        [
+            'title' => 'Pengembangan Diri &amp; Mahir Alat Tes',
+            'desc' => 'Beragam kelas pengembangan diri untuk individu, komunitas, serta pelatihan Mahir Alat Tes Psikologi bagi kalangan psikologi.',
+            'icon' => 'graduation-cap',
+            'tone' => 'green',
+        ],
+        [
+            'title' => 'Asesmen Center &amp; Head Hunter',
+            'desc' => 'Pemetaan kompetensi, evaluasi potensi kandidat, dan rekrutmen strategis untuk kebutuhan perusahaan dan instansi.',
+            'icon' => 'briefcase',
+            'tone' => 'blue',
+        ],
+        [
+            'title' => 'Psikoedukasi',
+            'desc' => 'Program edukasi kesehatan mental, parenting, dan pengembangan SDM untuk sekolah, komunitas, maupun dunia kerja.',
+            'icon' => 'megaphone',
+            'tone' => 'orange',
+        ],
+    ];
+@endphp
+
+<section class="p2-page-hero">
+    <div class="container">
+        @include('partials.breadcrumb', [
+            'items' => [
+                ['label' => 'Layanan Psikologi'],
+            ],
+        ])
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8 reveal-up">
+                <span class="p2-pill-tag mb-3">Layanan Terpadu P2JAPSI</span>
+                <h1 class="p2-page-title">Solusi Layanan Psikologi untuk Individu, Keluarga, Sekolah, dan Perusahaan</h1>
+                <p class="p2-lead mb-0">
+                    P2JAPSI menghadirkan layanan psikologi yang menyeluruh di kawasan Harapan Indah, Bekasi. Setiap layanan dirancang agar Anda mendapatkan pendampingan yang hangat, objektif, dan berorientasi pada solusi.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end reveal-up">
+                <a href="{{ route('pendaftaran') }}" class="btn-p2-primary">
+                    <span>Jadwalkan Konsultasi</span>
+                    <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Empat Pilar Layanan Utama (Varied Split Editorial Layout) -->
+<section class="p2-section p2-surface-white">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal-up">
+            <div class="col-lg-8">
+                <span class="p2-pill-tag p2-pill-tag--green mb-3">Empat Bidang Layanan Utama</span>
+                <h2 class="p2-section-title">Pilih Kategori Layanan Sesuai Kebutuhan Anda</h2>
+                <p class="mb-0">Pelajari ruang lingkup, manfaat, serta alur konsultasi pada masing-masing bidang layanan P2JAPSI.</p>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column gap-5">
+            <!-- 1. Anak & Remaja -->
+            <article class="p2-card p-4 p-lg-5 reveal-up" style="background: #F8FBFE;">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-5">
+                        <div class="p2-media-thumb rounded-4">
+                            <img src="{{ asset('assets/images/layanan-anak-remaja.webp') }}" alt="Sesi konsultasi psikolog anak dan remaja bersama orang tua" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <span class="p2-pill-tag mb-3">Bidang 01 &middot; Tumbuh Kembang</span>
+                        <h3 class="h2 fw-bold mb-3">Psikolog Anak &amp; Remaja</h3>
+                        <p class="mb-3">
+                            Mendampingi anak dan remaja menghadapi dinamika emosi, perilaku, penyesuaian sosial, tantangan belajar, kepercayaan diri, serta komunikasi dalam keluarga sesuai tahapan perkembangannya.
+                        </p>
+                        <p class="small text-muted mb-4">
+                            Mencakup: Konsultasi Psikologi Anak &middot; Konsultasi Remaja &middot; Asesmen Psikologi &middot; Psikotes &middot; Pendampingan Orang Tua
+                        </p>
+                        <a href="{{ route('layanan.anak-remaja') }}" class="btn-p2-primary">
+                            <span>Pelajari Psikolog Anak &amp; Remaja</span>
+                            <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Dewasa & Pasangan -->
+            <article class="p2-card p-4 p-lg-5 reveal-up" style="background: var(--p2-cream);">
+                <div class="row align-items-center g-4 g-lg-5 flex-lg-row-reverse">
+                    <div class="col-lg-5">
+                        <div class="p2-media-thumb rounded-4">
+                            <img src="{{ asset('assets/images/layanan-dewasa-pasangan.webp') }}" alt="Konsultasi psikologi untuk individu dewasa dan pasangan" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <span class="p2-pill-tag p2-pill-tag--orange mb-3">Bidang 02 &middot; Individu &amp; Relasi</span>
+                        <h3 class="h2 fw-bold mb-3">Psikolog Dewasa &amp; Pasangan</h3>
+                        <p class="mb-3">
+                            Ruang konseling profesional yang tenang untuk membantu individu dewasa mengelola stres, emosi, pengembangan diri, serta membantu pasangan memperkuat komunikasi dan menyelesaikan konflik relasi.
+                        </p>
+                        <p class="small text-muted mb-4">
+                            Mencakup: Konsultasi Individu &middot; Konsultasi Pasangan &middot; Psikoterapi &middot; Hipnoterapi Pendukung
+                        </p>
+                        <a href="{{ route('layanan.dewasa-pasangan') }}" class="btn-p2-warm">
+                            <span>Pelajari Dewasa &amp; Pasangan</span>
+                            <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. Psikologi Pendidikan -->
+            <article class="p2-card p-4 p-lg-5 reveal-up" style="background: #F6FBF2;">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-5">
+                        <div class="p2-media-thumb rounded-4">
+                            <img src="{{ asset('assets/images/layanan-pendidikan.webp') }}" alt="Layanan asesmen dan konsultasi psikologi pendidikan" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <span class="p2-pill-tag p2-pill-tag--green mb-3">Bidang 03 &middot; Akademik &amp; Sekolah</span>
+                        <h3 class="h2 fw-bold mb-3">Psikologi Pendidikan</h3>
+                        <p class="mb-3">
+                            Mendukung orang tua, siswa, mahasiswa, guru, dan institusi sekolah dalam memetakan potensi belajar, kesiapan masuk SD, inteligensi/IQ, minat bakat, dan program pendampingan pendidikan.
+                        </p>
+                        <p class="small text-muted mb-4">
+                            Mencakup: Psikotes Kesiapan Masuk SD &middot; Tes IQ &middot; Minat &amp; Bakat &middot; Konsultasi Pendidikan &middot; Kerja Sama Sekolah
+                        </p>
+                        <a href="{{ route('layanan.pendidikan') }}" class="btn-p2-green">
+                            <span>Pelajari Psikologi Pendidikan</span>
+                            <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. Psikologi Industri & Organisasi -->
+            <article class="p2-card p-4 p-lg-5 reveal-up" style="background: #F8FBFE;">
+                <div class="row align-items-center g-4 g-lg-5 flex-lg-row-reverse">
+                    <div class="col-lg-5">
+                        <div class="p2-media-thumb rounded-4">
+                            <img src="{{ asset('assets/images/layanan-industri-organisasi.webp') }}" alt="Konsultasi psikologi industri dan organisasi bersama tim perusahaan" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <span class="p2-pill-tag mb-3">Bidang 04 &middot; Korporasi &amp; SDM</span>
+                        <h3 class="h2 fw-bold mb-3">Psikologi Industri &amp; Organisasi</h3>
+                        <p class="mb-3">
+                            Mitra strategis bagi perusahaan, HRD, instansi, dan pelaku usaha untuk memperkuat kualitas talenta melalui rekrutmen berbasis asesmen, pemetaan potensi karyawan, dan psikoedukasi kerja.
+                        </p>
+                        <p class="small text-muted mb-4">
+                            Mencakup: Psikotes Karyawan &middot; Asesmen Center &middot; Head Hunter &middot; Asesmen Kompetensi &middot; Psikoedukasi Kerja
+                        </p>
+                        <a href="{{ route('layanan.industri-organisasi') }}" class="btn-p2-primary">
+                            <span>Pelajari Industri &amp; Organisasi</span>
+                            <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Ringkasan Seluruh Daftar Layanan Resmi -->
+<section class="p2-section p2-surface-cream">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal-up">
+            <div class="col-lg-8">
+                <span class="p2-pill-tag p2-pill-tag--orange mb-3">Daftar Lengkap Layanan</span>
+                <h2 class="p2-section-title">Ragam Program &amp; Jasa Psikologi P2JAPSI</h2>
+                <p class="mb-0">Seluruh layanan di bawah ini dapat dikonsultasikan langsung bersama admin kami untuk penjadwalan individu maupun institusi.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @foreach ($otherServices as $item)
+                <div class="col-md-6 col-lg-3 reveal-up">
+                    <div class="p2-card p-4">
+                        <div class="p2-icon-box p2-icon-box--{{ $item['tone'] }}">
+                            <i data-lucide="{{ $item['icon'] }}" width="22" height="22" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="h6 fw-bold mb-2">{!! $item['title'] !!}</h3>
+                        <p class="small mb-0">{{ $item['desc'] }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+@include('partials.cta-banner', [
+    'title' => 'Belum Yakin Layanan Mana yang Paling Sesuai?',
+    'text' => 'Ceritakan kebutuhan Anda secara singkat kepada admin P2JAPSI. Kami siap membantu merekomendasikan layanan yang paling tepat.',
+])
+@endsection
