@@ -105,11 +105,13 @@
             <i data-lucide="chevron-down" class="p2-nav-chevron" width="18" height="18" aria-hidden="true"></i>
         </button>
         <div class="p2-mobile-submenu {{ request()->routeIs('layanan.*') ? 'is-open' : '' }}" id="p2MobileServicesSubmenu">
-            <a href="{{ route('layanan.index') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.index') ? 'is-active' : '' }}">Semua Layanan Psikologi</a>
-            <a href="{{ route('layanan.anak-remaja') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.anak-remaja') ? 'is-active' : '' }}">Psikolog Anak &amp; Remaja</a>
-            <a href="{{ route('layanan.dewasa-pasangan') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.dewasa-pasangan') ? 'is-active' : '' }}">Psikolog Dewasa &amp; Pasangan</a>
-            <a href="{{ route('layanan.pendidikan') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.pendidikan') ? 'is-active' : '' }}">Psikologi Pendidikan</a>
-            <a href="{{ route('layanan.industri-organisasi') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.industri-organisasi') ? 'is-active' : '' }}">Psikologi Industri &amp; Organisasi</a>
+            <div class="p2-mobile-submenu-inner">
+                <a href="{{ route('layanan.index') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.index') ? 'is-active' : '' }}">Semua Layanan Psikologi</a>
+                <a href="{{ route('layanan.anak-remaja') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.anak-remaja') ? 'is-active' : '' }}">Psikolog Anak &amp; Remaja</a>
+                <a href="{{ route('layanan.dewasa-pasangan') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.dewasa-pasangan') ? 'is-active' : '' }}">Psikolog Dewasa &amp; Pasangan</a>
+                <a href="{{ route('layanan.pendidikan') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.pendidikan') ? 'is-active' : '' }}">Psikologi Pendidikan</a>
+                <a href="{{ route('layanan.industri-organisasi') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.industri-organisasi') ? 'is-active' : '' }}">Psikologi Industri &amp; Organisasi</a>
+            </div>
         </div>
 
         <a href="{{ route('pendaftaran') }}" class="p2-mobile-link {{ request()->routeIs('pendaftaran') ? 'is-active' : '' }}">Informasi &amp; Pendaftaran</a>
