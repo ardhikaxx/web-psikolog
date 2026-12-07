@@ -161,7 +161,9 @@
         }
 
         if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-            revealEls.forEach((el) => el.classList.add('is-visible'));
+            revealEls.forEach((el) => {
+                el.classList.add('is-visible', 'is-revealed');
+            });
             return;
         }
 
@@ -171,8 +173,12 @@
             (entries, obs) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
+                        const target = entry.target;
+                        target.classList.add('is-visible');
+                        setTimeout(() => {
+                            target.classList.add('is-revealed');
+                        }, 650);
+                        obs.unobserve(target);
                     }
                 });
             },
