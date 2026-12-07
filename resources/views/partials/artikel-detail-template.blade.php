@@ -46,14 +46,14 @@
 @section('content')
 <section class="p2-page-hero">
     <div class="container">
-        @include('partials.breadcrumb', [
-            'items' => [
-                ['label' => 'Artikel', 'url' => route('artikel.index')],
-                ['label' => $article['title']],
-            ],
-        ])
         <div class="row justify-content-center">
             <div class="col-lg-9 reveal-up">
+                @include('partials.breadcrumb', [
+                    'items' => [
+                        ['label' => 'Artikel', 'url' => route('artikel.index')],
+                        ['label' => $article['title']],
+                    ],
+                ])
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
                     <span class="p2-pill-tag p2-pill-tag--{{ $article['tone'] }}">{{ $article['category'] }}</span>
                     <span class="small text-muted d-inline-flex align-items-center gap-1">
