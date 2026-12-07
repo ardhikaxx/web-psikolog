@@ -191,7 +191,7 @@ a:hover {
 }
 
 .p2-brand-logo {
-    height: 46px;
+    height: 54px;
     width: auto;
     display: block;
     object-fit: contain;
@@ -396,7 +396,7 @@ a:hover {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.28s var(--p2-ease), border-color 0.28s var(--p2-ease), color 0.28s var(--p2-ease), transform 0.28s var(--p2-ease);
+    transition: background-color 0.28s var(--p2-ease), border-color 0.28s var(--p2-ease), color 0.28s var(--p2-ease), transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .p2-mobile-toggle:hover {
@@ -405,35 +405,44 @@ a:hover {
     color: var(--p2-blue-dark);
 }
 
-/* Mobile Floating Drawer */
+.p2-mobile-toggle:active {
+    transform: scale(0.92);
+}
+
+/* Mobile Floating Drawer (Smooth Gentle Spring / Boing) */
 .p2-mobile-drawer {
-    pointer-events: auto;
+    pointer-events: none;
     max-width: 1320px;
     margin: 10px auto 0;
-    background: var(--p2-white);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--p2-border);
     border-radius: 24px;
     box-shadow: var(--p2-shadow-md);
     padding: 14px;
     max-height: calc(100vh - 96px);
     overflow-y: auto;
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: top right;
+    transform: translate3d(0, -14px, 0) scale(0.95);
+    will-change: transform, opacity;
+    transition:
+        opacity 0.24s ease,
+        transform 0.26s var(--p2-ease),
+        visibility 0s linear 0.26s;
 }
 
 .p2-mobile-drawer.is-open {
-    display: block;
-    animation: p2DrawerIn 0.24s var(--p2-ease);
-}
-
-@keyframes p2DrawerIn {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        opacity 0.28s ease-out,
+        transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
+        visibility 0s linear 0s;
 }
 
 .p2-mobile-link {
@@ -451,7 +460,7 @@ a:hover {
     border: 0;
     background: transparent;
     text-align: left;
-    transition: background-color 0.25s var(--p2-ease), color 0.25s var(--p2-ease);
+    transition: background-color 0.25s var(--p2-ease), color 0.25s var(--p2-ease), transform 0.25s var(--p2-ease);
 }
 
 .p2-mobile-link:hover,
@@ -461,14 +470,27 @@ a:hover {
 }
 
 .p2-mobile-submenu {
-    padding: 4px 0 6px 14px;
-    margin: 4px 0 8px 12px;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin: 0 0 0 12px;
+    padding-left: 14px;
     border-left: 2px solid var(--p2-blue-soft);
-    display: none;
+    transition:
+        grid-template-rows 0.38s cubic-bezier(0.34, 1.32, 0.64, 1),
+        opacity 0.26s ease,
+        margin 0.32s var(--p2-ease);
+}
+
+.p2-mobile-submenu-inner {
+    overflow: hidden;
+    min-height: 0;
 }
 
 .p2-mobile-submenu.is-open {
-    display: block;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin: 4px 0 8px 12px;
 }
 
 .p2-mobile-sublink {
@@ -1740,11 +1762,11 @@ a:hover {
 /* Responsive Adjustments */
 @media (max-width: 1199.98px) {
     .p2-navbar-capsule {
-        padding: 7px 10px 7px 16px;
+        padding: 7px 10px 7px 18px;
     }
 
     .p2-brand-logo {
-        height: 40px;
+        height: 46px;
     }
 
     .p2-hero-badge-card {
@@ -1802,7 +1824,11 @@ a:hover {
     .p2-floating-wa {
         right: 16px;
         bottom: 16px;
-        padding: 12px 16px;
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        gap: 0;
+        justify-content: center;
     }
 
     .p2-floating-wa-text {
@@ -1810,19 +1836,15 @@ a:hover {
     }
 
     .p2-back-to-top {
-        right: 16px;
-        bottom: 74px;
+        right: 19px;
+        bottom: 76px;
     }
 }
 
-/* Respect Reduced Motion for scroll/entrance motion while keeping gentle hover fades smooth */
+/* Respect Reduced Motion for scroll/entrance motion while keeping gentle hover & click transitions smooth */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-
-    .p2-mobile-drawer.is-open {
-        animation: none !important;
     }
 
     .js-anim-ready .reveal-up,
