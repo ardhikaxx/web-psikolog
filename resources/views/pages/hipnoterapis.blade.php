@@ -172,38 +172,40 @@
             </div>
 
             <div class="col-lg-5 reveal-up">
-                <div class="p2-card mb-4">
-                    <span class="p2-pill-tag p2-pill-tag--green mb-3">Persiapan Sesi</span>
-                    <h3 class="h4 fw-bold mb-3">Yang Perlu Dipersiapkan Sebelum Sesi</h3>
-                    <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
-                        <li class="d-flex align-items-start gap-2">
-                            <i data-lucide="check-circle-2" width="18" height="18" class="text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
-                            <span>Kenakan pakaian yang rapi namun nyaman agar tubuh mudah rileks saat duduk.</span>
-                        </li>
-                        <li class="d-flex align-items-start gap-2">
-                            <i data-lucide="check-circle-2" width="18" height="18" class="text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
-                            <span>Datang dalam kondisi cukup istirahat serta tidak sedang terburu-buru.</span>
-                        </li>
-                        <li class="d-flex align-items-start gap-2">
-                            <i data-lucide="check-circle-2" width="18" height="18" class="text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
-                            <span>Siapkan gambaran hal atau kebiasaan yang ingin Anda diskusikan dalam konsultasi awal.</span>
-                        </li>
-                        <li class="d-flex align-items-start gap-2">
-                            <i data-lucide="check-circle-2" width="18" height="18" class="text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
-                            <span>Lakukan konfirmasi janji temu terlebih dahulu melalui admin resmi P2JAPSI.</span>
-                        </li>
-                    </ul>
-                </div>
+                <div class="d-flex flex-column gap-4">
+                    <div class="p2-card">
+                        <span class="p2-pill-tag p2-pill-tag--green mb-3">Persiapan Sesi</span>
+                        <h3 class="h4 fw-bold mb-3">Yang Perlu Dipersiapkan Sebelum Sesi</h3>
+                        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check-circle-2" width="18" height="18" class="text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Kenakan pakaian yang rapi namun nyaman agar tubuh mudah rileks saat duduk.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check-circle-2" width="18" height="18" class="text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Datang dalam kondisi cukup istirahat serta tidak sedang terburu-buru.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check-circle-2" width="18" height="18" class="text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Siapkan gambaran hal atau kebiasaan yang ingin Anda diskusikan dalam konsultasi awal.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check-circle-2" width="18" height="18" class="text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Lakukan konfirmasi janji temu terlebih dahulu melalui admin resmi P2JAPSI.</span>
+                            </li>
+                        </ul>
+                    </div>
 
-                <!-- Informasi Layanan Hipnoterapis Umum (Tanpa Klaim Profil/Sertifikasi Fiktif) -->
-                <div class="p2-card p2-placeholder-dashed">
-                    <h3 class="h5 fw-bold mb-2">Informasi Tim Hipnoterapis P2JAPSI</h3>
-                    <p class="small mb-3">
-                        Layanan hipnoterapi P2JAPSI ditangani oleh tenaga profesional berpengalaman di bawah naungan biro P2JAPSI Bekasi. Profil lengkap individu beserta rincian jadwal praktik masing-masing hipnoterapis akan ditampilkan di bagian ini setelah data resmi diperbarui.
-                    </p>
-                    <a href="{{ route('pendaftaran') }}" class="btn-p2-outline w-100">
-                        <span>Tanyakan Jadwal Hipnoterapis</span>
-                    </a>
+                    <!-- Informasi Layanan Hipnoterapis Umum (Tanpa Klaim Profil/Sertifikasi Fiktif) -->
+                    <div class="p2-card p2-placeholder-dashed">
+                        <h3 class="h5 fw-bold mb-2">Informasi Tim Hipnoterapis P2JAPSI</h3>
+                        <p class="small mb-3">
+                            Layanan hipnoterapi P2JAPSI ditangani oleh tenaga profesional berpengalaman di bawah naungan biro P2JAPSI Bekasi. Profil lengkap individu beserta rincian jadwal praktik masing-masing hipnoterapis akan ditampilkan di bagian ini setelah data resmi diperbarui.
+                        </p>
+                        <a href="{{ route('pendaftaran') }}" class="btn-p2-outline w-100">
+                            <span>Tanyakan Jadwal Hipnoterapis</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
