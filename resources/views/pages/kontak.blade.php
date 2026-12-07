@@ -1,0 +1,164 @@
+@extends('layouts.app')
+
+@section('title', 'Kontak Kami & Lokasi P2JAPSI Bekasi | P2JAPSI – Layanan Jasa Psikologi')
+@section('meta_description', 'Hubungi P2JAPSI Bekasi melalui telepon 081299984321, WhatsApp 081901122321, atau kunjungi lokasi kami di Jl. Taman Heliconia No.92 Blk HN5, Harapan Indah / Tarumajaya, Bekasi.')
+
+@section('content')
+<section class="p2-page-hero">
+    <div class="container">
+        @include('partials.breadcrumb', [
+            'items' => [
+                ['label' => 'Kontak Kami'],
+            ],
+        ])
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8 reveal-up">
+                <span class="p2-pill-tag mb-3">Hubungi P2JAPSI</span>
+                <h1 class="p2-page-title">Kontak Kami &amp; Informasi Lokasi</h1>
+                <p class="p2-lead mb-0">
+                    Kami senang mendengar dari Anda. Hubungi admin P2JAPSI untuk pertanyaan layanan, penjadwalan konsultasi, maupun kerja sama sekolah dan perusahaan.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Info Kontak Utama -->
+<section class="p2-section p2-surface-white">
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-3 reveal-up">
+                <div class="p2-card p2-card--hover d-flex flex-column">
+                    <div class="p2-icon-box p2-icon-box--blue">
+                        <i data-lucide="phone" width="24" height="24" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-1">Nomor Telepon</h2>
+                    <p class="small mb-3">Layanan panggilan langsung pada jam operasional kantor.</p>
+                    <div class="mt-auto">
+                        <a href="tel:+6281299984321" class="btn-p2-outline w-100 tabular-nums">
+                            <i data-lucide="phone-call" width="17" height="17" aria-hidden="true"></i>
+                            <span>081299984321</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal-up">
+                <div class="p2-card p2-card--hover d-flex flex-column">
+                    <div class="p2-icon-box p2-icon-box--green">
+                        <i data-lucide="message-circle" width="24" height="24" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-1">WhatsApp Resmi</h2>
+                    <p class="small mb-3">Respon cepat untuk pendaftaran dan informasi jadwal konsultasi.</p>
+                    <div class="mt-auto">
+                        <a href="https://wa.me/6281901122321" target="_blank" rel="noopener noreferrer" class="btn-p2-green w-100 tabular-nums">
+                            <i data-lucide="message-circle" width="17" height="17" aria-hidden="true"></i>
+                            <span>081901122321</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal-up">
+                <div class="p2-card p2-card--hover d-flex flex-column">
+                    <div class="p2-icon-box p2-icon-box--orange">
+                        <i data-lucide="clock" width="24" height="24" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-1">Jam Pelayanan</h2>
+                    <p class="small mb-2 text-dark fw-semibold">Senin – Jumat: 08.00 – 21.00 WIB</p>
+                    <p class="small mb-0">Minggu: Dengan perjanjian terlebih dahulu.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal-up">
+                <div class="p2-card p2-card--hover d-flex flex-column">
+                    <div class="p2-icon-box p2-icon-box--blue">
+                        <i data-lucide="share-2" width="24" height="24" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="h5 fw-bold mb-2">Media Sosial Resmi</h2>
+                    <p class="small mb-3">Ikuti edukasi psikologi dan kabar kegiatan P2JAPSI.</p>
+                    <div class="d-flex flex-column gap-2 mt-auto">
+                        <a href="https://www.instagram.com/p2japsi.id/" target="_blank" rel="noopener noreferrer" class="btn-p2-outline py-2 px-3" style="font-size: 0.85rem;">
+                            <i data-lucide="instagram" width="16" height="16" aria-hidden="true"></i>
+                            <span>@p2japsi.id</span>
+                        </a>
+                        <a href="https://www.youtube.com/@p2japsichannel" target="_blank" rel="noopener noreferrer" class="btn-p2-outline py-2 px-3" style="font-size: 0.85rem;">
+                            <i data-lucide="youtube" width="16" height="16" aria-hidden="true"></i>
+                            <span>YouTube @p2japsichannel</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alamat, Google Maps & Form Kontak Frontend -->
+        <div class="row g-5">
+            <div class="col-lg-6 reveal-up">
+                <div class="p2-card p-4 p-lg-5 h-100">
+                    <span class="p2-pill-tag p2-pill-tag--green mb-3">Lokasi Praktik Bekasi</span>
+                    <h2 class="h3 fw-bold mb-3">Alamat Lengkap P2JAPSI</h2>
+                    <p class="text-dark mb-4">
+                        Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211
+                    </p>
+
+                    <div class="p2-map-frame mb-4">
+                        <iframe
+                            title="Peta Lokasi P2JAPSI Bekasi"
+                            src="https://maps.google.com/maps?q=Jl.%20Taman%20Heliconia%20No.92%20Blk%20HN5%2C%20Pusaka%20Rakyat%2C%20Tarumajaya%2C%20Bekasi%2017211&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen></iframe>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29" target="_blank" rel="noopener noreferrer" class="btn-p2-primary w-100">
+                        <i data-lucide="navigation" width="18" height="18" aria-hidden="true"></i>
+                        <span>Petunjuk Arah via Google Maps</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 reveal-up">
+                <div class="p2-card p-4 p-lg-5 h-100" style="background-color: var(--p2-cream);">
+                    <span class="p2-pill-tag p2-pill-tag--orange mb-3">Kirim Pesan</span>
+                    <h2 class="h3 fw-bold mb-2">Formulir Kontak P2JAPSI</h2>
+                    <p class="mb-4">
+                        Ajukan pertanyaan mengenai layanan, kerja sama sekolah, program perusahaan, atau jadwal konsultasi. Pesan Anda akan diteruskan langsung melalui WhatsApp resmi P2JAPSI tanpa menyimpan data di website.
+                    </p>
+
+                    <form id="p2ContactForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="contactNama" class="p2-form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control p2-form-control" id="contactNama" placeholder="Nama Anda" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contactTelepon" class="p2-form-label">Nomor Telepon / WA <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control p2-form-control" id="contactTelepon" placeholder="0812xxxxxxxx" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contactEmail" class="p2-form-label">Email (Opsional)</label>
+                                <input type="email" class="form-control p2-form-control" id="contactEmail" placeholder="nama@email.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contactSubjek" class="p2-form-label">Subjek <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control p2-form-control" id="contactSubjek" placeholder="Contoh: Informasi Psikotes / Kerja Sama" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="contactPesan" class="p2-form-label">Isi Pesan <span class="text-danger">*</span></label>
+                                <textarea class="form-control p2-form-control" id="contactPesan" rows="5" placeholder="Tuliskan pertanyaan atau kebutuhan Anda..." required></textarea>
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn-p2-primary w-100">
+                                    <i data-lucide="message-circle" width="18" height="18" aria-hidden="true"></i>
+                                    <span>Teruskan Pesan ke WhatsApp P2JAPSI</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div data-form-alert class="d-none" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@endsection
