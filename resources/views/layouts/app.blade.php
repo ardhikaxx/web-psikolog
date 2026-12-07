@@ -6,7 +6,9 @@
     <title>@yield('title', 'P2JAPSI – Layanan Jasa Psikologi | Konsultan Psikologi Bekasi')</title>
     <meta name="description" content="@yield('meta_description', 'P2JAPSI adalah konsultan dan biro layanan jasa psikologi di Harapan Indah, Bekasi. Layanan psikolog anak, remaja, dewasa, pasangan, pendidikan, industri & organisasi, serta hipnoterapi. #melayani dengan hati dan empati.')">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="icon" type="image/png" href="{{ asset('assets/P2JAPSI.png') }}">
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('assets/favicon-p2japsi.png') }}">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/favicon-p2japsi.png') }}">
 
     <!-- Open Graph -->
     <meta property="og:locale" content="id_ID">
