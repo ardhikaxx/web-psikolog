@@ -113,6 +113,12 @@
 
 <!-- 1. Hero Section (Two-Side Organic Split Layout) -->
 <section class="p2-hero">
+    {{-- Delicate left-side orbital curves to balance right visual --}}
+    <svg class="p2-hero-left-orbit d-none d-lg-block" viewBox="0 0 720 640" fill="none" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+        <circle cx="95" cy="520" r="250" stroke="rgba(30, 127, 195, 0.12)" stroke-width="1.4"/>
+        <ellipse cx="165" cy="230" rx="290" ry="150" transform="rotate(-18 165 230)" stroke="rgba(124, 193, 66, 0.18)" stroke-width="1.3"/>
+    </svg>
+
     {{-- SVG clipPath for organic sweeping curved left border on desktop --}}
     <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
         <defs>
@@ -142,8 +148,9 @@
                     <p class="p2-lead mb-4">
                         P2JAPSI hadir di kawasan Harapan Indah, Bekasi sebagai ruang konsultasi psikologi yang hangat dan terpercaya untuk anak, remaja, dewasa, pasangan, sekolah, dan perusahaan.
                     </p>
+
                     <div class="d-flex flex-wrap align-items-center gap-4">
-                        <a href="{{ route('pendaftaran') }}" class="btn-p2-primary">
+                        <a href="{{ route('pendaftaran') }}" class="btn-p2-warm">
                             <span>Konsultasikan Sekarang</span>
                             <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
                         </a>
@@ -156,22 +163,22 @@
                     </div>
 
                     <div class="p2-hero-meta-strip">
-                        <div class="p2-hero-meta-item">
+                        <div class="p2-hero-meta-card">
                             <span class="p2-hero-meta-icon" aria-hidden="true">
                                 <i data-lucide="clock" width="17" height="17"></i>
                             </span>
                             <div class="small">
                                 <div class="fw-bold text-dark">Senin–Jumat, 08.00–21.00 WIB</div>
-                                <div class="text-muted" style="font-size: 0.8rem;">Minggu dengan perjanjian</div>
+                                <div class="text-muted" style="font-size: 0.78rem;">Minggu dengan perjanjian</div>
                             </div>
                         </div>
-                        <div class="p2-hero-meta-item">
+                        <div class="p2-hero-meta-card">
                             <span class="p2-hero-meta-icon" aria-hidden="true">
                                 <i data-lucide="shield-check" width="17" height="17"></i>
                             </span>
                             <div class="small">
                                 <div class="fw-bold text-dark">Psikolog &amp; Hipnoterapis</div>
-                                <div class="text-muted" style="font-size: 0.8rem;">Harapan Indah, Kota Bekasi</div>
+                                <div class="text-muted" style="font-size: 0.78rem;">Harapan Indah, Kota Bekasi</div>
                             </div>
                         </div>
                     </div>
