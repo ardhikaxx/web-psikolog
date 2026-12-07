@@ -10,6 +10,7 @@
             'number' => 5,
             'suffix' => '+',
             'label' => 'Partner Sekolah',
+            'sub' => 'Asesmen &amp; Psikoedukasi Sekolah',
             'icon' => 'school',
             'tone' => 'blue',
         ],
@@ -17,6 +18,7 @@
             'number' => 20,
             'suffix' => '+',
             'label' => 'Partner Perusahaan',
+            'sub' => 'Rekrutmen &amp; Pengembangan SDM',
             'icon' => 'building-2',
             'tone' => 'green',
         ],
@@ -24,6 +26,7 @@
             'number' => 1079,
             'suffix' => '+',
             'label' => 'Klien yang Ditangani',
+            'sub' => 'Individu, Anak, Remaja &amp; Pasangan',
             'icon' => 'users',
             'tone' => 'orange',
         ],
@@ -108,72 +111,162 @@
     ];
 @endphp
 
-<!-- 1. Hero Section -->
+<!-- 1. Hero Section (Two-Side Organic Split Layout) -->
 <section class="p2-hero">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6 reveal-up">
-                <span class="p2-pill-tag mb-3">
-                    <i data-lucide="map-pin" width="15" height="15" aria-hidden="true"></i>
-                    <span>Konsultan &amp; Biro Layanan Jasa Psikologi Bekasi</span>
-                </span>
-                <h1 class="p2-hero-title">
-                    Temukan Ketenangan, Pahami Diri, dan Tumbuh Menjadi Lebih Baik
-                </h1>
-                <p class="p2-lead mb-4">
-                    P2JAPSI hadir di kawasan Harapan Indah, Bekasi sebagai ruang konsultasi psikologi yang hangat dan terpercaya. Bersama psikolog dan hipnoterapis terbaik, kami mendampingi anak, remaja, dewasa, pasangan, sekolah, dan perusahaan — melayani dengan hati dan empati.
-                </p>
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="{{ route('pendaftaran') }}" class="btn-p2-primary">
-                        <span>Konsultasikan Sekarang</span>
-                        <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
-                    </a>
-                    <a href="{{ route('layanan.index') }}" class="btn-p2-outline">
-                        <span>Kenali Layanan Kami</span>
-                        <i data-lucide="compass" width="18" height="18" aria-hidden="true"></i>
-                    </a>
-                </div>
-                <p class="small text-muted mt-4 mb-0">
-                    <strong class="text-dark">Jadwal Layanan:</strong> Senin–Jumat 08.00–21.00 WIB &middot; Minggu dengan perjanjian
-                </p>
-            </div>
+    {{-- SVG clipPath for organic sweeping curved left border on desktop --}}
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+        <defs>
+            <clipPath id="p2HeroOrganicCurve" clipPathUnits="objectBoundingBox">
+                <path d="M 0.34,0 L 1,0 L 1,1 L 0.14,1 C 0.04,1 0,0.92 0,0.79 L 0,0.39 C 0,0.22 0.07,0.14 0.17,0.13 C 0.26,0.12 0.30,0.06 0.34,0 Z" />
+            </clipPath>
+        </defs>
+    </svg>
 
-            <div class="col-lg-6 reveal-fade">
-                <div class="p2-hero-media">
-                    <div class="p2-hero-photo-frame">
-                        <img
-                            src="{{ asset('assets/images/hero-konsultasi.webp') }}"
-                            alt="Suasana konsultasi psikologi yang hangat dan nyaman bersama psikolog di ruang konseling"
-                            width="1200"
-                            height="900">
+    <div class="p2-hero-split">
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6 p2-hero-top-pad reveal-up">
+                    <span class="p2-pill-tag mb-3">
+                        <i data-lucide="map-pin" width="15" height="15" aria-hidden="true"></i>
+                        <span>Konsultan &amp; Biro Layanan Jasa Psikologi Bekasi</span>
+                    </span>
+                    <h1 class="p2-hero-title">
+                        Temukan Ketenangan, Pahami Diri, dan Tumbuh
+                        <span class="p2-hero-accent">
+                            Menjadi Lebih Baik
+                            <svg class="p2-hero-swoosh" viewBox="0 0 240 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M3 11.5C68 3.5 162 2.5 237 9.5" stroke="#7CC142" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="p2-lead mb-4">
+                        P2JAPSI hadir di kawasan Harapan Indah, Bekasi sebagai ruang konsultasi psikologi yang hangat dan terpercaya untuk anak, remaja, dewasa, pasangan, sekolah, dan perusahaan.
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-4">
+                        <a href="{{ route('pendaftaran') }}" class="btn-p2-primary">
+                            <span>Konsultasikan Sekarang</span>
+                            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+                        </a>
+                        <a href="{{ route('layanan.index') }}" class="p2-hero-circle-cta">
+                            <span class="p2-hero-circle-icon" aria-hidden="true">
+                                <i data-lucide="compass" width="20" height="20"></i>
+                            </span>
+                            <span>Kenali Layanan<br>Kami</span>
+                        </a>
                     </div>
-                    <div class="p2-hero-badge-card">
-                        <div class="p2-stat-icon" style="background-color: var(--p2-green-soft); color: var(--p2-green-dark);">
-                            <i data-lucide="heart-handshake" width="24" height="24" aria-hidden="true"></i>
+
+                    <div class="p2-hero-meta-strip">
+                        <div class="p2-hero-meta-item">
+                            <span class="p2-hero-meta-icon" aria-hidden="true">
+                                <i data-lucide="clock" width="17" height="17"></i>
+                            </span>
+                            <div class="small">
+                                <div class="fw-bold text-dark">Senin–Jumat, 08.00–21.00 WIB</div>
+                                <div class="text-muted" style="font-size: 0.8rem;">Minggu dengan perjanjian</div>
+                            </div>
                         </div>
-                        <div>
-                            <div class="font-display fw-bold small text-dark">P2Japsi #melayani dengan hati dan empati</div>
-                            <div class="text-muted" style="font-size: 0.78rem;">Layanan Psikologi Terbaik dengan Psikolog &amp; Hipnoterapis Terbaik</div>
+                        <div class="p2-hero-meta-item">
+                            <span class="p2-hero-meta-icon" aria-hidden="true">
+                                <i data-lucide="shield-check" width="17" height="17"></i>
+                            </span>
+                            <div class="small">
+                                <div class="fw-bold text-dark">Psikolog &amp; Hipnoterapis</div>
+                                <div class="text-muted" style="font-size: 0.8rem;">Harapan Indah, Kota Bekasi</div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Right Side Organic Curved Visual Panel -->
+        <div class="container d-lg-none">
+            <div class="p2-hero-visual-panel">
+                <img
+                    src="{{ asset('assets/images/hero-konsultasi.webp') }}"
+                    alt="Suasana konsultasi psikologi yang hangat dan nyaman bersama psikolog di ruang konseling"
+                    class="p2-hero-visual-img"
+                    width="1200"
+                    height="900">
+                <div class="p2-hero-visual-scrim"></div>
+                <a href="{{ route('layanan.index') }}" class="p2-hero-glass-card p2-hero-card-empathy-mobile">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="p2-stat-icon" style="width: 30px; height: 30px; border-radius: 9px; background-color: var(--p2-green-soft); color: var(--p2-green-dark);">
+                                <i data-lucide="heart-handshake" width="16" height="16" aria-hidden="true"></i>
+                            </span>
+                            <span class="font-display fw-bold text-dark lh-sm" style="font-size: 0.85rem;">Melayani dengan Empati</span>
+                        </div>
+                        <i data-lucide="arrow-right" width="15" height="15" class="text-muted flex-shrink-0" aria-hidden="true"></i>
+                    </div>
+                    <p class="mb-0 text-muted" style="font-size: 0.76rem; line-height: 1.4;">
+                        Layanan Psikologi Terbaik dengan Psikolog dan Hipnoterapis Terbaik.
+                    </p>
+                </a>
+            </div>
+        </div>
+
+        <div class="p2-hero-visual-panel d-none d-lg-block">
+            <img
+                src="{{ asset('assets/images/hero-konsultasi.webp') }}"
+                alt="Suasana konsultasi psikologi yang hangat dan nyaman bersama psikolog di ruang konseling"
+                class="p2-hero-visual-img"
+                width="1200"
+                height="900">
+            <div class="p2-hero-visual-scrim"></div>
+
+            <!-- Delicate orbital lines matching reference -->
+            <svg class="p2-hero-orbit" viewBox="0 0 800 620" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <ellipse cx="420" cy="310" rx="340" ry="155" transform="rotate(-22 420 310)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <circle cx="530" cy="180" r="190" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+            </svg>
+
+            <!-- Bottom floating glass card -->
+            <div class="p2-hero-bottom-dock">
+                <a href="{{ route('layanan.index') }}" class="p2-hero-glass-card p2-hero-card-empathy">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="p2-stat-icon" style="width: 34px; height: 34px; border-radius: 10px; background-color: var(--p2-green-soft); color: var(--p2-green-dark);">
+                                <i data-lucide="heart-handshake" width="18" height="18" aria-hidden="true"></i>
+                            </span>
+                            <span class="font-display fw-bold small text-dark lh-sm">Melayani dengan Empati</span>
+                        </div>
+                        <i data-lucide="arrow-right" width="16" height="16" class="text-muted flex-shrink-0" aria-hidden="true"></i>
+                    </div>
+                    <p class="mb-0 text-muted" style="font-size: 0.78rem; line-height: 1.45;">
+                        Layanan Psikologi Terbaik dengan Psikolog dan Hipnoterapis Terbaik.
+                    </p>
+                </a>
+            </div>
+
+            <div class="p2-hero-visual-dots" aria-hidden="true">
+                <span style="background-color: var(--p2-blue);"></span>
+                <span style="background-color: var(--p2-orange);"></span>
+                <span style="background-color: var(--p2-green);"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container position-relative" style="z-index: 3;">
         <!-- 2. Statistik Pencapaian -->
-        <div class="p2-stats-bar mt-5 reveal-up" aria-label="Statistik Pencapaian P2JAPSI">
-            <div class="row g-3 divide-stats">
+        <div class="p2-stats-bar mt-4 mt-lg-5 reveal-up" aria-label="Statistik Pencapaian P2JAPSI">
+            <svg class="p2-stats-orbit" viewBox="0 0 1200 180" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M840 -40C950 65 1060 95 1230 55" stroke="rgba(30, 127, 195, 0.14)" stroke-width="1.5"/>
+                <path d="M900 210C1020 115 1110 95 1240 135" stroke="rgba(124, 193, 66, 0.16)" stroke-width="1.5"/>
+            </svg>
+            <div class="row g-2 g-md-0 align-items-stretch position-relative" style="z-index: 1;">
                 @foreach ($stats as $stat)
-                    <div class="col-md-4">
-                        <div class="p2-stat-item">
+                    <div class="col-md-4 p2-stat-col">
+                        <div class="p2-stat-item p2-stat-item--{{ $stat['tone'] }}">
                             <div class="p2-stat-icon p2-icon-box--{{ $stat['tone'] }}">
                                 <i data-lucide="{{ $stat['icon'] }}" width="26" height="26" aria-hidden="true"></i>
                             </div>
-                            <div>
+                            <div class="flex-grow-1 min-w-0">
                                 <div class="p2-stat-number">
                                     <span data-counter="{{ $stat['number'] }}" data-suffix="{{ $stat['suffix'] }}">0{{ $stat['suffix'] }}</span>
                                 </div>
                                 <div class="p2-stat-label">{{ $stat['label'] }}</div>
+                                <div class="p2-stat-sub">{!! $stat['sub'] !!}</div>
                             </div>
                         </div>
                     </div>
