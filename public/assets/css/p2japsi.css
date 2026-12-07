@@ -364,7 +364,7 @@ a:hover {
     gap: 8px;
     padding: 10px 18px;
     border-radius: 9999px;
-    background-color: var(--p2-blue);
+    background-color: var(--p2-orange);
     color: var(--p2-white);
     font-family: var(--p2-font-display);
     font-size: 0.865rem;
@@ -372,17 +372,17 @@ a:hover {
     text-decoration: none;
     white-space: nowrap;
     flex-shrink: 0;
-    box-shadow: 0 6px 16px -4px rgba(30, 127, 195, 0.42);
+    box-shadow: 0 8px 18px -5px rgba(247, 148, 29, 0.44);
     transition: background-color 0.3s var(--p2-ease), transform 0.3s var(--p2-ease), box-shadow 0.3s var(--p2-ease);
     will-change: transform;
 }
 
 .p2-nav-cta:hover,
 .p2-nav-cta:focus-visible {
-    background-color: var(--p2-blue-dark);
+    background-color: #e58512;
     color: var(--p2-white);
     transform: translate3d(0, -2px, 0);
-    box-shadow: 0 10px 22px -6px rgba(22, 103, 159, 0.48);
+    box-shadow: 0 12px 24px -6px rgba(229, 133, 18, 0.52);
 }
 
 .p2-mobile-toggle {
@@ -529,7 +529,7 @@ a:hover {
     padding: 13px 26px;
     border-radius: 9999px;
     background-color: var(--p2-orange);
-    color: var(--p2-ink);
+    color: var(--p2-white);
     font-family: var(--p2-font-display);
     font-weight: 700;
     font-size: 0.95rem;
@@ -541,10 +541,11 @@ a:hover {
     will-change: transform;
 }
 
-.btn-p2-warm:hover {
+.btn-p2-warm:hover,
+.btn-p2-warm:focus-visible {
     background-color: #e58512;
     border-color: #e58512;
-    color: var(--p2-ink);
+    color: var(--p2-white);
     transform: translate3d(0, -2px, 0);
     box-shadow: 0 14px 28px -10px rgba(229, 133, 18, 0.48);
 }
@@ -653,9 +654,22 @@ a:hover {
 /* Hero Section (Two-Side Organic Split Layout) */
 .p2-hero {
     padding: 122px 0 56px;
-    background: linear-gradient(180deg, var(--p2-cream) 0%, #FFFFFF 100%);
+    background:
+        radial-gradient(circle at 8% 72%, rgba(227, 241, 251, 0.28) 0%, rgba(227, 241, 251, 0) 40%),
+        radial-gradient(circle at 26% 18%, rgba(238, 247, 227, 0.22) 0%, rgba(238, 247, 227, 0) 38%),
+        linear-gradient(180deg, var(--p2-cream) 0%, #FFFFFF 100%);
     position: relative;
     overflow: hidden;
+}
+
+.p2-hero-left-orbit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 52vw;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .p2-hero-split {
@@ -755,32 +769,42 @@ a:hover {
 }
 
 .p2-hero-meta-strip {
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid var(--p2-border);
+    margin-top: 26px;
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 28px;
+    gap: 12px;
 }
 
-.p2-hero-meta-item {
+.p2-hero-meta-card {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--p2-border);
+    border-radius: 16px;
+    padding: 11px 15px;
+    box-shadow: var(--p2-shadow-xs);
+    transition: transform 0.28s var(--p2-ease), box-shadow 0.28s var(--p2-ease), border-color 0.28s var(--p2-ease);
+}
+
+.p2-hero-meta-card:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: var(--p2-shadow-sm);
+    border-color: rgba(30, 127, 195, 0.22);
 }
 
 .p2-hero-meta-icon {
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background-color: var(--p2-white);
-    border: 1px solid var(--p2-border);
+    background-color: var(--p2-blue-soft);
     color: var(--p2-blue-dark);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: var(--p2-shadow-xs);
 }
 
 /* Right Side Full-Bleed Organic Curved Visual Panel */
@@ -815,10 +839,9 @@ a:hover {
         position: absolute;
         top: 0;
         right: 0;
-        width: 48vw;
-        max-width: 720px;
+        width: 49vw;
         height: 100%;
-        min-height: 600px;
+        min-height: 615px;
         border-radius: 0;
         clip-path: url(#p2HeroOrganicCurve);
         box-shadow: none;
@@ -827,8 +850,7 @@ a:hover {
 
 @media (min-width: 1400px) {
     .p2-hero-visual-panel {
-        width: 49vw;
-        max-width: 780px;
+        width: 50vw;
     }
 }
 
@@ -851,7 +873,7 @@ a:hover {
 .p2-hero-visual-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(31, 50, 71, 0.14) 0%, rgba(31, 50, 71, 0.04) 45%, rgba(31, 50, 71, 0.24) 100%);
+    background: linear-gradient(180deg, rgba(31, 50, 71, 0.05) 0%, rgba(31, 50, 71, 0.01) 50%, rgba(31, 50, 71, 0.10) 100%);
     pointer-events: none;
 }
 
