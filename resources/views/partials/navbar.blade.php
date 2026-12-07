@@ -117,7 +117,7 @@
         <a href="{{ route('artikel.index') }}" class="p2-mobile-link {{ request()->routeIs('artikel.*') ? 'is-active' : '' }}">Artikel</a>
 
         <div class="pt-2 mt-2 border-top">
-            <a href="{{ route('pendaftaran') }}" class="btn-p2-primary w-100">
+            <a href="{{ route('pendaftaran') }}" class="btn-p2-warm w-100">
                 <span>Konsultasi Sekarang</span>
                 <i data-lucide="calendar-check" width="18" height="18" aria-hidden="true"></i>
             </a>
