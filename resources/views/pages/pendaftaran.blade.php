@@ -1,0 +1,233 @@
+@extends('layouts.app')
+
+@section('title', 'Informasi & Pendaftaran Konsultasi | P2JAPSI Bekasi')
+@section('meta_description', 'Informasi pendaftaran konsultasi psikologi, psikotes, hipnoterapi, dan layanan P2JAPSI di Harapan Indah, Bekasi. Lihat alur layanan, jadwal pelayanan, dan form pendaftaran WhatsApp.')
+
+@section('content')
+@php
+    $steps = [
+        [
+            'num' => '1',
+            'title' => 'Pilih Layanan',
+            'desc' => 'Tentukan kategori layanan yang paling sesuai dengan kebutuhan Anda, anak, pasangan, sekolah, atau perusahaan.',
+        ],
+        [
+            'num' => '2',
+            'title' => 'Hubungi Admin P2JAPSI',
+            'desc' => 'Kirimkan ringkasan pendaftaran melalui formulir di bawah ini atau langsung melalui WhatsApp resmi 081901122321.',
+        ],
+        [
+            'num' => '3',
+            'title' => 'Sampaikan Kebutuhan',
+            'desc' => 'Ceritakan kebutuhan konsultasi secara umum agar admin dapat mengarahkan jenis sesi yang tepat.',
+        ],
+        [
+            'num' => '4',
+            'title' => 'Informasi Jadwal',
+            'desc' => 'Admin P2JAPSI akan menginformasikan ketersediaan jadwal sesi serta ketentuan administrasi layanan.',
+        ],
+        [
+            'num' => '5',
+            'title' => 'Konfirmasi Janji Temu',
+            'desc' => 'Setelah jadwal disepakati, Anda menerima konfirmasi janji temu untuk hadir sesuai waktu yang ditentukan.',
+        ],
+    ];
+
+    $serviceChoices = [
+        'Konsultasi Psikologi Anak & Remaja',
+        'Konsultasi Psikologi Dewasa & Pasangan',
+        'Psikologi Pendidikan & Psikotes (IQ / Kesiapan SD / Minat Bakat)',
+        'Hipnoterapi',
+        'Psikoterapi',
+        'Kelas Pengembangan Diri / Mahir Alat Tes Psikologi',
+        'Psikologi Industri & Organisasi (Perusahaan / HRD)',
+    ];
+@endphp
+
+<section class="p2-page-hero">
+    <div class="container">
+        @include('partials.breadcrumb', [
+            'items' => [
+                ['label' => 'Informasi & Pendaftaran'],
+            ],
+        ])
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8 reveal-up">
+                <span class="p2-pill-tag mb-3">Pusat Informasi &amp; Penjadwalan</span>
+                <h1 class="p2-page-title">Informasi &amp; Pendaftaran Konsultasi P2JAPSI</h1>
+                <p class="p2-lead mb-0">
+                    Memulai langkah pendampingan psikologis kini lebih mudah. Pelajari pilihan layanan, alur pendaftaran, dan jam pelayanan kami di kawasan Harapan Indah, Bekasi.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end reveal-up">
+                <a href="https://wa.me/6281901122321" target="_blank" rel="noopener noreferrer" class="btn-p2-primary">
+                    <i data-lucide="message-circle" width="18" height="18" aria-hidden="true"></i>
+                    <span>Chat WhatsApp 081901122321</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Alur Pendaftaran Visual (5 Tahap) -->
+<section class="p2-section p2-surface-white">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5 reveal-up">
+            <div class="col-lg-8">
+                <span class="p2-pill-tag p2-pill-tag--green mb-3">Alur Pendaftaran</span>
+                <h2 class="p2-section-title">Lima Langkah Mudah Menjadwalkan Sesi Anda</h2>
+                <p class="mb-0">Seluruh proses konfirmasi janji temu ditangani secara personal dan ramah oleh admin P2JAPSI.</p>
+            </div>
+        </div>
+
+        <div class="row g-3 row-cols-1 row-cols-md-3 row-cols-lg-5">
+            @foreach ($steps as $step)
+                <div class="col reveal-up">
+                    <div class="p2-card p-4 text-center h-100">
+                        <div class="p2-step-badge mx-auto mb-3">{{ $step['num'] }}</div>
+                        <h3 class="h6 fw-bold mb-2">{{ $step['title'] }}</h3>
+                        <p class="small mb-0">{{ $step['desc'] }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- Form Pendaftaran Frontend + Info Jadwal & Alamat -->
+<section class="p2-section p2-surface-cream">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7 reveal-up">
+                <div class="p2-card p-4 p-lg-5">
+                    <span class="p2-pill-tag p2-pill-tag--orange mb-3">Formulir Persiapan Pendaftaran</span>
+                    <h2 class="h3 fw-bold mb-2">Siapkan Pesan Pendaftaran WhatsApp</h2>
+                    <p class="mb-4">
+                        Isi formulir berikut untuk menyusun pesan pendaftaran secara otomatis. Saat Anda menekan tombol kirim, pesan akan diarahkan ke WhatsApp resmi P2JAPSI (<strong>081901122321</strong>) tanpa menyimpan data pribadi di situs web ini.
+                    </p>
+
+                    <form id="p2RegistrationForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="regNama" class="p2-form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control p2-form-control" id="regNama" placeholder="Contoh: Rina Wijaya" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="regWhatsapp" class="p2-form-label">Nomor WhatsApp <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control p2-form-control" id="regWhatsapp" placeholder="Contoh: 081234567890" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="regKategori" class="p2-form-label">Kategori Layanan <span class="text-danger">*</span></label>
+                                <select class="form-select p2-form-select" id="regKategori" required>
+                                    <option value="">-- Pilih Kategori Layanan --</option>
+                                    @foreach ($serviceChoices as $choice)
+                                        <option value="{{ $choice }}">{{ $choice }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="regJadwal" class="p2-form-label">Preferensi Jadwal <span class="text-danger">*</span></label>
+                                <select class="form-select p2-form-select" id="regJadwal" required>
+                                    <option value="">-- Pilih Preferensi Hari --</option>
+                                    <option value="Senin–Jumat (Pagi: 08.00–12.00 WIB)">Senin–Jumat (Pagi: 08.00–12.00 WIB)</option>
+                                    <option value="Senin–Jumat (Siang: 12.00–16.00 WIB)">Senin–Jumat (Siang: 12.00–16.00 WIB)</option>
+                                    <option value="Senin–Jumat (Sore/Malam: 16.00–21.00 WIB)">Senin–Jumat (Sore/Malam: 16.00–21.00 WIB)</option>
+                                    <option value="Minggu (Dengan Perjanjian)">Minggu (Dengan Perjanjian)</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="regPesan" class="p2-form-label">Pesan Singkat Kebutuhan Konsultasi</label>
+                                <textarea class="form-control p2-form-control" id="regPesan" rows="4" placeholder="Tuliskan kebutuhan konsultasi secara singkat dan umum, misalnya: ingin menjadwalkan konsultasi anak atau menanyakan psikotes kesiapan masuk SD."></textarea>
+                                <div class="form-text mt-2">
+                                    Demi menjaga privasi Anda, mohon tidak menuliskan diagnosis medis atau riwayat kesehatan mental yang sensitif pada formulir publik ini. Detail dapat disampaikan langsung saat sesi bersama psikolog.
+                                </div>
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn-p2-primary w-100">
+                                    <i data-lucide="send" width="18" height="18" aria-hidden="true"></i>
+                                    <span>Kirim Pendaftaran via WhatsApp</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div data-form-alert class="d-none" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5 reveal-up">
+                <div class="d-flex flex-column gap-4">
+                    <!-- Jadwal Pelayanan -->
+                    <div class="p2-card">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="p2-icon-box p2-icon-box--blue mb-0">
+                                <i data-lucide="clock" width="24" height="24" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-0">Jadwal Pelayanan</h3>
+                        </div>
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span class="fw-semibold text-dark">Senin – Jumat</span>
+                                <span class="tabular-nums fw-bold" style="color: var(--p2-blue-dark);">08.00 – 21.00 WIB</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2">
+                                <span class="fw-semibold text-dark">Minggu</span>
+                                <span class="fw-bold" style="color: var(--p2-green-dark);">Dengan Perjanjian</span>
+                            </li>
+                        </ul>
+                        <p class="small text-muted mt-3 mb-0">
+                            Penjadwalan sesi konsultasi maupun psikotes dilakukan melalui konfirmasi terlebih dahulu agar Anda mendapatkan waktu layanan yang nyaman.
+                        </p>
+                    </div>
+
+                    <!-- Pilihan Layanan Ringkas -->
+                    <div class="p2-card">
+                        <h3 class="h5 fw-bold mb-3">Pilihan Layanan yang Tersedia</h3>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check" width="16" height="16" class="text-primary flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Konsultasi Psikologi Individu (Anak, Remaja, Dewasa)</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check" width="16" height="16" class="text-primary flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Konsultasi Psikologi Pasangan</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check" width="16" height="16" class="text-primary flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Hipnoterapi &amp; Psikoterapi</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check" width="16" height="16" class="text-primary flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Psikotes (IQ, Kesiapan Masuk SD, Minat Bakat, Kepribadian)</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i data-lucide="check" width="16" height="16" class="text-primary flex-shrink-0 mt-1" aria-hidden="true"></i>
+                                <span>Pengembangan Diri, Mahir Alat Tes Psikologi, Asesmen Center, Head Hunter, &amp; Psikoedukasi</span>
+                            </li>
+                        </ul>
+                        <a href="{{ route('layanan.index') }}" class="font-display fw-bold small text-decoration-none d-inline-flex align-items-center gap-1">
+                            <span>Pelajari Detail Semua Layanan</span>
+                            <i data-lucide="arrow-right" width="15" height="15" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Alamat & Kontak Cepat -->
+                    <div class="p2-card" style="background-color: var(--p2-blue-soft); border-color: transparent;">
+                        <h3 class="h5 fw-bold mb-3">Lokasi &amp; Kontak Resmi</h3>
+                        <p class="small text-dark mb-3">
+                            Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211
+                        </p>
+                        <div class="d-flex flex-column gap-2 small mb-3">
+                            <div><strong>Telepon:</strong> <a href="tel:+6281299984321" class="tabular-nums">081299984321</a></div>
+                            <div><strong>WhatsApp:</strong> <a href="https://wa.me/6281901122321" target="_blank" rel="noopener noreferrer" class="tabular-nums">081901122321</a></div>
+                        </div>
+                        <a href="https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29" target="_blank" rel="noopener noreferrer" class="btn-p2-outline bg-white w-100">
+                            <i data-lucide="map-pin" width="17" height="17" aria-hidden="true"></i>
+                            <span>Buka Petunjuk Arah Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@endsection
