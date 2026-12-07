@@ -97,9 +97,9 @@
 <!-- Form Pendaftaran Frontend + Info Jadwal & Alamat -->
 <section class="p2-section p2-surface-cream">
     <div class="container">
-        <div class="row g-5">
+        <div class="row g-5 align-items-start">
             <div class="col-lg-7 reveal-up">
-                <div class="p2-card p-4 p-lg-5">
+                <div class="p2-card p-4 p-lg-5 h-auto">
                     <span class="p2-pill-tag p2-pill-tag--orange mb-3">Formulir Persiapan Pendaftaran</span>
                     <h2 class="h3 fw-bold mb-2">Siapkan Pesan Pendaftaran WhatsApp</h2>
                     <p class="mb-4">
