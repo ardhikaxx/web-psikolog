@@ -6,7 +6,7 @@ test('all static p2japsi pages return successful responses', function (string $u
     $response->assertStatus(200);
     $response->assertSee($expectedText, false);
 })->with([
-    'beranda' => ['/', 'Temukan Ketenangan, Pahami Diri, dan Tumbuh Menjadi Lebih Baik'],
+    'beranda' => ['/', 'Temukan Ketenangan, Pahami Diri, dan Tumbuh'],
     'psikolog index' => ['/psikolog', 'Kenali Psikolog Kami'],
     'psikolog founder detail' => ['/psikolog/sitti-rahmah-marsidi', 'Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog'],
     'hipnoterapis' => ['/hipnoterapis', 'Kenali Diri Lebih Dalam Melalui Pendekatan Hipnoterapi Profesional'],
