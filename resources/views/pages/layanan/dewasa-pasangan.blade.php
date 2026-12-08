@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Psikolog Dewasa & Pasangan Bekasi | P2JAPSI – Layanan Jasa Psikologi')
-@section('meta_description', 'Layanan konsultasi psikolog dewasa dan pasangan di P2JAPSI Bekasi. Mendampingi pengelolaan stres, emosi, pengembangan diri, komunikasi pasangan, dan psikoterapi.')
+@section('meta_description', 'Layanan konsultasi pasangan Bekasi, psikolog keluarga, dan konseling psikologi dewasa di P2JAPSI Harapan Indah, Bekasi untuk pengelolaan stres, emosi, relasi, dan psikoterapi.')
+@section('meta_keywords', 'konsultasi pasangan bekasi, psikolog keluarga bekasi, konseling psikologi terdekat, konsultasi psikolog bekasi, psikolog di bekasi')
 
 @section('content')
 @php
