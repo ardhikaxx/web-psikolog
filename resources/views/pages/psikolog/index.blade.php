@@ -1,7 +1,12 @@
 @php
     $timData = require resource_path('views/partials/tim-data.php');
-    $psychologists = $timData['psychologists'];
-    $categories = ['Semua', 'Psikolog Anak - Remaja', 'Psikolog Remaja - Dewasa'];
+    $psychologistSlugs = collect($timData['psychologists'])->pluck('slug')->all();
+    $additionalHypnotherapists = collect($timData['hypnotherapists'])
+        ->reject(fn (array $h): bool => in_array($h['slug'], $psychologistSlugs, true))
+        ->values()
+        ->all();
+    $psychologists = array_merge($timData['psychologists'], $additionalHypnotherapists);
+    $categories = ['Semua', 'Psikolog Anak - Remaja', 'Psikolog Remaja - Dewasa', 'Hipnoterapis'];
 @endphp
 
 @extends('layouts.app')
@@ -22,7 +27,7 @@
                 <span class="p2-pill-tag mb-3">Tim Profesional P2JAPSI</span>
                 <h1 class="p2-page-title">Kenali Psikolog Kami</h1>
                 <p class="p2-lead mb-0">
-                    P2JAPSI menghadirkan 7 psikolog berlisensi resmi (SIPP) dengan latar belakang psikologi klinis maupun pendidikan untuk melayani anak, remaja, dewasa, dan keluarga dengan hati serta empati.
+                    P2JAPSI menghadirkan 7 psikolog berlisensi resmi (SIPP) dan praktisi hipnoterapis tersertifikasi (PRAHIPTI) untuk melayani anak, remaja, dewasa, dan keluarga dengan hati serta empati.
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end reveal-up">
@@ -49,7 +54,7 @@
                     </button>
                 @endforeach
             </div>
-            <p class="small text-muted mb-0" id="p2PsikologCount">Menampilkan {{ count($psychologists) }} psikolog resmi P2JAPSI</p>
+            <p class="small text-muted mb-0" id="p2PsikologCount">Menampilkan {{ count($psychologists) }} tim profesional P2JAPSI</p>
         </div>
 
         <div class="p2-team-grid" id="p2PsikologGrid">
