@@ -1,7 +1,7 @@
 <header class="p2-nav-wrapper" id="p2NavWrapper">
     <nav class="p2-navbar-capsule" aria-label="Navigasi Utama">
         <a href="{{ route('home') }}" class="p2-brand-link" aria-label="Beranda P2JAPSI">
-            <img src="{{ asset('assets/P2JAPSI.png') }}" alt="Logo P2JAPSI – Layanan Jasa Psikologi" class="p2-brand-logo">
+            <img src="{{ asset('assets/p2japsi-logo.webp') }}" alt="Logo P2JAPSI – Layanan Jasa Psikologi" class="p2-brand-logo" width="640" height="295">
         </a>
 
         <ul class="p2-nav-menu d-none d-xl-flex">
