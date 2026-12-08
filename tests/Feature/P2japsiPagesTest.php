@@ -137,3 +137,21 @@ test('team pages display all real psychologists, hypnotherapist, licenses, and c
         ->assertSee('Program diet')
         ->assertSee('"@type": "Person"', false);
 });
+
+test('layout includes gsap, scrolltrigger, and flip animation assets', function () {
+    $this->get('/')
+        ->assertStatus(200)
+        ->assertSee('gsap.min.js', false)
+        ->assertSee('ScrollTrigger.min.js', false)
+        ->assertSee('Flip.min.js', false)
+        ->assertSee('data-scroll-progress', false)
+        ->assertSee('data-marquee', false)
+        ->assertSee('data-pin-container', false)
+        ->assertSee('data-word-highlight', false)
+        ->assertSee('data-wave-divider', false);
+
+    $this->get('/hipnoterapis')
+        ->assertStatus(200)
+        ->assertSee('data-word-highlight', false)
+        ->assertSee('data-timeline-stack', false);
+});
