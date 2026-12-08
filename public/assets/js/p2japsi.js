@@ -870,7 +870,7 @@
     }
 
     function initGsapExperience() {
-        if (prefersReducedMotion || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
+        if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
             initRevealAnimations();
             initStatCounters();
             return false;
@@ -887,10 +887,13 @@
 
         initGsapScrollProgress();
         initGsapSlidingNavPill();
-        initGsapHeroExperience();
         initGsapMarquee();
         initGsapStatCounters();
-        initGsapSimpleReveals();
+
+        if (!prefersReducedMotion) {
+            initGsapHeroExperience();
+            initGsapSimpleReveals();
+        }
 
         return true;
     }
