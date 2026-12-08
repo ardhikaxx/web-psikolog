@@ -1,20 +1,20 @@
 @php
     $p2Clients = [
-        ['name' => 'PT. Motasa Indonesia', 'file' => 'pt-motasa-indonesia.png'],
-        ['name' => 'PT. Kastara Teknologi Internasional', 'file' => 'pt-kastara-teknologi-internasional.png'],
-        ['name' => 'SWI Logistics', 'file' => 'swi-logistics.png'],
-        ['name' => 'ORI – a Composite Company', 'file' => 'ori-composite-company.png'],
-        ['name' => 'BSP', 'file' => 'bsp.png'],
-        ['name' => 'A&A', 'file' => 'a-and-a.png'],
-        ['name' => 'SEA – PT Sadhana Ekapraya Amitra', 'file' => 'pt-sadhana-ekapraya-amitra.png'],
-        ['name' => 'CV B', 'file' => 'cv-b.png'],
-        ['name' => 'Mitra P2JAPSI', 'file' => 'partner-tb.png'],
-        ['name' => 'Berindo Jaya', 'file' => 'berindo-jaya.png'],
-        ['name' => 'PT Samamaju Prima', 'file' => 'pt-samamaju-prima.png'],
-        ['name' => 'OTT Logistics', 'file' => 'ott-logistics.png'],
-        ['name' => 'SMS – Semesta Mitra Sejahtera', 'file' => 'semesta-mitra-sejahtera.png'],
-        ['name' => 'LEGE Coffee & Toastie', 'file' => 'lege-coffee-toastie.png'],
-        ['name' => 'SakuraLand', 'file' => 'sakuraland.png'],
+        ['name' => 'PT. Motasa Indonesia', 'file' => 'pt-motasa-indonesia.webp'],
+        ['name' => 'PT. Kastara Teknologi Internasional', 'file' => 'pt-kastara-teknologi-internasional.webp'],
+        ['name' => 'SWI Logistics', 'file' => 'swi-logistics.webp'],
+        ['name' => 'ORI – a Composite Company', 'file' => 'ori-composite-company.webp'],
+        ['name' => 'BSP', 'file' => 'bsp.webp'],
+        ['name' => 'A&A', 'file' => 'a-and-a.webp'],
+        ['name' => 'SEA – PT Sadhana Ekapraya Amitra', 'file' => 'pt-sadhana-ekapraya-amitra.webp'],
+        ['name' => 'CV B', 'file' => 'cv-b.webp'],
+        ['name' => 'Mitra P2JAPSI', 'file' => 'partner-tb.webp'],
+        ['name' => 'Berindo Jaya', 'file' => 'berindo-jaya.webp'],
+        ['name' => 'PT Samamaju Prima', 'file' => 'pt-samamaju-prima.webp'],
+        ['name' => 'OTT Logistics', 'file' => 'ott-logistics.webp'],
+        ['name' => 'SMS – Semesta Mitra Sejahtera', 'file' => 'semesta-mitra-sejahtera.webp'],
+        ['name' => 'LEGE Coffee & Toastie', 'file' => 'lege-coffee-toastie.webp'],
+        ['name' => 'SakuraLand', 'file' => 'sakuraland.webp'],
     ];
 @endphp
 
@@ -46,8 +46,8 @@
                                     src="{{ asset('assets/logo-partners/' . $client['file']) }}"
                                     alt="{{ $loopCopy === 1 ? 'Logo ' . $client['name'] : '' }}"
                                     class="p2-client-logo-img"
-                                    width="800"
-                                    height="800"
+                                    width="512"
+                                    height="512"
                                     decoding="async">
                             </div>
                             <span class="p2-client-name">{{ $client['name'] }}</span>
