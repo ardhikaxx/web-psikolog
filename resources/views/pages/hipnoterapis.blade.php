@@ -5,6 +5,8 @@
 
 @section('content')
 @php
+    $timData = require resource_path('views/partials/tim-data.php');
+    $hypnotherapists = $timData['hypnotherapists'];
     $benefits = [
         [
             'title' => 'Membantu Relaksasi Mendalam',
@@ -196,14 +198,15 @@
                         </ul>
                     </div>
 
-                    <!-- Informasi Layanan Hipnoterapis Umum (Tanpa Klaim Profil/Sertifikasi Fiktif) -->
-                    <div class="p2-card p2-placeholder-dashed">
-                        <h3 class="h5 fw-bold mb-2">Informasi Tim Hipnoterapis P2JAPSI</h3>
+                    <!-- Informasi Tim Hipnoterapis P2JAPSI -->
+                    <div class="p2-card" style="background-color: var(--p2-white);">
+                        <span class="p2-pill-tag mb-2">Praktisi Resmi P2JAPSI</span>
+                        <h3 class="h5 fw-bold mb-2">Ditangani oleh Praktisi Bersertifikat</h3>
                         <p class="small mb-3">
-                            Layanan hipnoterapi P2JAPSI ditangani oleh tenaga profesional berpengalaman di bawah naungan biro P2JAPSI Bekasi. Profil lengkap individu beserta rincian jadwal praktik masing-masing hipnoterapis akan ditampilkan di bagian ini setelah data resmi diperbarui.
+                            Sesi hipnoterapi didampingi oleh Hipnoterapis dan Psikolog bersertifikat resmi (PRAHIPTI / CH / CHt / CPHt) sesuai kebutuhan asesmen awal Anda.
                         </p>
-                        <a href="{{ route('pendaftaran') }}" class="btn-p2-outline w-100">
-                            <span>Tanyakan Jadwal Hipnoterapis</span>
+                        <a href="#tim-hipnoterapis" class="btn-p2-outline w-100">
+                            <span>Lihat Profil Tim Hipnoterapis</span>
                         </a>
                     </div>
                 </div>
@@ -212,8 +215,84 @@
     </div>
 </section>
 
+<!-- Tim Hipnoterapis Resmi P2JAPSI -->
+<section class="p2-section p2-surface-white" id="tim-hipnoterapis">
+    <div class="container">
+        <div class="row justify-content-between align-items-end g-3 mb-5 reveal-up">
+            <div class="col-lg-8">
+                <span class="p2-pill-tag p2-pill-tag--green mb-2">Tim Hipnoterapis P2JAPSI</span>
+                <h2 class="p2-section-title mb-2">Kenali Praktisi Hipnoterapi Kami</h2>
+                <p class="mb-0">
+                    Pendampingan hipnoterapi klinis bersama praktisi berpengalaman di bawah naungan P2JAPSI Bekasi.
+                </p>
+            </div>
+        </div>
+
+        <div class="p2-team-grid">
+            @foreach ($hypnotherapists as $hipno)
+                @php
+                    $topCases = array_slice($hipno['cases'], 0, 3);
+                    $remainingCases = count($hipno['cases']) - count($topCases);
+                @endphp
+                <div class="reveal-up">
+                    <article class="p2-card p2-card--hover p2-team-card d-flex flex-column">
+                        <div class="row g-4 align-items-stretch p2-team-card-row">
+                            <div class="col-sm-5 d-flex">
+                                <a href="{{ $hipno['detail_url'] }}" class="d-block w-100 h-100">
+                                    <div class="p2-portrait-frame p2-portrait-frame--photo p2-portrait-frame--team">
+                                        <img
+                                            src="{{ $hipno['image'] }}"
+                                            alt="{{ $hipno['image_alt'] }}"
+                                            class="p2-portrait-cutout">
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-sm-7 d-flex flex-column">
+                                <span class="p2-pill-tag p2-pill-tag--{{ $hipno['tone'] }} align-self-start mb-2">{{ $hipno['role_badge'] }}</span>
+                                <h3 class="p2-team-name fw-bold mb-2">
+                                    <a href="{{ $hipno['detail_url'] }}" class="text-dark text-decoration-none">{{ $hipno['name'] }}</a>
+                                </h3>
+
+                                <div class="mb-2">
+                                    <span class="badge rounded-pill text-bg-light border text-dark fw-semibold" style="font-size: 0.72rem;">{{ $hipno['licenses'][0] }}</span>
+                                </div>
+
+                                <p class="small text-muted p2-team-summary mb-3">{{ $hipno['summary'] }}</p>
+
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    @foreach ($topCases as $caseItem)
+                                        <span class="p2-case-chip">{{ $caseItem }}</span>
+                                    @endforeach
+                                    @if ($remainingCases > 0)
+                                        <span class="p2-case-chip" style="background: var(--p2-blue-soft); border-color: transparent; color: var(--p2-blue-dark);">+{{ $remainingCases }} topik lainnya</span>
+                                    @endif
+                                </div>
+
+                                <div class="d-flex flex-wrap gap-2 mt-auto pt-2">
+                                    <a href="{{ $hipno['detail_url'] }}" class="btn-p2-primary py-2 px-3" style="font-size: 0.85rem;">
+                                        <span>Lihat Profil Lengkap</span>
+                                    </a>
+                                    <a
+                                        href="https://wa.me/6281901122321?text={{ urlencode('Halo Admin P2JAPSI, saya ingin menanyakan jadwal sesi hipnoterapi bersama ' . $hipno['name'] . '.') }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn-p2-outline py-2 px-3"
+                                        style="font-size: 0.85rem;">
+                                        <i data-lucide="message-circle" width="15" height="15" aria-hidden="true"></i>
+                                        <span>Tanya Jadwal Sesi</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
 <!-- FAQ Hipnoterapi -->
-<section class="p2-section p2-surface-white">
+<section class="p2-section p2-surface-cream">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-9 reveal-up">
