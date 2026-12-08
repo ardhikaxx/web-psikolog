@@ -22,6 +22,7 @@ test('all static p2japsi pages return successful responses', function (string $u
     'layanan dewasa pasangan' => ['/layanan-psikologi/dewasa-pasangan', 'Psikolog Dewasa &amp; Pasangan'],
     'layanan pendidikan' => ['/layanan-psikologi/pendidikan', 'Psikologi Pendidikan'],
     'layanan industri organisasi' => ['/layanan-psikologi/industri-organisasi', 'Diskusikan Kebutuhan Perusahaan Anda'],
+    'layanan pengembangan diri' => ['/layanan-psikologi/pengembangan-diri', 'Evaforia Academy'],
     'pendaftaran' => ['/pendaftaran', 'Informasi &amp; Pendaftaran Konsultasi P2JAPSI'],
     'kontak' => ['/kontak', '081299984321'],
     'artikel index' => ['/artikel', 'Artikel &amp; Wawasan Psikologi'],
@@ -87,6 +88,7 @@ test('team pages display all real psychologists, hypnotherapist, licenses, and c
         ->assertSee('Didampingi Psikolog Profesional &amp; Berlisensi', false)
         ->assertSee('Hanum Swandarini, M.Psi., Psikolog')
         ->assertSee('Erviana Yuliani, M.Psi., Psikolog')
+        ->assertSee('Yusron Afinanto, S.T., CH., CHt., CPHt.')
         ->assertSee(route('psikolog.show.hanum-swandarini'), false)
         ->assertDontSee('Slot Foto Profesional');
 
@@ -99,6 +101,8 @@ test('team pages display all real psychologists, hypnotherapist, licenses, and c
         ->assertSee('Dewi Indah Farazini, M.Psi., Psikolog., CH., CHt')
         ->assertSee('Durah Amajida, M.Psi., Psikolog')
         ->assertSee('Erviana Yuliani, M.Psi., Psikolog')
+        ->assertSee('Yusron Afinanto, S.T., CH., CHt., CPHt.')
+        ->assertSee('NO. PRAHIPTI: REKOM/030324/FK0004')
         ->assertSee('SIPP: 20150132-2025-04-2002')
         ->assertSee('SIPP: 20120407-2025-01-9196')
         ->assertSee('SIPP: 19980057-2025-01-9291')
@@ -121,7 +125,7 @@ test('team pages display all real psychologists, hypnotherapist, licenses, and c
         ->assertStatus(200)
         ->assertSee('Yusron Afinanto, S.T., CH., CHt., CPHt.')
         ->assertSee('NO. PRAHIPTI: REKOM/030324/FK0004')
-        ->assertSee('Dewi Indah Farazini, M.Psi., Psikolog., CH., CHt')
+        ->assertDontSee('Dewi Indah Farazini, M.Psi., Psikolog., CH., CHt')
         ->assertSee('assets/images/tim/yusron-afinanto.webp', false)
         ->assertSee(route('hipnoterapis.show.yusron-afinanto'), false);
 
