@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'P2JAPSI – Layanan Jasa Psikologi | Konsultan Psikologi Bekasi')
-@section('meta_description', 'P2JAPSI adalah konsultan dan biro layanan jasa psikologi di Harapan Indah, Bekasi. Layanan konsultasi anak, remaja, dewasa, pasangan, psikologi pendidikan, industri & organisasi, hipnoterapi, psikotes, dan pengembangan diri.')
+@section('meta_description', 'P2JAPSI adalah klinik psikologi dan praktek psikolog Bekasi di Harapan Indah. Layanan konsultasi psikolog anak, keluarga, pasangan, tes IQ Bekasi, tes minat bakat, psikotes, hipnoterapi Bekasi, dan Evaforia Academy.')
+@section('meta_keywords', 'psikolog bekasi, psikolog harapan indah, konsultasi psikolog di bekasi, klinik psikologi di bekasi, praktek psikolog terdekat, hipnoterapi bekasi, psikotes bekasi')
 
 @section('content')
 @php
