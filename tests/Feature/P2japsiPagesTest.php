@@ -18,14 +18,14 @@ test('all static p2japsi pages return successful responses', function (string $u
     'pendaftaran' => ['/pendaftaran', 'Informasi &amp; Pendaftaran Konsultasi P2JAPSI'],
     'kontak' => ['/kontak', '081299984321'],
     'artikel index' => ['/artikel', 'Artikel &amp; Wawasan Psikologi'],
-    'artikel 1' => ['/artikel/perkembangan-emosi-anak', 'Pentingnya Memahami Perkembangan Emosi Anak Sejak Dini'],
-    'artikel 2' => ['/artikel/mendampingi-remaja', 'Cara Bijak Mendampingi Remaja Menghadapi Perubahan Diri'],
-    'artikel 3' => ['/artikel/komunikasi-sehat-pasangan', 'Membangun Komunikasi Sehat dan Empatik dalam Hubungan Pasangan'],
-    'artikel 4' => ['/artikel/mengenali-minat-bakat-anak', 'Mengenali Minat dan Bakat Anak untuk Mendukung Arah Belajarnya'],
-    'artikel 5' => ['/artikel/asesmen-psikologi-dunia-kerja', 'Peran Penting Asesmen Psikologi dalam Dunia Kerja Modern'],
-    'artikel 6' => ['/artikel/mengembangkan-kepercayaan-diri', 'Langkah Nyata Mengembangkan Kepercayaan Diri secara Bertahap'],
-    'artikel 7' => ['/artikel/mengenali-stres-sehari-hari', 'Mengenali Tanda Stres dalam Kehidupan Sehari-hari Sebelum Menumpuk'],
-    'artikel 8' => ['/artikel/memahami-kesehatan-mental', 'Pentingnya Memahami Kesehatan Mental sebagai Bagian dari Hidup Sehat'],
+    'artikel 1' => ['/artikel/perkembangan-emosi-anak', 'Tips Jitu Mengelola Emosi Anak dengan Sabar di Rumah'],
+    'artikel 2' => ['/artikel/mendampingi-remaja', 'Perkembangan Psikologi Remaja, Kenali Tahap dan Cara Mendukungnya'],
+    'artikel 3' => ['/artikel/komunikasi-sehat-pasangan', 'Persiapan Konseling Pranikah agar Hubungan Semakin Harmonis'],
+    'artikel 4' => ['/artikel/mengenali-minat-bakat-anak', 'Tips Mengenali Bakat dan Potensi Anak'],
+    'artikel 5' => ['/artikel/asesmen-psikologi-dunia-kerja', '10 Rekomendasi Platform Psikotes Online Gratis Disertai Jawabannya'],
+    'artikel 6' => ['/artikel/mengembangkan-kepercayaan-diri', '7 Cara Percaya Diri dengan Mudah untuk Menambah Daya Tarik'],
+    'artikel 7' => ['/artikel/mengenali-stres-sehari-hari', 'Stres: Gejala, Penyebab, Diagnosis, dan Cara Mengatasinya'],
+    'artikel 8' => ['/artikel/memahami-kesehatan-mental', 'Pentingnya Menjaga Kesehatan Mental dalam Kehidupan Sehari-hari'],
 ]);
 
 test('beranda includes official statistics, tagline, and copyright', function () {
@@ -56,5 +56,19 @@ test('seo metadata and json-ld schema are rendered', function () {
 
     $this->get('/artikel/perkembangan-emosi-anak')
         ->assertStatus(200)
-        ->assertSee('"@type": "Article"', false);
+        ->assertSee('"@type": "Article"', false)
+        ->assertSee('Penerbit: Halodoc')
+        ->assertSee('5 Oktober 2026')
+        ->assertSee('https://www.halodoc.com/artikel/tips-jitu-mengelola-emosi-anak-dengan-sabar-di-rumah', false);
+});
+
+test('artikel index displays real publishers and publication dates', function () {
+    $this->get('/artikel')
+        ->assertStatus(200)
+        ->assertSee('Penerbit: Halodoc')
+        ->assertSee('Penerbit: Alodokter')
+        ->assertSee('Penerbit: Kompas.com')
+        ->assertSee('Penerbit: Dealls')
+        ->assertSee('15 Oktober 2026')
+        ->assertSee('24 April 2025');
 });
