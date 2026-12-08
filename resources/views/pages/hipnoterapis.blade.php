@@ -128,7 +128,7 @@
                     Setiap sesi selalu diawali dengan <strong>konsultasi awal</strong> untuk memahami riwayat keluhan, harapan, serta kesesuaian pendekatan. Apabila ditemukan kebutuhan yang lebih tepat ditangani melalui konseling psikologis atau psikoterapi, tim kami akan menyampaikannya secara transparan demi kepentingan terbaik Anda.
                 </p>
                 <div class="p-4 rounded-4" style="background-color: var(--p2-blue-soft);">
-                    <p class="mb-0 fw-semibold text-dark">
+                    <p class="mb-0 fw-semibold text-dark p2-word-highlight" data-word-highlight>
                         &ldquo;Layanan Psikologi Terbaik dengan Psikolog dan Hipnoterapis Terbaik — memastikan Anda percaya, nyaman, dan terbuka atas proses pendampingan yang dijalani.&rdquo;
                     </p>
                 </div>
@@ -160,9 +160,10 @@
             <div class="col-lg-7 reveal-up">
                 <span class="p2-pill-tag p2-pill-tag--orange mb-3">Alur Layanan</span>
                 <h2 class="p2-section-title mb-4">Tahapan Konsultasi Hipnoterapi</h2>
-                <div class="d-flex flex-column gap-3">
+                <div class="d-flex flex-column gap-3 p2-timeline-stack" data-timeline-stack>
+                    <span class="p2-timeline-line" data-timeline-line aria-hidden="true"></span>
                     @foreach ($stages as $stage)
-                        <div class="p2-card p-4 d-flex align-items-start gap-3">
+                        <div class="p2-card p-4 d-flex align-items-start gap-3 p2-timeline-step">
                             <div class="p2-step-badge">{{ $stage['step'] }}</div>
                             <div>
                                 <h3 class="h5 fw-bold mb-1">{!! $stage['title'] !!}</h3>
