@@ -2277,13 +2277,6 @@ html:not(.gsap-active) .p2-clients-marquee:hover .p2-clients-track {
     fill: #F4F9FD;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html:not(.gsap-active) .p2-marquee-track,
-    html:not(.gsap-active) .p2-clients-track {
-        animation: none;
-    }
-}
-
 /* 3D Tilt & Specular Sheen Overlay */
 .p2-card-sheen {
     position: absolute;
