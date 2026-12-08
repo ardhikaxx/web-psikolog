@@ -6,8 +6,12 @@
 @section('content')
 @php
     $timData = require resource_path('views/partials/tim-data.php');
+    $psychologistSlugs = collect($timData['psychologists'])->pluck('slug')->all();
+    $additionalHypnotherapists = collect($timData['hypnotherapists'])
+        ->reject(fn (array $h): bool => in_array($h['slug'], $psychologistSlugs, true));
     $homePsychologists = collect($timData['psychologists'])
         ->reject(fn (array $p): bool => $p['is_founder'])
+        ->concat($additionalHypnotherapists)
         ->values();
     $stats = [
         [
@@ -66,11 +70,11 @@
             'url' => route('layanan.dewasa-pasangan'),
         ],
         [
-            'title' => 'Pengembangan Diri',
-            'desc' => 'Kelas pengembangan diri untuk individu, kalangan psikologi, dan komunitas, termasuk pelatihan Mahir Alat Tes Psikologi.',
+            'title' => 'Program Pengembangan Diri',
+            'desc' => 'Evaforia Academy (Anak, Remaja, Dewasa): kelas keterampilan sosial, kepercayaan diri, kontrol kecemasan, public speaking, kelola amarah, art therapy, dan lainnya.',
             'icon' => 'trending-up',
             'tone' => 'green',
-            'url' => route('layanan.index'),
+            'url' => route('layanan.pengembangan-diri'),
         ],
         [
             'title' => 'Psikologi Industri & Organisasi',
@@ -301,7 +305,7 @@
         ['label' => 'Psikotes SDM & Perusahaan', 'icon' => 'briefcase', 'tone' => 'green', 'url' => route('layanan.industri-organisasi')],
         ['label' => 'Cognitive Behavior Therapy', 'icon' => 'brain', 'tone' => 'orange', 'url' => route('layanan.dewasa-pasangan')],
         ['label' => 'Parenting & Tumbuh Kembang', 'icon' => 'users', 'tone' => 'blue', 'url' => route('layanan.anak-remaja')],
-        ['label' => 'Kelas Pengembangan Diri', 'icon' => 'trending-up', 'tone' => 'green', 'url' => route('layanan.index')],
+        ['label' => 'Kelas Pengembangan Diri', 'icon' => 'trending-up', 'tone' => 'green', 'url' => route('layanan.pengembangan-diri')],
     ];
 @endphp
 <section class="p2-marquee-strip" aria-label="Spektrum Layanan Psikologi P2JAPSI" data-marquee data-marquee-duration="34">
