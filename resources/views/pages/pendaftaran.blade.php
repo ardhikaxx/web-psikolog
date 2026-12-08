@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Informasi & Pendaftaran Konsultasi | P2JAPSI Bekasi')
-@section('meta_description', 'Informasi pendaftaran konsultasi psikologi, psikotes, hipnoterapi, dan layanan P2JAPSI di Harapan Indah, Bekasi. Lihat alur layanan, jadwal pelayanan, dan form pendaftaran WhatsApp.')
+@section('meta_description', 'Info pendaftaran, jadwal, dan biaya psikolog Bekasi, biaya konsultasi psikolog, psikotes, serta biaya hipnoterapi Bekasi di P2JAPSI Harapan Indah. Daftar mudah via WhatsApp.')
+@section('meta_keywords', 'biaya psikolog bekasi, biaya konsultasi psikolog di bekasi, harga psikolog di bekasi, biaya hipnoterapi bekasi, info psikolog terdekat, konsul psikolog terdekat')
 
 @section('content')
 @php
