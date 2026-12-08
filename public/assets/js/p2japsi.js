@@ -735,7 +735,7 @@
                 });
 
                 if (countEl) {
-                    countEl.textContent = `Menampilkan ${visible} psikolog resmi P2JAPSI`;
+                    countEl.textContent = `Menampilkan ${visible} tim profesional P2JAPSI`;
                 }
 
                 if (window.gsap && !prefersReducedMotion && shown.length) {
