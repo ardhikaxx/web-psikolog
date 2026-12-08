@@ -7,9 +7,16 @@ Route::view('/', 'pages.beranda')->name('home');
 Route::prefix('psikolog')->name('psikolog.')->group(function () {
     Route::view('/', 'pages.psikolog.index')->name('index');
     Route::view('/sitti-rahmah-marsidi', 'pages.psikolog.sitti-rahmah-marsidi')->name('show.sitti-rahmah-marsidi');
+    Route::view('/hanum-swandarini', 'pages.psikolog.hanum-swandarini')->name('show.hanum-swandarini');
+    Route::view('/wiwin-setyawati', 'pages.psikolog.wiwin-setyawati')->name('show.wiwin-setyawati');
+    Route::view('/muhammad-rizky-ramadhan', 'pages.psikolog.muhammad-rizky-ramadhan')->name('show.muhammad-rizky-ramadhan');
+    Route::view('/dewi-indah-farazini', 'pages.psikolog.dewi-indah-farazini')->name('show.dewi-indah-farazini');
+    Route::view('/durah-amajida', 'pages.psikolog.durah-amajida')->name('show.durah-amajida');
+    Route::view('/erviana-yuliani', 'pages.psikolog.erviana-yuliani')->name('show.erviana-yuliani');
 });
 
 Route::view('/hipnoterapis', 'pages.hipnoterapis')->name('hipnoterapis');
+Route::view('/hipnoterapis/yusron-afinanto', 'pages.hipnoterapis.yusron-afinanto')->name('hipnoterapis.show.yusron-afinanto');
 
 Route::prefix('layanan-psikologi')->name('layanan.')->group(function () {
     Route::view('/', 'pages.layanan.index')->name('index');
