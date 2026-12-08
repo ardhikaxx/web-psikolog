@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'P2JAPSI – Layanan Jasa Psikologi | Konsultan Psikologi Bekasi')</title>
     <meta name="description" content="@yield('meta_description', 'P2JAPSI adalah konsultan dan biro layanan jasa psikologi di Harapan Indah, Bekasi. Layanan psikolog anak, remaja, dewasa, pasangan, pendidikan, industri & organisasi, serta hipnoterapi. #melayani dengan hati dan empati.')">
+    @php
+        $baseKeywords = 'psikolog, psikolog bekasi, psikolog di bekasi, psikolog harapan indah, psikolog terdekat, konsultasi psikolog bekasi, konsultasi psikolog di bekasi, konsultasi psikologi bekasi, konsultasi psikolog terdekat, konsul psikolog terdekat, konseling psikologi terdekat, klinik psikologi di bekasi, klinik psikolog bekasi, klinik psikologi terdekat, praktek psikolog terdekat, layanan psikolog terdekat, alamat psikolog terdekat, kantor psikolog terdekat, tempat psikolog terdekat, info psikolog terdekat, psikolog anak bekasi, psikolog keluarga bekasi, konsultasi pasangan bekasi, tes iq bekasi, tes minat bakat bekasi, psikotes bekasi, psikotes terdekat, hipnoterapi bekasi, hipnoterapi di bekasi, hipnoterapi harapan indah, hipnoterapi terdekat, hypnotherapy bekasi, hypnotherapy di bekasi, klinik hipnoterapi bekasi, biaya psikolog bekasi, biaya konsultasi psikolog di bekasi, harga psikolog di bekasi, biaya hipnoterapi bekasi, dokter psikolog bekasi, dokter psikolog di bekasi, dr psikolog di bekasi, dr psikolog terdekat, dokter psikologi terdekat, dokter psikolog terdekat, rumah sakit psikolog terdekat, evaforia academy, p2japsi';
+        $pageKeywords = trim((string) $__env->yieldContent('meta_keywords'));
+    @endphp
+    <meta name="keywords" content="{{ $pageKeywords !== '' ? $pageKeywords . ', ' . $baseKeywords : $baseKeywords }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('assets/favicon-p2japsi.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
@@ -42,8 +47,20 @@
         "@@context": "https://schema.org",
         "@@type": "ProfessionalService",
         "name": "P2JAPSI – Layanan Jasa Psikologi",
-        "description": "Konsultan dan biro layanan jasa psikologi berlokasi di kawasan Harapan Indah, Bekasi. Menyediakan layanan konsultasi psikologi anak dan remaja, dewasa dan pasangan, psikologi pendidikan, psikologi industri dan organisasi, hipnoterapi, psikoterapi, psikotes, serta kelas pengembangan diri.",
+        "alternateName": [
+            "Klinik Psikologi Bekasi P2JAPSI",
+            "Praktek Psikolog Harapan Indah Bekasi",
+            "Klinik Hipnoterapi Bekasi P2JAPSI"
+        ],
+        "description": "Konsultan dan biro layanan jasa psikologi berlokasi di kawasan Harapan Indah, Bekasi. Menyediakan layanan konsultasi psikologi anak dan remaja, dewasa dan pasangan, psikologi pendidikan, psikologi industri dan organisasi, hipnoterapi, psikoterapi, psikotes, tes IQ, tes minat bakat, serta Program Pengembangan Diri Evaforia Academy.",
         "slogan": "P2Japsi #melayani dengan hati dan empati",
+        "keywords": "{{ $pageKeywords !== '' ? $pageKeywords . ', ' . $baseKeywords : $baseKeywords }}",
+        "areaServed": [
+            "Harapan Indah",
+            "Kota Bekasi",
+            "Kabupaten Bekasi",
+            "Jawa Barat"
+        ],
         "url": "{{ url('/') }}",
         "logo": "{{ asset('assets/P2JAPSI.png') }}",
         "image": "{{ asset('assets/images/hero-konsultasi.webp') }}",
