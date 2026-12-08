@@ -24,6 +24,7 @@ Route::prefix('layanan-psikologi')->name('layanan.')->group(function () {
     Route::view('/dewasa-pasangan', 'pages.layanan.dewasa-pasangan')->name('dewasa-pasangan');
     Route::view('/pendidikan', 'pages.layanan.pendidikan')->name('pendidikan');
     Route::view('/industri-organisasi', 'pages.layanan.industri-organisasi')->name('industri-organisasi');
+    Route::view('/pengembangan-diri', 'pages.layanan.pengembangan-diri')->name('pengembangan-diri');
 });
 
 Route::view('/pendaftaran', 'pages.pendaftaran')->name('pendaftaran');
