@@ -9,7 +9,14 @@ test('all static p2japsi pages return successful responses', function (string $u
     'beranda' => ['/', 'Temukan Ketenangan, Pahami Diri, dan Tumbuh'],
     'psikolog index' => ['/psikolog', 'Kenali Psikolog Kami'],
     'psikolog founder detail' => ['/psikolog/sitti-rahmah-marsidi', 'Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog'],
-    'hipnoterapis' => ['/hipnoterapis', 'Kenali Diri Lebih Dalam Melalui Pendekatan Hipnoterapi Profesional'],
+    'psikolog hanum detail' => ['/psikolog/hanum-swandarini', 'Hanum Swandarini, M.Psi., Psikolog'],
+    'psikolog wiwin detail' => ['/psikolog/wiwin-setyawati', 'Wiwin Setyawati, S.Psi., M.Psi., Psikolog'],
+    'psikolog rizky detail' => ['/psikolog/muhammad-rizky-ramadhan', 'Muhammad Rizky Ramadhan, M.Psi., Psikolog'],
+    'psikolog dewi detail' => ['/psikolog/dewi-indah-farazini', 'Dewi Indah Farazini, M.Psi., Psikolog., CH., CHt'],
+    'psikolog durah detail' => ['/psikolog/durah-amajida', 'Durah Amajida, M.Psi., Psikolog'],
+    'psikolog erviana detail' => ['/psikolog/erviana-yuliani', 'Erviana Yuliani, M.Psi., Psikolog'],
+    'hipnoterapis index' => ['/hipnoterapis', 'Kenali Diri Lebih Dalam Melalui Pendekatan Hipnoterapi Profesional'],
+    'hipnoterapis yusron detail' => ['/hipnoterapis/yusron-afinanto', 'Yusron Afinanto, S.T., CH., CHt., CPHt.'],
     'layanan index' => ['/layanan-psikologi', 'Solusi Layanan Psikologi'],
     'layanan anak remaja' => ['/layanan-psikologi/anak-remaja', 'Psikolog Anak &amp; Remaja'],
     'layanan dewasa pasangan' => ['/layanan-psikologi/dewasa-pasangan', 'Psikolog Dewasa &amp; Pasangan'],
@@ -71,4 +78,62 @@ test('artikel index displays real publishers and publication dates', function ()
         ->assertSee('Penerbit: Dealls')
         ->assertSee('15 Oktober 2026')
         ->assertSee('24 April 2025');
+});
+
+test('team pages display all real psychologists, hypnotherapist, licenses, and cutout portraits', function () {
+    $this->get('/')
+        ->assertStatus(200)
+        ->assertSee('assets/images/tim/sitti-rahmah-marsidi.webp', false)
+        ->assertSee('Didampingi Psikolog Profesional &amp; Berlisensi', false)
+        ->assertSee('Hanum Swandarini, M.Psi., Psikolog')
+        ->assertSee('Erviana Yuliani, M.Psi., Psikolog')
+        ->assertSee(route('psikolog.show.hanum-swandarini'), false)
+        ->assertDontSee('Slot Foto Profesional');
+
+    $this->get('/psikolog')
+        ->assertStatus(200)
+        ->assertSee('Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog')
+        ->assertSee('Hanum Swandarini, M.Psi., Psikolog')
+        ->assertSee('Wiwin Setyawati, S.Psi., M.Psi., Psikolog')
+        ->assertSee('Muhammad Rizky Ramadhan, M.Psi., Psikolog')
+        ->assertSee('Dewi Indah Farazini, M.Psi., Psikolog., CH., CHt')
+        ->assertSee('Durah Amajida, M.Psi., Psikolog')
+        ->assertSee('Erviana Yuliani, M.Psi., Psikolog')
+        ->assertSee('SIPP: 20150132-2025-04-2002')
+        ->assertSee('SIPP: 20120407-2025-01-9196')
+        ->assertSee('SIPP: 19980057-2025-01-9291')
+        ->assertSee('SIPP: 20240046-2024-01-3977')
+        ->assertSee('SIPP: 20170150-2021-02-0347')
+        ->assertSee('SIPP: 20211077-2025-01-0706')
+        ->assertSee('SIPP: 20180486-2023-02-2116')
+        ->assertSee('assets/images/tim/hanum-swandarini.webp', false)
+        ->assertSee('assets/images/tim/erviana-yuliani.webp', false)
+        ->assertDontSee('Slot Profil Tim Psikolog');
+
+    $this->get('/psikolog/sitti-rahmah-marsidi')
+        ->assertStatus(200)
+        ->assertSee('assets/images/tim/sitti-rahmah-marsidi.webp', false)
+        ->assertSee('SIPP: 20150132-2025-04-2002')
+        ->assertSee('STR.PK: PA00002069839687')
+        ->assertSee('S3 Doktoral Psikologi Univ. Persada Indonesia Y.A.I (Dalam Proses)');
+
+    $this->get('/hipnoterapis')
+        ->assertStatus(200)
+        ->assertSee('Yusron Afinanto, S.T., CH., CHt., CPHt.')
+        ->assertSee('NO. PRAHIPTI: REKOM/030324/FK0004')
+        ->assertSee('Dewi Indah Farazini, M.Psi., Psikolog., CH., CHt')
+        ->assertSee('assets/images/tim/yusron-afinanto.webp', false)
+        ->assertSee(route('hipnoterapis.show.yusron-afinanto'), false);
+
+    $this->get('/psikolog/dewi-indah-farazini')
+        ->assertStatus(200)
+        ->assertSee('SIPP: 20170150-2021-02-0347')
+        ->assertSee('Acceptance &amp; Commitment Therapy', false)
+        ->assertSee('"@type": "Person"', false);
+
+    $this->get('/hipnoterapis/yusron-afinanto')
+        ->assertStatus(200)
+        ->assertSee('NO. PRAHIPTI: REKOM/030324/FK0004')
+        ->assertSee('Program diet')
+        ->assertSee('"@type": "Person"', false);
 });
