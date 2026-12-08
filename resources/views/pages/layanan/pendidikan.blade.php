@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Psikologi Pendidikan & Psikotes Bekasi | P2JAPSI')
-@section('meta_description', 'Layanan psikologi pendidikan P2JAPSI Bekasi untuk orang tua, siswa, mahasiswa, guru, dan sekolah: psikotes kesiapan masuk SD, tes IQ, minat & bakat, serta kerja sama sekolah.')
+@section('meta_description', 'Layanan psikotes Bekasi, tes IQ Bekasi, tes minat bakat Bekasi, dan kesiapan masuk SD di P2JAPSI Harapan Indah untuk siswa, orang tua, guru, serta kerja sama sekolah.')
+@section('meta_keywords', 'tes iq bekasi, tes minat bakat bekasi, psikotes bekasi, psikotes terdekat, klinik psikologi di bekasi')
 
 @section('content')
 @php
