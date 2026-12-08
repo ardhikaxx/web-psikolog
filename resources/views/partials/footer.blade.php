@@ -3,7 +3,7 @@
         <div class="row g-4 g-lg-5">
             <div class="col-lg-4">
                 <div class="p2-footer-logo-wrap">
-                    <img src="{{ asset('assets/P2JAPSI.png') }}" alt="Logo P2JAPSI – Layanan Jasa Psikologi">
+                    <img src="{{ asset('assets/p2japsi-logo.webp') }}" alt="Logo P2JAPSI – Layanan Jasa Psikologi" width="640" height="295" loading="lazy">
                 </div>
                 <p class="text-white-50 mb-3">
                     Konsultan dan biro layanan jasa psikologi di kawasan Harapan Indah, Bekasi. Mendampingi individu, pasangan, keluarga, sekolah, dan perusahaan dengan pendekatan profesional.
