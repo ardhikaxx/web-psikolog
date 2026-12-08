@@ -141,10 +141,6 @@
         <div class="container position-relative" style="z-index: 2;">
             <div class="row align-items-center g-4">
                 <div class="col-lg-6 p2-hero-top-pad reveal-up">
-                    <span class="p2-pill-tag mb-3">
-                        <i data-lucide="map-pin" width="15" height="15" aria-hidden="true"></i>
-                        <span>Konsultan &amp; Biro Layanan Jasa Psikologi Bekasi</span>
-                    </span>
                     <h1 class="p2-hero-title">
                         Temukan Ketenangan, Pahami Diri, dan Tumbuh
                         <span class="p2-hero-accent">
@@ -295,21 +291,38 @@
 <!-- 2b. P2Japsi's Clients -->
 @include('partials.clients-marquee')
 
-<!-- Pita Topik Keahlian (Reactive Velocity Marquee) -->
-<section class="p2-marquee-strip" aria-label="Spektrum Layanan Psikologi P2JAPSI" data-marquee>
-    <div class="p2-marquee-track" data-marquee-track>
-        @foreach ([1, 2] as $loopCopy)
-            <div class="p2-marquee-group" @if($loopCopy === 2) aria-hidden="true" @endif>
-                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--blue"></span>Konsultasi Anak &amp; Remaja</span>
-                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--green"></span>Psikolog Dewasa &amp; Pasangan</span>
-                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--orange"></span>Hipnoterapi Klinis</span>
-                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--blue"></span>Asesmen Minat &amp; Bakat</span>
-                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--green"></span>Psikotes SDM &amp; Perusahaan</span>
-                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--orange"></span>Cognitive Behavior Therapy</span>
-                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--blue"></span>Parenting &amp; Tumbuh Kembang</span>
-                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--green"></span>Kelas Pengembangan Diri</span>
-            </div>
-        @endforeach
+<!-- Pita Topik Keahlian (Redesigned Interactive Capsule Marquee) -->
+@php
+    $marqueeTopics = [
+        ['label' => 'Konsultasi Anak & Remaja', 'icon' => 'smile', 'tone' => 'blue', 'url' => route('layanan.anak-remaja')],
+        ['label' => 'Psikolog Dewasa & Pasangan', 'icon' => 'heart-handshake', 'tone' => 'green', 'url' => route('layanan.dewasa-pasangan')],
+        ['label' => 'Hipnoterapi Klinis', 'icon' => 'sparkles', 'tone' => 'orange', 'url' => route('hipnoterapis')],
+        ['label' => 'Asesmen Minat & Bakat', 'icon' => 'compass', 'tone' => 'blue', 'url' => route('layanan.pendidikan')],
+        ['label' => 'Psikotes SDM & Perusahaan', 'icon' => 'briefcase', 'tone' => 'green', 'url' => route('layanan.industri-organisasi')],
+        ['label' => 'Cognitive Behavior Therapy', 'icon' => 'brain', 'tone' => 'orange', 'url' => route('layanan.dewasa-pasangan')],
+        ['label' => 'Parenting & Tumbuh Kembang', 'icon' => 'users', 'tone' => 'blue', 'url' => route('layanan.anak-remaja')],
+        ['label' => 'Kelas Pengembangan Diri', 'icon' => 'trending-up', 'tone' => 'green', 'url' => route('layanan.index')],
+    ];
+@endphp
+<section class="p2-marquee-strip" aria-label="Spektrum Layanan Psikologi P2JAPSI" data-marquee data-marquee-duration="34">
+    <div class="p2-marquee-viewport">
+        <div class="p2-marquee-track" data-marquee-track>
+            @foreach ([1, 2] as $loopCopy)
+                <div class="p2-marquee-group" @if($loopCopy === 2) aria-hidden="true" @endif>
+                    @foreach ($marqueeTopics as $topic)
+                        <a
+                            href="{{ $topic['url'] }}"
+                            class="p2-marquee-pill p2-marquee-pill--{{ $topic['tone'] }}"
+                            @if($loopCopy === 2) tabindex="-1" @endif>
+                            <span class="p2-marquee-pill-icon" aria-hidden="true">
+                                <i data-lucide="{{ $topic['icon'] }}" width="15" height="15"></i>
+                            </span>
+                            <span class="p2-marquee-pill-text">{{ $topic['label'] }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            @endforeach
+        </div>
     </div>
 </section>
 
