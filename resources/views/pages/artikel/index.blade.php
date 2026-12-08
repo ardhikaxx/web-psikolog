@@ -41,6 +41,7 @@
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                         <span class="p2-pill-tag p2-pill-tag--orange">Artikel Unggulan</span>
                         <span class="p2-pill-tag">{{ $featuredArticle['category'] }}</span>
+                        <span class="small fw-semibold" style="color: var(--p2-blue-dark);">Penerbit: {{ $featuredArticle['publisher'] }}</span>
                         <span class="small text-muted">{{ $featuredArticle['date'] }}</span>
                     </div>
                     <h2 class="h2 fw-bold mb-3">{{ $featuredArticle['title'] }}</h2>
@@ -99,15 +100,18 @@
                             data-article-card
                             data-category="{{ $item['category'] }}"
                             data-title="{{ $item['title'] }}"
-                            data-summary="{{ $item['summary'] }}">
+                            data-summary="{{ $item['publisher'] }} {{ $item['summary'] }}">
                             <article class="p2-media-card">
                                 <div class="p2-media-thumb">
-                                    <img src="{{ $item['image'] }}" alt="{{ $item['image_alt'] }}" loading="lazy">
+                                    <img src="{{ $item['image'] }}" alt="{{ $item['image_alt'] }}">
                                 </div>
                                 <div class="p2-media-body">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                                         <span class="p2-pill-tag p2-pill-tag--{{ $item['tone'] }}" style="font-size: 0.75rem;">{{ $item['category'] }}</span>
                                         <span class="small text-muted">{{ $item['date'] }}</span>
+                                    </div>
+                                    <div class="small fw-semibold mb-1" style="color: var(--p2-blue-dark);">
+                                        Penerbit: {{ $item['publisher'] }}
                                     </div>
                                     <h3 class="h5 fw-bold mb-2">{{ $item['title'] }}</h3>
                                     <p class="small mb-4 flex-grow-1">{{ $item['summary'] }}</p>
@@ -145,8 +149,9 @@
                         <div class="d-flex flex-column gap-3">
                             @foreach ($popularArticles as $pop)
                                 <a href="{{ route('artikel.' . $pop['slug']) }}" class="text-decoration-none d-block pb-3 border-bottom">
-                                    <span class="small fw-semibold d-block mb-1" style="color: var(--p2-blue-dark);">{{ $pop['category'] }}</span>
-                                    <span class="font-display fw-bold text-dark d-block" style="font-size: 0.95rem; line-height: 1.4;">{{ $pop['title'] }}</span>
+                                    <span class="small fw-semibold d-block mb-1" style="color: var(--p2-blue-dark);">{{ $pop['category'] }} &bull; {{ $pop['publisher'] }}</span>
+                                    <span class="font-display fw-bold text-dark d-block mb-1" style="font-size: 0.95rem; line-height: 1.4;">{{ $pop['title'] }}</span>
+                                    <span class="small text-muted d-block">{{ $pop['date'] }}</span>
                                 </a>
                             @endforeach
                         </div>
