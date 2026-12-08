@@ -5,6 +5,10 @@
 
 @section('content')
 @php
+    $timData = require resource_path('views/partials/tim-data.php');
+    $homePsychologists = collect($timData['psychologists'])
+        ->reject(fn (array $p): bool => $p['is_founder'])
+        ->values();
     $stats = [
         [
             'number' => 5,
@@ -403,19 +407,23 @@
         <div class="p2-card p-4 p-lg-5 reveal-up" style="background: linear-gradient(135deg, #FFFFFF 0%, #F6FAFD 100%);">
             <div class="row align-items-center g-4 g-lg-5">
                 <div class="col-md-5 col-lg-4">
-                    {{-- Placeholder foto resmi Founder: ganti blok div ini dengan <img> foto resmi saat tersedia --}}
-                    <div class="p2-portrait-frame p2-placeholder-dashed" role="img" aria-label="Placeholder foto profesional Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog">
-                        <div class="p2-portrait-initials">SR</div>
-                        <div class="font-display fw-bold text-dark mb-1">Foto Resmi Founder</div>
-                        <p class="small mb-2 px-2">Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog</p>
-                        <span class="p2-pill-tag" style="font-size: 0.75rem;">Slot Foto Profesional Siap Diperbarui</span>
+                    <div class="p2-portrait-frame p2-portrait-frame--photo">
+                        <img
+                            src="{{ asset('assets/images/tim/sitti-rahmah-marsidi.webp') }}"
+                            alt="Foto profesional Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog – Founder P2JAPSI"
+                            class="p2-portrait-cutout"
+                            width="405"
+                            height="580">
                     </div>
                 </div>
                 <div class="col-md-7 col-lg-8">
-                    <span class="p2-pill-tag p2-pill-tag--orange mb-3">Founder P2JAPSI</span>
+                    <span class="p2-pill-tag p2-pill-tag--orange mb-3">Founder P2JAPSI &bull; Psikolog Remaja - Dewasa</span>
                     <h2 class="p2-section-title mb-2">Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog</h2>
-                    <p class="fw-semibold mb-3" style="color: var(--p2-blue-dark);">
+                    <p class="fw-semibold mb-1" style="color: var(--p2-blue-dark);">
                         Founder P2JAPSI – Layanan Jasa Psikologi
+                    </p>
+                    <p class="small text-muted mb-3">
+                        SIPP: 20150132-2025-04-2002 &bull; STR.PK: PA00002069839687
                     </p>
                     <p class="mb-3">
                         Sebagai Founder P2JAPSI, Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog membangun dan mengarahkan P2JAPSI sebagai biro layanan jasa psikologi di kawasan Harapan Indah, Bekasi yang berpegang teguh pada standar profesionalisme dan pembelajaran berkelanjutan (<em>continuous improvement</em>).
@@ -438,7 +446,61 @@
     </div>
 </section>
 
-<!-- 6. Alasan Memilih P2JAPSI -->
+<!-- 6. Tim Psikolog P2JAPSI -->
+<section class="p2-section p2-surface-cream" id="tim-psikolog-beranda">
+    <div class="container">
+        <div class="row justify-content-between align-items-end g-3 mb-5 reveal-up">
+            <div class="col-lg-7">
+                <span class="p2-pill-tag mb-3">Tim Psikolog P2JAPSI</span>
+                <h2 class="p2-section-title mb-2">Didampingi Psikolog Profesional &amp; Berlisensi</h2>
+                <p class="mb-0">
+                    Kenali tim psikolog anak, remaja, dewasa, serta keluarga yang siap mendampingi Anda dan orang tercinta dengan hangat dan empati.
+                </p>
+            </div>
+            <div class="col-lg-auto d-flex align-items-center gap-2">
+                <button type="button" class="p2-carousel-btn" data-team-prev aria-label="Geser daftar psikolog ke kiri">
+                    <i data-lucide="chevron-left" width="20" height="20" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="p2-carousel-btn" data-team-next aria-label="Geser daftar psikolog ke kanan">
+                    <i data-lucide="chevron-right" width="20" height="20" aria-hidden="true"></i>
+                </button>
+                <a href="{{ route('psikolog.index') }}" class="btn-p2-outline bg-white ms-1">
+                    <span>Semua Psikolog</span>
+                    <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="p2-team-carousel" data-team-carousel tabindex="0" aria-label="Slider Tim Psikolog P2JAPSI">
+            @foreach ($homePsychologists as $psikolog)
+                <div class="p2-team-slide reveal-up">
+                    <article class="p2-card p2-card--hover d-flex flex-column">
+                        <a href="{{ $psikolog['detail_url'] }}" class="d-block">
+                            <div class="p2-portrait-frame p2-portrait-frame--photo p2-portrait-frame--sm mb-3">
+                                <img
+                                    src="{{ $psikolog['image'] }}"
+                                    alt="{{ $psikolog['image_alt'] }}"
+                                    class="p2-portrait-cutout">
+                            </div>
+                        </a>
+                        <span class="p2-pill-tag p2-pill-tag--{{ $psikolog['tone'] }} align-self-start mb-2" style="font-size: 0.75rem;">{{ $psikolog['role_badge'] }}</span>
+                        <h3 class="h5 fw-bold mb-1">
+                            <a href="{{ $psikolog['detail_url'] }}" class="text-dark text-decoration-none">{{ $psikolog['name'] }}</a>
+                        </h3>
+                        <p class="small text-muted mb-2">{{ $psikolog['licenses'][0] }}</p>
+                        <p class="small text-muted p2-team-summary mb-3">{{ $psikolog['summary'] }}</p>
+                        <a href="{{ $psikolog['detail_url'] }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2 mt-auto pt-2">
+                            <span>Lihat Profil Lengkap</span>
+                            <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- 7. Alasan Memilih P2JAPSI -->
 <section class="p2-section p2-surface-soft-blue">
     <div class="container">
         <div class="row justify-content-center text-center mb-5 reveal-up">
