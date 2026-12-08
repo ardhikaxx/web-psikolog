@@ -117,6 +117,11 @@
 
 <!-- 1. Hero Section (Two-Side Organic Split Layout) -->
 <section class="p2-hero">
+    <div class="p2-hero-aura" aria-hidden="true">
+        <span class="p2-aura-orb p2-aura-orb--blue"></span>
+        <span class="p2-aura-orb p2-aura-orb--green"></span>
+    </div>
+
     {{-- Delicate left-side orbital curves to balance right visual --}}
     <svg class="p2-hero-left-orbit d-none d-lg-block" viewBox="0 0 720 640" fill="none" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
         <circle cx="95" cy="520" r="250" stroke="rgba(30, 127, 195, 0.12)" stroke-width="1.4"/>
@@ -287,11 +292,29 @@
     </div>
 </section>
 
-<!-- 3. Mengenal Lebih Dekat P2JAPSI -->
-<section class="p2-section p2-surface-white">
+<!-- Pita Topik Keahlian (Reactive Velocity Marquee) -->
+<section class="p2-marquee-strip" aria-label="Spektrum Layanan Psikologi P2JAPSI" data-marquee>
+    <div class="p2-marquee-track" data-marquee-track>
+        @foreach ([1, 2] as $loopCopy)
+            <div class="p2-marquee-group" @if($loopCopy === 2) aria-hidden="true" @endif>
+                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--blue"></span>Konsultasi Anak &amp; Remaja</span>
+                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--green"></span>Psikolog Dewasa &amp; Pasangan</span>
+                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--orange"></span>Hipnoterapi Klinis</span>
+                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--blue"></span>Asesmen Minat &amp; Bakat</span>
+                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--green"></span>Psikotes SDM &amp; Perusahaan</span>
+                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--orange"></span>Cognitive Behavior Therapy</span>
+                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--blue"></span>Parenting &amp; Tumbuh Kembang</span>
+                <span class="p2-marquee-item"><span class="p2-marquee-dot p2-marquee-dot--green"></span>Kelas Pengembangan Diri</span>
+            </div>
+        @endforeach
+    </div>
+</section>
+
+<!-- 3. Mengenal Lebih Dekat P2JAPSI (Pinned Split-Scroll Storytelling) -->
+<section class="p2-section p2-surface-white" id="mengenal-p2japsi">
     <div class="container">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-6 reveal-up">
+        <div class="row g-5 align-items-start" data-pin-container>
+            <div class="col-lg-5" data-pin-content>
                 <span class="p2-pill-tag p2-pill-tag--green mb-3">Profil Perusahaan</span>
                 <h2 class="p2-section-title">Mengenal Lebih Dekat P2JAPSI</h2>
                 <p class="mb-3">
@@ -308,7 +331,7 @@
                         </div>
                         <div>
                             <h3 class="h5 fw-bold mb-2">Visi P2JAPSI</h3>
-                            <p class="mb-0 text-dark">
+                            <p class="mb-0 text-dark p2-word-highlight" data-word-highlight>
                                 &ldquo;Menjadikan P2Japsi sebagai perusahaan di bidang jasa psikologi yang mengutamakan profesionalisme dan continuous improvement.&rdquo;
                             </p>
                         </div>
@@ -316,42 +339,45 @@
                 </div>
             </div>
 
-            <div class="col-lg-6 reveal-up">
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <div class="p2-card" style="background-color: var(--p2-blue-soft); border-color: transparent;">
-                            <div class="p2-icon-box bg-white text-primary">
-                                <i data-lucide="user-check" width="24" height="24" aria-hidden="true"></i>
-                            </div>
-                            <h3 class="h5 fw-bold">Untuk Individu &amp; Keluarga</h3>
-                            <p class="mb-0 small">Pendampingan anak, remaja, dewasa, pasangan, serta layanan psikoterapi dan hipnoterapi yang aman dan rahasia.</p>
+            <div class="col-lg-7">
+                <div class="d-flex flex-column gap-4">
+                    <div class="p2-card p2-card--hover d-flex align-items-start gap-4" style="background-color: var(--p2-blue-soft); border-color: transparent;">
+                        <div class="p2-icon-box bg-white text-primary flex-shrink-0 mb-0">
+                            <i data-lucide="user-check" width="24" height="24" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3 class="h5 fw-bold mb-1">Untuk Individu &amp; Keluarga</h3>
+                            <p class="mb-0 small">Pendampingan anak, remaja, dewasa, pasangan, serta layanan psikoterapi dan hipnoterapi yang aman dan rahasia dengan pendekatan penuh empati.</p>
                         </div>
                     </div>
-                    <div class="col-sm-6">
-                        <div class="p2-card" style="background-color: var(--p2-green-soft); border-color: transparent;">
-                            <div class="p2-icon-box bg-white" style="color: var(--p2-green-dark);">
-                                <i data-lucide="book-open-check" width="24" height="24" aria-hidden="true"></i>
-                            </div>
-                            <h3 class="h5 fw-bold">Untuk Sekolah &amp; Pendidikan</h3>
-                            <p class="mb-0 small">Psikotes kesiapan masuk SD, tes IQ, asesmen minat bakat, dan program kerja sama pendampingan sekolah.</p>
+
+                    <div class="p2-card p2-card--hover d-flex align-items-start gap-4" style="background-color: var(--p2-green-soft); border-color: transparent;">
+                        <div class="p2-icon-box bg-white flex-shrink-0 mb-0" style="color: var(--p2-green-dark);">
+                            <i data-lucide="book-open-check" width="24" height="24" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3 class="h5 fw-bold mb-1">Untuk Sekolah &amp; Pendidikan</h3>
+                            <p class="mb-0 small">Psikotes kesiapan masuk SD, tes IQ, asesmen minat bakat siswa, pemetaan gaya belajar, hingga program kerja sama pendampingan sekolah.</p>
                         </div>
                     </div>
-                    <div class="col-sm-6">
-                        <div class="p2-card" style="background-color: var(--p2-orange-soft); border-color: transparent;">
-                            <div class="p2-icon-box bg-white" style="color: var(--p2-orange-dark);">
-                                <i data-lucide="building" width="24" height="24" aria-hidden="true"></i>
-                            </div>
-                            <h3 class="h5 fw-bold">Untuk Perusahaan &amp; HRD</h3>
-                            <p class="mb-0 small">Psikotes karyawan, asesmen center, layanan head hunter, dan psikoedukasi bagi organisasi dan instansi.</p>
+
+                    <div class="p2-card p2-card--hover d-flex align-items-start gap-4" style="background-color: var(--p2-orange-soft); border-color: transparent;">
+                        <div class="p2-icon-box bg-white flex-shrink-0 mb-0" style="color: var(--p2-orange-dark);">
+                            <i data-lucide="building" width="24" height="24" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3 class="h5 fw-bold mb-1">Untuk Perusahaan &amp; HRD</h3>
+                            <p class="mb-0 small">Psikotes karyawan, asesmen center kompetensi, layanan head hunter, dan psikoedukasi bagi organisasi serta instansi.</p>
                         </div>
                     </div>
-                    <div class="col-sm-6">
-                        <div class="p2-card" style="background-color: var(--p2-cream); border-color: var(--p2-border);">
-                            <div class="p2-icon-box bg-white" style="color: var(--p2-blue-dark);">
-                                <i data-lucide="award" width="24" height="24" aria-hidden="true"></i>
-                            </div>
-                            <h3 class="h5 fw-bold">Kelas Pengembangan Diri</h3>
-                            <p class="mb-0 small">Program pengembangan diri bagi individu, komunitas, serta kelas Mahir Alat Tes Psikologi bagi kalangan psikologi.</p>
+
+                    <div class="p2-card p2-card--hover d-flex align-items-start gap-4" style="background-color: var(--p2-cream); border-color: var(--p2-border);">
+                        <div class="p2-icon-box bg-white flex-shrink-0 mb-0" style="color: var(--p2-blue-dark);">
+                            <i data-lucide="award" width="24" height="24" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3 class="h5 fw-bold mb-1">Kelas Pengembangan Diri</h3>
+                            <p class="mb-0 small">Program pengembangan diri bagi individu dan komunitas, serta kelas Mahir Alat Tes Psikologi khusus bagi kalangan psikologi.</p>
                         </div>
                     </div>
                 </div>
@@ -359,6 +385,13 @@
         </div>
     </div>
 </section>
+
+<!-- Dynamic Wave Transition White -> Cream -->
+<div class="p2-wave-divider p2-wave-divider--to-cream" data-wave-divider aria-hidden="true">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none">
+        <path d="M0,24 C320,62 640,-8 960,28 C1180,50 1340,34 1440,18 L1440,56 L0,56 Z"/>
+    </svg>
+</div>
 
 <!-- 4. Layanan Unggulan -->
 <section class="p2-section p2-surface-cream">
@@ -404,7 +437,7 @@
 <!-- 5. Section Khusus Founder -->
 <section class="p2-section p2-surface-white">
     <div class="container">
-        <div class="p2-card p-4 p-lg-5 reveal-up" style="background: linear-gradient(135deg, #FFFFFF 0%, #F6FAFD 100%);">
+        <div class="p2-card p-4 p-lg-5 p2-founder-spotlight reveal-up" style="background: linear-gradient(135deg, #FFFFFF 0%, #F6FAFD 100%);">
             <div class="row align-items-center g-4 g-lg-5">
                 <div class="col-md-5 col-lg-4">
                     <div class="p2-portrait-frame p2-portrait-frame--photo">
@@ -499,6 +532,13 @@
         </div>
     </div>
 </section>
+
+<!-- Dynamic Wave Transition Cream -> Soft Blue -->
+<div class="p2-wave-divider p2-wave-divider--cream-to-blue" data-wave-divider aria-hidden="true">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none">
+        <path d="M0,18 C360,58 760,-6 1120,34 C1280,50 1380,32 1440,22 L1440,56 L0,56 Z"/>
+    </svg>
+</div>
 
 <!-- 7. Alasan Memilih P2JAPSI -->
 <section class="p2-section p2-surface-soft-blue">
