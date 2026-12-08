@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Psikolog Anak & Remaja Bekasi | P2JAPSI – Layanan Jasa Psikologi')
-@section('meta_description', 'Layanan konsultasi psikolog anak dan remaja di P2JAPSI Harapan Indah, Bekasi. Mendampingi perkembangan emosi, perilaku, belajar, sosial, asesmen psikologi, dan orang tua.')
+@section('meta_description', 'Layanan psikolog anak Bekasi dan psikolog keluarga di P2JAPSI Harapan Indah, Bekasi. Mendampingi perkembangan emosi, perilaku, belajar, sosial, asesmen psikologi, dan orang tua.')
+@section('meta_keywords', 'psikolog anak bekasi, psikolog keluarga bekasi, konsultasi psikolog di bekasi, psikolog harapan indah, praktek psikolog terdekat')
 
 @section('content')
 @php
