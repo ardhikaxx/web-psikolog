@@ -58,6 +58,11 @@ test('schedule pages never advertise saturday hours', function () {
 test('seo metadata and json-ld schema are rendered', function () {
     $this->get('/')
         ->assertStatus(200)
+        ->assertSee('<meta name="keywords"', false)
+        ->assertSee('psikolog harapan indah', false)
+        ->assertSee('hipnoterapi bekasi', false)
+        ->assertSee('tes minat bakat bekasi', false)
+        ->assertSee('biaya psikolog bekasi', false)
         ->assertSee('<meta property="og:title"', false)
         ->assertSee('<link rel="canonical"', false)
         ->assertSee('application/ld+json', false);
@@ -162,21 +167,21 @@ test('layout includes gsap, scrolltrigger, and flip animation assets', function 
 
 test('beranda renders p2japsi clients rounded auto-scroll marquee with all 15 hd logos', function () {
     $expectedLogos = [
-        'pt-motasa-indonesia.png',
-        'pt-kastara-teknologi-internasional.png',
-        'swi-logistics.png',
-        'ori-composite-company.png',
-        'bsp.png',
-        'a-and-a.png',
-        'pt-sadhana-ekapraya-amitra.png',
-        'cv-b.png',
-        'partner-tb.png',
-        'berindo-jaya.png',
-        'pt-samamaju-prima.png',
-        'ott-logistics.png',
-        'semesta-mitra-sejahtera.png',
-        'lege-coffee-toastie.png',
-        'sakuraland.png',
+        'pt-motasa-indonesia.webp',
+        'pt-kastara-teknologi-internasional.webp',
+        'swi-logistics.webp',
+        'ori-composite-company.webp',
+        'bsp.webp',
+        'a-and-a.webp',
+        'pt-sadhana-ekapraya-amitra.webp',
+        'cv-b.webp',
+        'partner-tb.webp',
+        'berindo-jaya.webp',
+        'pt-samamaju-prima.webp',
+        'ott-logistics.webp',
+        'semesta-mitra-sejahtera.webp',
+        'lege-coffee-toastie.webp',
+        'sakuraland.webp',
     ];
 
     $response = $this->get('/');
