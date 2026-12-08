@@ -155,3 +155,39 @@ test('layout includes gsap, scrolltrigger, and flip animation assets', function 
         ->assertSee('data-word-highlight', false)
         ->assertSee('data-timeline-stack', false);
 });
+
+test('beranda renders p2japsi clients rounded auto-scroll marquee with all 15 hd logos', function () {
+    $expectedLogos = [
+        'pt-motasa-indonesia.png',
+        'pt-kastara-teknologi-internasional.png',
+        'swi-logistics.png',
+        'ori-composite-company.png',
+        'bsp.png',
+        'a-and-a.png',
+        'pt-sadhana-ekapraya-amitra.png',
+        'cv-b.png',
+        'partner-tb.png',
+        'berindo-jaya.png',
+        'pt-samamaju-prima.png',
+        'ott-logistics.png',
+        'semesta-mitra-sejahtera.png',
+        'lege-coffee-toastie.png',
+        'sakuraland.png',
+    ];
+
+    $response = $this->get('/');
+
+    $response->assertStatus(200)
+        ->assertSee('id="p2japsi-clients"', false)
+        ->assertSee('P2Japsi&rsquo;s Clients', false)
+        ->assertSee('p2-clients-marquee', false)
+        ->assertSee('p2-client-circle', false)
+        ->assertSee('p2-client-name', false)
+        ->assertSee('PT. Motasa Indonesia')
+        ->assertSee('SakuraLand');
+
+    foreach ($expectedLogos as $logo) {
+        $response->assertSee('assets/logo-partners/'.$logo, false);
+        expect(file_exists(public_path('assets/logo-partners/'.$logo)))->toBeTrue();
+    }
+});
