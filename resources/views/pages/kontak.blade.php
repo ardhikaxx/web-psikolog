@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Kontak Kami & Lokasi P2JAPSI Bekasi | P2JAPSI – Layanan Jasa Psikologi')
-@section('meta_description', 'Hubungi P2JAPSI Bekasi melalui telepon 081299984321, WhatsApp 081901122321, atau kunjungi lokasi kami di Jl. Taman Heliconia No.92 Blk HN5, Harapan Indah / Tarumajaya, Bekasi.')
+@section('meta_description', 'Alamat klinik psikologi dan praktek psikolog terdekat di Harapan Indah, Bekasi (P2JAPSI). Hubungi telepon 081299984321 atau WhatsApp 081901122321 untuk jadwal konsultasi.')
+@section('meta_keywords', 'alamat psikolog terdekat, kantor psikolog terdekat, tempat psikolog terdekat, klinik psikolog bekasi, praktek psikolog terdekat, psikolog harapan indah')
 
 @section('content')
 <section class="p2-page-hero">
