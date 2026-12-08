@@ -6,7 +6,7 @@
 @section('content')
 @php
     $timData = require resource_path('views/partials/tim-data.php');
-    $hypnotherapists = $timData['hypnotherapists'];
+    $hipno = collect($timData['hypnotherapists'])->firstWhere('slug', 'yusron-afinanto');
     $benefits = [
         [
             'title' => 'Membantu Relaksasi Mendalam',
@@ -229,66 +229,55 @@
             </div>
         </div>
 
-        <div class="p2-team-grid">
-            @foreach ($hypnotherapists as $hipno)
-                @php
-                    $topCases = array_slice($hipno['cases'], 0, 3);
-                    $remainingCases = count($hipno['cases']) - count($topCases);
-                @endphp
-                <div class="reveal-up">
-                    <article class="p2-card p2-card--hover p2-team-card d-flex flex-column">
-                        <div class="row g-4 align-items-stretch p2-team-card-row">
-                            <div class="col-sm-5 d-flex">
-                                <a href="{{ $hipno['detail_url'] }}" class="d-block w-100 h-100">
-                                    <div class="p2-portrait-frame p2-portrait-frame--photo p2-portrait-frame--team">
-                                        <img
-                                            src="{{ $hipno['image'] }}"
-                                            alt="{{ $hipno['image_alt'] }}"
-                                            class="p2-portrait-cutout">
-                                    </div>
-                                </a>
+        @if ($hipno)
+            <article class="p2-card p2-card--hover p-4 p-lg-5 reveal-up" style="background: linear-gradient(135deg, #FFFFFF 0%, #F7FBF3 100%);">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-md-5 col-lg-4">
+                        <a href="{{ $hipno['detail_url'] }}" class="d-block">
+                            <div class="p2-portrait-frame p2-portrait-frame--photo">
+                                <img
+                                    src="{{ $hipno['image'] }}"
+                                    alt="{{ $hipno['image_alt'] }}"
+                                    class="p2-portrait-cutout">
                             </div>
-                            <div class="col-sm-7 d-flex flex-column">
-                                <span class="p2-pill-tag p2-pill-tag--{{ $hipno['tone'] }} align-self-start mb-2">{{ $hipno['role_badge'] }}</span>
-                                <h3 class="p2-team-name fw-bold mb-2">
-                                    <a href="{{ $hipno['detail_url'] }}" class="text-dark text-decoration-none">{{ $hipno['name'] }}</a>
-                                </h3>
+                        </a>
+                    </div>
+                    <div class="col-md-7 col-lg-8 d-flex flex-column">
+                        <span class="p2-pill-tag p2-pill-tag--{{ $hipno['tone'] }} align-self-start mb-3">{{ $hipno['role_badge'] }}</span>
+                        <h3 class="h2 fw-bold mb-2">
+                            <a href="{{ $hipno['detail_url'] }}" class="text-dark text-decoration-none">{{ $hipno['name'] }}</a>
+                        </h3>
 
-                                <div class="mb-2">
-                                    <span class="badge rounded-pill text-bg-light border text-dark fw-semibold" style="font-size: 0.72rem;">{{ $hipno['licenses'][0] }}</span>
-                                </div>
-
-                                <p class="small text-muted p2-team-summary mb-3">{{ $hipno['summary'] }}</p>
-
-                                <div class="d-flex flex-wrap gap-1 mb-3">
-                                    @foreach ($topCases as $caseItem)
-                                        <span class="p2-case-chip">{{ $caseItem }}</span>
-                                    @endforeach
-                                    @if ($remainingCases > 0)
-                                        <span class="p2-case-chip" style="background: var(--p2-blue-soft); border-color: transparent; color: var(--p2-blue-dark);">+{{ $remainingCases }} topik lainnya</span>
-                                    @endif
-                                </div>
-
-                                <div class="d-flex flex-wrap gap-2 mt-auto pt-2">
-                                    <a href="{{ $hipno['detail_url'] }}" class="btn-p2-primary py-2 px-3" style="font-size: 0.85rem;">
-                                        <span>Lihat Profil Lengkap</span>
-                                    </a>
-                                    <a
-                                        href="https://wa.me/6281901122321?text={{ urlencode('Halo Admin P2JAPSI, saya ingin menanyakan jadwal sesi hipnoterapi bersama ' . $hipno['name'] . '.') }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="btn-p2-outline py-2 px-3"
-                                        style="font-size: 0.85rem;">
-                                        <i data-lucide="message-circle" width="15" height="15" aria-hidden="true"></i>
-                                        <span>Tanya Jadwal Sesi</span>
-                                    </a>
-                                </div>
-                            </div>
+                        <div class="mb-3">
+                            <span class="badge rounded-pill text-bg-light border text-dark fw-semibold" style="font-size: 0.78rem;">{{ $hipno['licenses'][0] }}</span>
                         </div>
-                    </article>
+
+                        <p class="mb-3">{{ $hipno['summary'] }}</p>
+
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            @foreach ($hipno['cases'] as $caseItem)
+                                <span class="p2-case-chip">{{ $caseItem }}</span>
+                            @endforeach
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="{{ $hipno['detail_url'] }}" class="btn-p2-primary">
+                                <span>Lihat Profil Lengkap</span>
+                                <i data-lucide="user" width="17" height="17" aria-hidden="true"></i>
+                            </a>
+                            <a
+                                href="https://wa.me/6281901122321?text={{ urlencode('Halo Admin P2JAPSI, saya ingin menanyakan jadwal sesi hipnoterapi bersama ' . $hipno['name'] . '.') }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-p2-outline">
+                                <i data-lucide="message-circle" width="17" height="17" aria-hidden="true"></i>
+                                <span>Tanya Jadwal Sesi</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-            @endforeach
-        </div>
+            </article>
+        @endif
     </div>
 </section>
 
