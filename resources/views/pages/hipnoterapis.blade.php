@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Layanan Hipnoterapis Profesional | P2JAPSI Bekasi')
-@section('meta_description', 'Layanan hipnoterapi profesional di P2JAPSI Bekasi. Pahami proses, manfaat, persiapan sebelum sesi, serta pentingnya konsultasi awal bersama tim profesional kami.')
+@section('meta_description', 'Klinik hipnoterapi Bekasi & hypnotherapy Harapan Indah di P2JAPSI. Layanan hipnoterapi terdekat yang aman bersama praktisi bersertifikat PRAHIPTI. Konsultasikan jadwal dan biaya hipnoterapi Bekasi.')
+@section('meta_keywords', 'hipnoterapi bekasi, hipnoterapi di bekasi, hipnoterapi harapan indah, hipnoterapi terdekat, hypnotherapy bekasi, hypnotherapy di bekasi, klinik hipnoterapi bekasi, biaya hipnoterapi bekasi')
 
 @section('content')
 @php
