@@ -23,17 +23,14 @@
     "description": "{{ $article['summary'] }}",
     "image": "{{ $article['image'] }}",
     "datePublished": "{{ $article['date_iso'] }}",
+    "isBasedOn": "{{ $article['source_url'] }}",
     "author": {
-        "@@type": "Organization",
-        "name": "P2JAPSI – Layanan Jasa Psikologi"
+        "@@type": "Person",
+        "name": "{{ $article['author'] }}"
     },
     "publisher": {
         "@@type": "Organization",
-        "name": "P2JAPSI – Layanan Jasa Psikologi",
-        "logo": {
-            "@@type": "ImageObject",
-            "url": "{{ asset('assets/P2JAPSI.png') }}"
-        }
+        "name": "{{ $article['publisher'] }}"
     },
     "mainEntityOfPage": {
         "@@type": "WebPage",
@@ -56,6 +53,10 @@
                 ])
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
                     <span class="p2-pill-tag p2-pill-tag--{{ $article['tone'] }}">{{ $article['category'] }}</span>
+                    <span class="small fw-semibold d-inline-flex align-items-center gap-1" style="color: var(--p2-blue-dark);">
+                        <i data-lucide="building-2" width="15" height="15" aria-hidden="true"></i>
+                        <span>Penerbit: {{ $article['publisher'] }}</span>
+                    </span>
                     <span class="small text-muted d-inline-flex align-items-center gap-1">
                         <i data-lucide="calendar" width="15" height="15" aria-hidden="true"></i>
                         <span>{{ $article['date'] }}</span>
@@ -98,8 +99,24 @@
                     @endforeach
                 </article>
 
+                <!-- Referensi & Sumber Artikel Asli -->
+                <div class="p2-card p-4 mt-5 reveal-up" style="background-color: var(--p2-blue-soft); border-color: transparent;">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                        <div>
+                            <span class="small fw-bold text-uppercase d-block mb-1" style="color: var(--p2-blue-dark); letter-spacing: 0.04em;">Sumber Artikel Asli Indonesia</span>
+                            <p class="small text-dark mb-1">
+                                Ringkasan edukasi ini disusun mengacu pada artikel terbitan <strong>{{ $article['publisher'] }}</strong> ({{ $article['author'] }}) pada <strong>{{ $article['date'] }}</strong>.
+                            </p>
+                        </div>
+                        <a href="{{ $article['source_url'] }}" target="_blank" rel="noopener noreferrer" class="btn-p2-outline bg-white flex-shrink-0">
+                            <span>Buka Artikel {{ $article['publisher'] }}</span>
+                            <i data-lucide="external-link" width="16" height="16" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
                 <!-- Ajakan Mengenal Layanan P2JAPSI -->
-                <div class="p2-card p-4 p-lg-5 mt-5 reveal-up" style="background-color: var(--p2-cream);">
+                <div class="p2-card p-4 p-lg-5 mt-4 reveal-up" style="background-color: var(--p2-cream);">
                     <div class="row align-items-center g-4">
                         <div class="col-md-8">
                             <span class="p2-pill-tag mb-2">Edukasi &amp; Pendampingan P2JAPSI</span>
@@ -142,12 +159,15 @@
                 <div class="col-md-6 col-lg-4 reveal-up">
                     <article class="p2-media-card">
                         <div class="p2-media-thumb">
-                            <img src="{{ $rel['image'] }}" alt="{{ $rel['image_alt'] }}" loading="lazy">
+                            <img src="{{ $rel['image'] }}" alt="{{ $rel['image_alt'] }}">
                         </div>
                         <div class="p2-media-body">
                             <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
                                 <span class="p2-pill-tag p2-pill-tag--{{ $rel['tone'] }}" style="font-size: 0.75rem;">{{ $rel['category'] }}</span>
                                 <span class="small text-muted">{{ $rel['date'] }}</span>
+                            </div>
+                            <div class="small fw-semibold mb-1" style="color: var(--p2-blue-dark);">
+                                Penerbit: {{ $rel['publisher'] }}
                             </div>
                             <h3 class="h5 fw-bold mb-2">{{ $rel['title'] }}</h3>
                             <p class="small mb-4 flex-grow-1">{{ $rel['summary'] }}</p>
