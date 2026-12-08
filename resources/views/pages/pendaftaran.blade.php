@@ -39,7 +39,8 @@
         'Psikologi Pendidikan & Psikotes (IQ / Kesiapan SD / Minat Bakat)',
         'Hipnoterapi',
         'Psikoterapi',
-        'Kelas Pengembangan Diri / Mahir Alat Tes Psikologi',
+        'Program Pengembangan Diri – Evaforia Academy (Anak, Remaja, Dewasa)',
+        'Kelas Mahir Alat Tes Psikologi',
         'Psikologi Industri & Organisasi (Perusahaan / HRD)',
     ];
 @endphp
