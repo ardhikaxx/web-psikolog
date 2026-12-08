@@ -37,8 +37,8 @@
             'tone' => 'orange',
         ],
         [
-            'title' => 'Pengembangan Diri &amp; Mahir Alat Tes',
-            'desc' => 'Beragam kelas pengembangan diri untuk individu, komunitas, serta pelatihan Mahir Alat Tes Psikologi bagi kalangan psikologi.',
+            'title' => 'Pengembangan Diri &amp; Evaforia Academy',
+            'desc' => 'Kelas keterampilan sosial, kepercayaan diri, kontrol kecemasan, public speaking, kelola amarah, art therapy, hingga pelatihan Mahir Alat Tes Psikologi.',
             'icon' => 'graduation-cap',
             'tone' => 'green',
         ],
@@ -87,7 +87,7 @@
     <div class="container">
         <div class="row justify-content-center text-center mb-5 reveal-up">
             <div class="col-lg-8">
-                <span class="p2-pill-tag p2-pill-tag--green mb-3">Empat Bidang Layanan Utama</span>
+                <span class="p2-pill-tag p2-pill-tag--green mb-3">Lima Bidang Layanan Utama</span>
                 <h2 class="p2-section-title">Pilih Kategori Layanan Sesuai Kebutuhan Anda</h2>
                 <p class="mb-0">Pelajari ruang lingkup, manfaat, serta alur konsultasi pada masing-masing bidang layanan P2JAPSI.</p>
             </div>
@@ -188,6 +188,31 @@
                         </p>
                         <a href="{{ route('layanan.industri-organisasi') }}" class="btn-p2-primary">
                             <span>Pelajari Industri &amp; Organisasi</span>
+                            <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. Program Pengembangan Diri (Evaforia Academy) -->
+            <article class="p2-card p-4 p-lg-5 reveal-up" style="background: #F6FBF2;">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-5">
+                        <div class="p2-media-thumb rounded-4">
+                            <img src="{{ asset('assets/images/artikel-kepercayaan-diri.webp') }}" alt="Program Pengembangan Diri Evaforia Academy untuk anak, remaja, dan dewasa" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <span class="p2-pill-tag p2-pill-tag--green mb-3">Bidang 05 &middot; Evaforia Academy</span>
+                        <h3 class="h2 fw-bold mb-3">Program Pengembangan Diri (Anak, Remaja, Dewasa)</h3>
+                        <p class="mb-3">
+                            <strong>Evaforia Academy</strong> menghadirkan kelas pengembangan diri yang interaktif dan aplikatif untuk membantu anak, remaja, maupun dewasa membangun rasa percaya diri, ketenangan emosi, dan kemampuan komunikasi yang kuat.
+                        </p>
+                        <p class="small text-muted mb-4">
+                            Mencakup: Kelas Keterampilan Sosial &middot; Kelas Kepercayaan Diri &middot; Kelas Kontrol Kecemasan &middot; Kelas Public Speaking &middot; Kelas Kelola Amarah &middot; Art Therapy &middot; dan lainnya
+                        </p>
+                        <a href="{{ route('layanan.pengembangan-diri') }}" class="btn-p2-green">
+                            <span>Pelajari Evaforia Academy</span>
                             <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
                         </a>
                     </div>
