@@ -292,6 +292,9 @@
     </div>
 </section>
 
+<!-- 2b. P2Japsi's Clients -->
+@include('partials.clients-marquee')
+
 <!-- Pita Topik Keahlian (Reactive Velocity Marquee) -->
 <section class="p2-marquee-strip" aria-label="Spektrum Layanan Psikologi P2JAPSI" data-marquee>
     <div class="p2-marquee-track" data-marquee-track>
