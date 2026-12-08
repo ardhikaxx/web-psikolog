@@ -120,32 +120,3 @@
     'text' => 'Sampaikan kebutuhan Anda kepada admin P2JAPSI agar kami dapat membantu mencocokkan jadwal dan psikolog yang paling sesuai.',
 ])
 @endsection
-
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const buttons = document.querySelectorAll('[data-psikolog-filter]');
-    const cards = document.querySelectorAll('[data-psikolog-card]');
-    const countEl = document.getElementById('p2PsikologCount');
-
-    buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const selected = btn.getAttribute('data-psikolog-filter');
-            buttons.forEach((b) => b.classList.remove('is-active'));
-            btn.classList.add('is-active');
-
-            let visible = 0;
-            cards.forEach((card) => {
-                const match = selected === 'Semua' || card.getAttribute('data-category') === selected;
-                card.classList.toggle('d-none', !match);
-                if (match) visible += 1;
-            });
-
-            if (countEl) {
-                countEl.textContent = `Menampilkan ${visible} psikolog resmi P2JAPSI`;
-            }
-        });
-    });
-});
-</script>
-@endpush
