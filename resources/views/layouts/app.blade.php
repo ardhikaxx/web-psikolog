@@ -78,6 +78,9 @@
     @stack('schema')
 </head>
 <body>
+    <div class="p2-scroll-progress" aria-hidden="true">
+        <span class="p2-scroll-progress-bar" data-scroll-progress></span>
+    </div>
     <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
 
     @include('partials.navbar')
@@ -94,6 +97,11 @@
 
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- GSAP 3, ScrollTrigger & Flip CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
 
     <!-- Custom P2JAPSI Scripts -->
     <script src="{{ asset('assets/js/p2japsi.js') }}"></script>
