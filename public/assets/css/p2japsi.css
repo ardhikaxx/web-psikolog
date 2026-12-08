@@ -1245,6 +1245,11 @@ a:hover {
     height: 100%;
 }
 
+.row > [class*="col"] > .p2-card.p2-card--fit:only-child,
+.p2-card--fit {
+    height: auto;
+}
+
 .p2-card--hover:hover {
     transform: translate3d(0, -4px, 0);
     box-shadow: var(--p2-shadow-md);
@@ -1297,8 +1302,162 @@ a:hover {
     overflow: hidden;
 }
 
+.p2-portrait-frame--photo {
+    padding: 16px 12px 0;
+    justify-content: flex-end;
+    background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, var(--p2-blue-soft) 55%, #EBF5EC 100%);
+}
+
+.p2-portrait-cutout {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+}
+
+.p2-case-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    background: var(--p2-cream);
+    border: 1px solid var(--p2-border);
+    color: var(--p2-ink);
+    line-height: 1.4;
+}
+
 .p2-portrait-frame--sm {
     aspect-ratio: 4 / 3;
+}
+
+/* Uniform Team Card Grid (Psikolog & Hipnoterapis) */
+.p2-team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 992px) {
+    .p2-team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+    }
+}
+
+.p2-team-card {
+    height: 100%;
+    padding: 24px;
+}
+
+.p2-team-card-row {
+    height: 100%;
+}
+
+.p2-portrait-frame--team {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+}
+
+@media (min-width: 576px) {
+    .p2-portrait-frame--team {
+        aspect-ratio: auto;
+        min-height: 270px;
+    }
+
+    .p2-portrait-frame--team .p2-portrait-cutout {
+        max-height: 295px;
+    }
+}
+
+.p2-team-name {
+    font-size: 1.1rem;
+    line-height: 1.32;
+}
+
+.p2-team-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.55;
+}
+
+/* Swipeable Team Carousel on Beranda */
+.p2-team-carousel {
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 4px 2px 12px;
+    cursor: grab;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.p2-team-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.p2-team-carousel.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.p2-team-slide {
+    flex: 0 0 85%;
+    display: flex;
+    scroll-snap-align: start;
+}
+
+.p2-team-slide > .p2-card {
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .p2-team-slide {
+        flex: 0 0 calc((100% - 1.5rem) / 2);
+    }
+}
+
+@media (min-width: 992px) {
+    .p2-team-slide {
+        flex: 0 0 calc((100% - 3rem) / 3);
+    }
+}
+
+.p2-carousel-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    border: 1.5px solid var(--p2-border-strong);
+    background: var(--p2-white);
+    color: var(--p2-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.p2-carousel-btn:hover:not(:disabled) {
+    background: var(--p2-blue);
+    border-color: var(--p2-blue);
+    color: var(--p2-white);
+    transform: translateY(-1px);
+}
+
+.p2-carousel-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 .p2-portrait-initials {
