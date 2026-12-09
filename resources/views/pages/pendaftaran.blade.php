@@ -220,13 +220,35 @@
                             Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211
                         </p>
                         <div class="d-flex flex-column gap-2 small mb-3">
-                            <div><strong>Telepon:</strong> <a href="tel:+6281299984321" class="tabular-nums">081299984321</a></div>
-                            <div><strong>WhatsApp:</strong> <a href="https://wa.me/6281901122321" target="_blank" rel="noopener noreferrer" class="tabular-nums">081901122321</a></div>
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <span><strong>Telepon:</strong> <a href="tel:+6281299984321" class="tabular-nums">081299984321</a></span>
+                                <button type="button" class="p2-copy-btn p2-copy-btn--compact" data-copy-text="081299984321" data-copy-label="Nomor Telepon" aria-label="Salin nomor telepon">
+                                    <i data-lucide="copy" width="13" height="13" aria-hidden="true"></i>
+                                    <span>Salin</span>
+                                </button>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <span><strong>WhatsApp:</strong> <a href="https://wa.me/6281901122321" target="_blank" rel="noopener noreferrer" class="tabular-nums">081901122321</a></span>
+                                <button type="button" class="p2-copy-btn p2-copy-btn--compact" data-copy-text="081901122321" data-copy-label="Nomor WhatsApp" aria-label="Salin nomor WhatsApp">
+                                    <i data-lucide="copy" width="13" height="13" aria-hidden="true"></i>
+                                    <span>Salin</span>
+                                </button>
+                            </div>
                         </div>
-                        <a href="https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29" target="_blank" rel="noopener noreferrer" class="btn-p2-outline bg-white w-100">
-                            <i data-lucide="map-pin" width="17" height="17" aria-hidden="true"></i>
-                            <span>Buka Petunjuk Arah Google Maps</span>
-                        </a>
+                        <div class="d-flex flex-column gap-2">
+                            <a href="https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29" target="_blank" rel="noopener noreferrer" class="btn-p2-outline bg-white w-100">
+                                <i data-lucide="map-pin" width="17" height="17" aria-hidden="true"></i>
+                                <span>Buka Petunjuk Arah Google Maps</span>
+                            </a>
+                            <button
+                                type="button"
+                                class="p2-copy-btn bg-white"
+                                data-copy-text="Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211"
+                                data-copy-label="Alamat P2JAPSI">
+                                <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
+                                <span>Salin Alamat Klinik</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
