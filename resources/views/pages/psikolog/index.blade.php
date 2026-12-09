@@ -6,7 +6,7 @@
         ->values()
         ->all();
     $psychologists = array_merge($timData['psychologists'], $additionalHypnotherapists);
-    $categories = ['Semua', 'Psikolog Anak - Remaja', 'Psikolog Remaja - Dewasa', 'Hipnoterapis'];
+    $categories = ['Semua', 'Psikolog Anak', 'Psikolog Remaja dan Dewasa', 'Psikolog Pasangan/Keluarga', 'Hipnoterapis'];
 @endphp
 
 @extends('layouts.app')
@@ -63,7 +63,7 @@
                     $topCases = array_slice($psikolog['cases'], 0, 3);
                     $remainingCases = count($psikolog['cases']) - count($topCases);
                 @endphp
-                <div class="reveal-up" data-psikolog-card data-category="{{ $psikolog['category'] }}">
+                <div class="reveal-up" data-psikolog-card data-category="{{ $psikolog['category'] }}" data-categories="{{ implode('|', $psikolog['categories'] ?? [$psikolog['category']]) }}">
                     <article class="p2-card p2-card--hover p2-team-card d-flex flex-column">
                         <div class="row g-4 align-items-stretch p2-team-card-row">
                             <div class="col-sm-5 d-flex">
@@ -82,8 +82,11 @@
                                     <a href="{{ $psikolog['detail_url'] }}" class="text-dark text-decoration-none">{{ $psikolog['name'] }}</a>
                                 </h2>
 
-                                <div class="mb-2">
+                                <div class="d-flex flex-wrap gap-1 mb-2">
                                     <span class="badge rounded-pill text-bg-light border text-dark fw-semibold" style="font-size: 0.72rem;">{{ $psikolog['licenses'][0] }}</span>
+                                    @if (!empty($psikolog['experience']))
+                                        <span class="badge rounded-pill fw-semibold" style="font-size: 0.72rem; background: var(--p2-orange-soft); color: var(--p2-orange-dark);">{{ $psikolog['experience'] }}</span>
+                                    @endif
                                 </div>
 
                                 <p class="small text-muted p2-team-summary mb-3">{{ $psikolog['summary'] }}</p>
