@@ -386,6 +386,8 @@ a:hover {
 }
 
 .p2-nav-cta {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -400,16 +402,70 @@ a:hover {
     white-space: nowrap;
     flex-shrink: 0;
     box-shadow: 0 8px 18px -5px rgba(247, 148, 29, 0.44);
-    transition: background-color 0.3s var(--p2-ease), transform 0.3s var(--p2-ease), box-shadow 0.3s var(--p2-ease);
+    transition: background-color 0.3s var(--p2-ease), transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s var(--p2-ease);
+    animation: p2NavCtaPulse 3.6s ease-in-out infinite;
     will-change: transform;
+}
+
+.p2-nav-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(110deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-20deg);
+    pointer-events: none;
+    animation: p2NavCtaShimmer 4.2s ease-in-out infinite;
+}
+
+.p2-nav-cta svg,
+.p2-nav-cta i {
+    transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .p2-nav-cta:hover,
 .p2-nav-cta:focus-visible {
     background-color: #e58512;
     color: var(--p2-white);
-    transform: translate3d(0, -2px, 0);
-    box-shadow: 0 12px 24px -6px rgba(229, 133, 18, 0.52);
+    transform: translate3d(0, -2px, 0) scale(1.03);
+    box-shadow: 0 12px 24px -6px rgba(229, 133, 18, 0.56);
+    animation-play-state: paused;
+}
+
+.p2-nav-cta:hover svg,
+.p2-nav-cta:hover i,
+.p2-nav-cta:focus-visible svg,
+.p2-nav-cta:focus-visible i {
+    transform: translate3d(2px, -1px, 0) rotate(-6deg) scale(1.1);
+}
+
+.p2-nav-cta:active {
+    transform: translate3d(0, 0, 0) scale(0.96);
+}
+
+@keyframes p2NavCtaPulse {
+    0%, 100% {
+        box-shadow: 0 8px 18px -5px rgba(247, 148, 29, 0.44), 0 0 0 0 rgba(247, 148, 29, 0.32);
+    }
+    50% {
+        box-shadow: 0 10px 22px -5px rgba(247, 148, 29, 0.52), 0 0 0 7px rgba(247, 148, 29, 0);
+    }
+}
+
+@keyframes p2NavCtaShimmer {
+    0%, 62% {
+        left: -75%;
+        opacity: 0;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        left: 135%;
+        opacity: 0;
+    }
 }
 
 .p2-mobile-toggle {
@@ -1841,7 +1897,7 @@ a:hover {
     color: rgba(255, 255, 255, 0.72);
 }
 
-/* Floating WhatsApp & Back To Top */
+/* Floating WhatsApp (Liquid Blop Morph: Icon Circle <-> Icon + Text Pill) & Back To Top */
 .p2-floating-wa {
     position: fixed;
     right: 22px;
@@ -1849,31 +1905,128 @@ a:hover {
     z-index: 1030;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    height: 54px;
+    min-width: 54px;
+    max-width: 54px;
+    padding: 0 16px;
+    gap: 0;
     background-color: #1B873F;
     color: var(--p2-white);
-    padding: 13px 20px;
     border-radius: 9999px;
     font-family: var(--p2-font-display);
     font-weight: 700;
     font-size: 0.92rem;
     text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    transform-origin: right center;
     box-shadow: 0 12px 28px -6px rgba(27, 135, 63, 0.48);
-    transition: transform 0.32s var(--p2-ease), background-color 0.32s var(--p2-ease), box-shadow 0.32s var(--p2-ease);
-    will-change: transform;
+    transition:
+        max-width 0.56s cubic-bezier(0.34, 1.48, 0.64, 1),
+        padding 0.52s cubic-bezier(0.34, 1.48, 0.64, 1),
+        gap 0.45s cubic-bezier(0.34, 1.48, 0.64, 1),
+        background-color 0.28s var(--p2-ease),
+        box-shadow 0.28s var(--p2-ease);
+    will-change: transform, max-width;
 }
 
-.p2-floating-wa:hover {
+.p2-floating-wa.is-expanded {
+    max-width: 220px;
+    padding: 0 20px 0 16px;
+    gap: 10px;
+}
+
+.p2-floating-wa.is-blop-expand {
+    animation: p2WaBlopExpand 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p2-floating-wa.is-blop-collapse {
+    animation: p2WaBlopCollapse 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p2-floating-wa-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-floating-wa.is-blop-expand .p2-floating-wa-icon {
+    transform: rotate(-10deg) scale(1.08);
+}
+
+.p2-floating-wa.is-blop-collapse .p2-floating-wa-icon {
+    transform: rotate(8deg) scale(1.1);
+}
+
+.p2-floating-wa-text {
+    display: inline-block;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translate3d(-10px, 0, 0) scale(0.86);
+    transform-origin: left center;
+    transition:
+        max-width 0.52s cubic-bezier(0.34, 1.42, 0.64, 1),
+        opacity 0.32s ease,
+        transform 0.46s cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+
+.p2-floating-wa.is-expanded .p2-floating-wa-text {
+    max-width: 140px;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.p2-floating-wa:hover,
+.p2-floating-wa:focus-visible {
     background-color: #146E32;
     color: var(--p2-white);
-    transform: translate3d(0, -3px, 0);
     box-shadow: 0 16px 32px -6px rgba(20, 110, 50, 0.55);
+}
+
+@keyframes p2WaBlopExpand {
+    0% {
+        transform: scale(1, 1);
+    }
+    28% {
+        transform: scale(1.12, 0.88);
+    }
+    56% {
+        transform: scale(0.95, 1.06);
+    }
+    80% {
+        transform: scale(1.03, 0.98);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
+}
+
+@keyframes p2WaBlopCollapse {
+    0% {
+        transform: scale(1, 1);
+    }
+    30% {
+        transform: scale(0.88, 1.12);
+    }
+    60% {
+        transform: scale(1.08, 0.93);
+    }
+    82% {
+        transform: scale(0.98, 1.02);
+    }
+    100% {
+        transform: scale(1, 1);
+    }
 }
 
 .p2-back-to-top {
     position: fixed;
-    right: 24px;
-    bottom: 82px;
+    right: 27px;
+    bottom: 88px;
     z-index: 1025;
     width: 44px;
     height: 44px;
@@ -1888,20 +2041,66 @@ a:hover {
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
-    transform: translate3d(0, 8px, 0);
-    transition: opacity 0.3s var(--p2-ease), transform 0.3s var(--p2-ease), visibility 0.3s, background-color 0.28s var(--p2-ease), color 0.28s var(--p2-ease);
+    transform: translate3d(0, 14px, 0) scale(0.76);
+    transition:
+        opacity 0.32s var(--p2-ease),
+        transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
+        visibility 0.32s,
+        background-color 0.28s var(--p2-ease),
+        border-color 0.28s var(--p2-ease),
+        color 0.28s var(--p2-ease),
+        box-shadow 0.28s var(--p2-ease);
+}
+
+.p2-back-to-top svg,
+.p2-back-to-top i {
+    transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .p2-back-to-top.is-visible {
     opacity: 1;
     visibility: visible;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
+    animation: p2BackTopFloat 3s ease-in-out 0.45s infinite;
 }
 
-.p2-back-to-top:hover {
+.p2-back-to-top:hover,
+.p2-back-to-top:focus-visible {
     background: var(--p2-blue-soft);
+    border-color: rgba(30, 127, 195, 0.35);
     color: var(--p2-blue-dark);
-    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 12px 24px -6px rgba(30, 127, 195, 0.28);
+    animation: none;
+    transform: translate3d(0, -3px, 0) scale(1.08);
+}
+
+.p2-back-to-top:hover svg,
+.p2-back-to-top:hover i,
+.p2-back-to-top:focus-visible svg,
+.p2-back-to-top:focus-visible i {
+    animation: p2BackTopArrowUp 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+}
+
+.p2-back-to-top:active {
+    transform: translate3d(0, 0, 0) scale(0.92);
+}
+
+@keyframes p2BackTopFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -4px, 0) scale(1);
+    }
+}
+
+@keyframes p2BackTopArrowUp {
+    from {
+        transform: translate3d(0, 1px, 0);
+    }
+    to {
+        transform: translate3d(0, -3px, 0);
+    }
 }
 
 /* Reveal Animations (Progressive Enhancement via IntersectionObserver) */
@@ -2463,15 +2662,17 @@ html:not(.gsap-active) .p2-clients-marquee:hover .p2-clients-track {
     .p2-floating-wa {
         right: 16px;
         bottom: 16px;
-        width: 50px;
         height: 50px;
-        padding: 0;
-        gap: 0;
-        justify-content: center;
+        min-width: 50px;
+        max-width: 50px;
+        padding: 0 14px;
+        font-size: 0.86rem;
     }
 
-    .p2-floating-wa-text {
-        display: none;
+    .p2-floating-wa.is-expanded {
+        max-width: 196px;
+        padding: 0 18px 0 14px;
+        gap: 8px;
     }
 
     .p2-back-to-top {
@@ -2491,4 +2692,326 @@ html:not(.gsap-active) .p2-clients-marquee:hover .p2-clients-track {
         opacity: 1 !important;
         transform: none !important;
     }
+}
+
+/* ==========================================================================
+   Site-Wide Lightweight Component Micro-Interactions (GPU-Composited)
+   ========================================================================== */
+
+.p2-brand-link {
+    transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-brand-link:hover {
+    transform: scale(1.03);
+}
+
+/* Buttons: Spring Hover, Arrow Nudge & Tactile Press */
+.btn-p2-primary,
+.btn-p2-warm,
+.btn-p2-outline,
+.btn-p2-green {
+    transition:
+        background-color 0.28s var(--p2-ease),
+        border-color 0.28s var(--p2-ease),
+        color 0.28s var(--p2-ease),
+        transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.28s var(--p2-ease);
+}
+
+.btn-p2-primary:hover,
+.btn-p2-warm:hover,
+.btn-p2-outline:hover,
+.btn-p2-green:hover {
+    transform: translate3d(0, -3px, 0) scale(1.02);
+}
+
+.btn-p2-primary:active,
+.btn-p2-warm:active,
+.btn-p2-outline:active,
+.btn-p2-green:active {
+    transform: translate3d(0, 0, 0) scale(0.97);
+}
+
+.btn-p2-primary svg,
+.btn-p2-warm svg,
+.btn-p2-outline svg,
+.btn-p2-green svg,
+.p2-card a svg {
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-p2-primary:hover svg,
+.btn-p2-warm:hover svg,
+.btn-p2-outline:hover svg,
+.btn-p2-green:hover svg,
+.p2-card a:hover svg {
+    transform: translate3d(4px, 0, 0);
+}
+
+/* Cards, Icon Boxes & Media Zoom */
+.p2-card,
+.p2-media-card {
+    transition:
+        transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1),
+        box-shadow 0.32s var(--p2-ease),
+        border-color 0.32s var(--p2-ease),
+        background-color 0.32s var(--p2-ease);
+}
+
+.p2-card:hover,
+.p2-media-card:hover {
+    transform: translate3d(0, -5px, 0);
+    box-shadow: var(--p2-shadow-md);
+    border-color: rgba(30, 127, 195, 0.22);
+}
+
+.p2-icon-box,
+.p2-step-badge,
+.p2-stat-icon {
+    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s var(--p2-ease);
+}
+
+.p2-card:hover .p2-icon-box,
+.p2-card:hover .p2-step-badge,
+.p2-stat-item:hover .p2-stat-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.p2-stat-item {
+    transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.p2-stat-item:hover {
+    transform: translate3d(0, -3px, 0);
+}
+
+/* Portraits & Thumbnails */
+.p2-portrait-frame--photo .p2-portrait-cutout,
+.p2-media-thumb img,
+.p2-article-thumb img,
+.p2-hero-photo-frame img {
+    transition: transform 0.5s var(--p2-ease);
+}
+
+.p2-card:hover .p2-portrait-frame--photo .p2-portrait-cutout,
+.p2-portrait-frame--photo:hover .p2-portrait-cutout {
+    transform: translate3d(0, -4px, 0) scale(1.035);
+}
+
+.p2-card:hover .p2-media-thumb img,
+.p2-media-thumb:hover img,
+.p2-card:hover .p2-article-thumb img,
+.p2-hero-photo-frame:hover img {
+    transform: scale(1.05);
+}
+
+/* Filter Buttons, Case Chips & Carousel Controls */
+.p2-filter-btn,
+.p2-case-chip,
+.p2-carousel-btn {
+    transition:
+        background-color 0.25s var(--p2-ease),
+        border-color 0.25s var(--p2-ease),
+        color 0.25s var(--p2-ease),
+        transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s var(--p2-ease);
+}
+
+.p2-filter-btn:hover,
+.p2-case-chip:hover {
+    transform: translate3d(0, -2px, 0);
+}
+
+.p2-filter-btn:active,
+.p2-carousel-btn:active {
+    transform: scale(0.94);
+}
+
+.p2-carousel-btn:not(:disabled):hover {
+    transform: scale(1.08);
+    box-shadow: var(--p2-shadow-sm);
+}
+
+/* FAQ Accordion Smooth Hover */
+.p2-accordion .accordion-button {
+    transition: background-color 0.25s var(--p2-ease), color 0.25s var(--p2-ease);
+}
+
+.p2-accordion .accordion-button::after {
+    transition: transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+/* Footer Links & Social Icons */
+.p2-footer-links a {
+    display: inline-block;
+    transition: color 0.25s var(--p2-ease), transform 0.28s var(--p2-ease);
+}
+
+.p2-footer-links a:hover {
+    transform: translate3d(4px, 0, 0);
+}
+
+.p2-social-btn {
+    transition:
+        background-color 0.28s var(--p2-ease),
+        color 0.28s var(--p2-ease),
+        transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-social-btn:hover {
+    transform: translate3d(0, -3px, 0) scale(1.1) rotate(-6deg);
+}
+
+/* Tactile Click Ripple Effect */
+.btn-p2-primary,
+.btn-p2-warm,
+.btn-p2-outline,
+.btn-p2-green,
+.p2-filter-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.p2-ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255, 255, 255, 0.38);
+    pointer-events: none;
+    animation: p2RippleExpand 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.btn-p2-outline .p2-ripple,
+.p2-filter-btn:not(.is-active) .p2-ripple {
+    background: rgba(30, 127, 195, 0.18);
+}
+
+@keyframes p2RippleExpand {
+    to {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+}
+
+/* Hero Micro-Interactions: Glass Card, Meta Cards, Compass CTA & Brand Dots */
+.p2-hero-glass-card {
+    transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s var(--p2-ease), border-color 0.28s var(--p2-ease);
+}
+
+.p2-hero-glass-card:hover {
+    transform: translate3d(0, -4px, 0) scale(1.02);
+    box-shadow: var(--p2-shadow-md);
+}
+
+.p2-hero-glass-card:hover .p2-stat-icon {
+    transform: scale(1.12) rotate(-6deg);
+}
+
+.p2-hero-glass-card svg {
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-hero-glass-card:hover > div > svg {
+    transform: translate3d(4px, 0, 0);
+}
+
+.p2-hero-meta-icon {
+    transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-hero-meta-card:hover .p2-hero-meta-icon {
+    transform: scale(1.12) rotate(-6deg);
+}
+
+.p2-hero-circle-icon svg {
+    transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-hero-circle-cta:hover .p2-hero-circle-icon svg {
+    transform: rotate(24deg) scale(1.08);
+}
+
+.p2-hero-visual-dots span {
+    animation: p2DotBreathe 2.8s ease-in-out infinite;
+}
+
+.p2-hero-visual-dots span:nth-child(2) {
+    animation-delay: 0.45s;
+}
+
+.p2-hero-visual-dots span:nth-child(3) {
+    animation-delay: 0.9s;
+}
+
+@keyframes p2DotBreathe {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    50% {
+        transform: scale(1.28);
+        opacity: 1;
+    }
+}
+
+/* Marquee Topic Pill Micro-Pop */
+.p2-marquee-pill {
+    transition:
+        background-color 0.25s var(--p2-ease),
+        border-color 0.25s var(--p2-ease),
+        color 0.25s var(--p2-ease),
+        transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-marquee-pill:hover {
+    transform: translate3d(0, -2px, 0) scale(1.03);
+}
+
+.p2-marquee-pill-icon {
+    transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-marquee-pill:hover .p2-marquee-pill-icon {
+    transform: scale(1.18) rotate(-8deg);
+}
+
+/* Form Input & Select Focus Micro-Lift */
+.p2-form-control,
+.p2-form-select {
+    transition:
+        border-color 0.24s var(--p2-ease),
+        box-shadow 0.24s var(--p2-ease),
+        transform 0.24s var(--p2-ease),
+        background-color 0.24s var(--p2-ease);
+}
+
+.p2-form-control:focus,
+.p2-form-select:focus {
+    transform: translate3d(0, -1px, 0);
+    box-shadow: 0 0 0 4px rgba(30, 127, 195, 0.14);
+}
+
+/* Pagination & CTA Banner Polish */
+.pagination .page-link {
+    transition:
+        background-color 0.24s var(--p2-ease),
+        color 0.24s var(--p2-ease),
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pagination .page-link:hover {
+    transform: translate3d(0, -2px, 0);
+}
+
+.pagination .page-link:active {
+    transform: scale(0.94);
+}
+
+.p2-cta-banner {
+    transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.32s var(--p2-ease);
+}
+
+.p2-cta-banner:hover {
+    transform: translate3d(0, -3px, 0);
 }
