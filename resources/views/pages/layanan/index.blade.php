@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Layanan Psikologi Lengkap | P2JAPSI Bekasi')
-@section('meta_description', 'Daftar lengkap layanan P2JAPSI: Konsultasi Psikologi Anak & Remaja, Dewasa & Pasangan, Psikologi Pendidikan, Industri & Organisasi, Hipnoterapi, Psikoterapi, Psikotes, dan Pengembangan Diri.')
+@section('meta_description', 'Daftar lengkap layanan P2JAPSI: Konsultasi Psikologi Anak & Remaja, Dewasa & Pasangan, Psikologi Pendidikan, Industri & Organisasi, Hipnoterapi, Psikoterapi, Psikotes, Pengembangan Diri, dan Holiday Camp anak usia 4–15 tahun.')
 
 @section('content')
 @php
@@ -87,7 +87,7 @@
     <div class="container">
         <div class="row justify-content-center text-center mb-5 reveal-up">
             <div class="col-lg-8">
-                <span class="p2-pill-tag p2-pill-tag--green mb-3">Lima Bidang Layanan Utama</span>
+                <span class="p2-pill-tag p2-pill-tag--green mb-3">Enam Bidang Layanan Utama</span>
                 <h2 class="p2-section-title">Pilih Kategori Layanan Sesuai Kebutuhan Anda</h2>
                 <p class="mb-0">Pelajari ruang lingkup, manfaat, serta alur konsultasi pada masing-masing bidang layanan P2JAPSI.</p>
             </div>
@@ -199,7 +199,7 @@
                 <div class="row align-items-center g-4 g-lg-5">
                     <div class="col-lg-5">
                         <div class="p2-media-thumb rounded-4">
-                            <img src="{{ asset('assets/images/artikel-kepercayaan-diri.webp') }}" alt="Program Pengembangan Diri Evaforia Academy untuk anak, remaja, dan dewasa" loading="lazy">
+                            <img src="{{ asset('assets/images/layanan-pengembangan-diri.webp') }}" alt="Program Pengembangan Diri Evaforia Academy untuk anak, remaja, dan dewasa" loading="lazy">
                         </div>
                     </div>
                     <div class="col-lg-7">
@@ -213,6 +213,31 @@
                         </p>
                         <a href="{{ route('layanan.pengembangan-diri') }}" class="btn-p2-green">
                             <span>Pelajari Evaforia Academy</span>
+                            <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Holiday Camp (Anak Usia 4–15 Tahun) -->
+            <article class="p2-card p-4 p-lg-5 reveal-up" style="background: #FFF9F2;">
+                <div class="row align-items-center g-4 g-lg-5 flex-lg-row-reverse">
+                    <div class="col-lg-5">
+                        <div class="p2-media-thumb rounded-4">
+                            <img src="{{ asset('assets/images/layanan-holiday-camp.webp') }}" alt="Kegiatan Holiday Camp P2JAPSI yang ceria untuk anak usia 4 hingga 15 tahun" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <span class="p2-pill-tag p2-pill-tag--orange mb-3">Bidang 06 &middot; Usia 4–15 Tahun</span>
+                        <h3 class="h2 fw-bold mb-3">Holiday Camp</h3>
+                        <p class="mb-3">
+                            Kegiatan liburan sekolah yang seru, kreatif, dan edukatif untuk anak mulai usia <strong>4–15 tahun</strong>. Dirancang bersama tim psikologi P2JAPSI untuk melatih kemandirian, keterampilan sosial, pengelolaan emosi, dan kepercayaan diri melalui aktivitas bermain yang bermakna.
+                        </p>
+                        <p class="small text-muted mb-4">
+                            Mencakup: Permainan Kolaboratif &middot; Art &amp; Craft &middot; Latihan Kepercayaan Diri &middot; Regulasi Emosi &middot; Eksperimen Seru &middot; Kelompok Usia 4–6, 7–11, &amp; 12–15 Tahun
+                        </p>
+                        <a href="{{ route('layanan.holiday-camp') }}" class="btn-p2-warm">
+                            <span>Pelajari Holiday Camp</span>
                             <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
                         </a>
                     </div>
