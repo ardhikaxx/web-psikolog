@@ -68,7 +68,7 @@
             'desc' => 'Intervensi psikologis terstruktur sesuai kebutuhan klinis untuk membantu pemulihan dan keseimbangan kesehatan mental.',
             'icon' => 'heart-pulse',
             'tone' => 'blue',
-            'url' => route('layanan.dewasa-pasangan'),
+            'url' => route('layanan.remaja-dewasa'),
         ],
         [
             'title' => 'Program Pengembangan Diri',
@@ -178,7 +178,7 @@
                                 <i data-lucide="clock" width="17" height="17"></i>
                             </span>
                             <div class="small">
-                                <div class="fw-bold text-dark">Senin–Jumat, 08.00–21.00 WIB</div>
+                                <div class="fw-bold text-dark">Senin – Sabtu, 08.00–19.00 WIB</div>
                                 <div class="text-muted" style="font-size: 0.78rem;">Minggu dengan perjanjian</div>
                             </div>
                         </div>
@@ -299,15 +299,16 @@
 <!-- Pita Topik Keahlian (Redesigned Interactive Capsule Marquee) -->
 @php
     $marqueeTopics = [
-        ['label' => 'Konsultasi Anak & Remaja', 'icon' => 'smile', 'tone' => 'blue', 'url' => route('layanan.anak-remaja')],
-        ['label' => 'Psikolog Dewasa & Pasangan', 'icon' => 'heart-handshake', 'tone' => 'green', 'url' => route('layanan.dewasa-pasangan')],
-        ['label' => 'Hipnoterapi Klinis', 'icon' => 'sparkles', 'tone' => 'orange', 'url' => route('hipnoterapis')],
-        ['label' => 'Asesmen Minat & Bakat', 'icon' => 'compass', 'tone' => 'blue', 'url' => route('layanan.pendidikan')],
-        ['label' => 'Psikotes SDM & Perusahaan', 'icon' => 'briefcase', 'tone' => 'green', 'url' => route('layanan.industri-organisasi')],
-        ['label' => 'Cognitive Behavior Therapy', 'icon' => 'brain', 'tone' => 'orange', 'url' => route('layanan.dewasa-pasangan')],
-        ['label' => 'Parenting & Tumbuh Kembang', 'icon' => 'users', 'tone' => 'blue', 'url' => route('layanan.anak-remaja')],
-        ['label' => 'Kelas Pengembangan Diri', 'icon' => 'trending-up', 'tone' => 'green', 'url' => route('layanan.pengembangan-diri')],
-        ['label' => 'Holiday Camp (4–15 Tahun)', 'icon' => 'sun', 'tone' => 'orange', 'url' => route('layanan.holiday-camp')],
+        ['label' => 'Psikolog Anak', 'icon' => 'smile', 'tone' => 'blue', 'url' => route('layanan.psikolog-anak')],
+        ['label' => 'Psikolog Remaja dan Dewasa', 'icon' => 'user-check', 'tone' => 'green', 'url' => route('layanan.remaja-dewasa')],
+        ['label' => 'Psikolog Pasangan/Keluarga', 'icon' => 'heart-handshake', 'tone' => 'orange', 'url' => route('layanan.pasangan-keluarga')],
+        ['label' => 'Hipnoterapi Klinis', 'icon' => 'sparkles', 'tone' => 'blue', 'url' => route('hipnoterapis')],
+        ['label' => 'Asesmen Minat & Bakat', 'icon' => 'compass', 'tone' => 'green', 'url' => route('layanan.pendidikan')],
+        ['label' => 'Psikotes SDM & Perusahaan', 'icon' => 'briefcase', 'tone' => 'orange', 'url' => route('layanan.industri-organisasi')],
+        ['label' => 'Cognitive Behavior Therapy', 'icon' => 'brain', 'tone' => 'blue', 'url' => route('layanan.remaja-dewasa')],
+        ['label' => 'Parenting & Tumbuh Kembang', 'icon' => 'users', 'tone' => 'green', 'url' => route('layanan.psikolog-anak')],
+        ['label' => 'Kelas Pengembangan Diri', 'icon' => 'trending-up', 'tone' => 'orange', 'url' => route('layanan.pengembangan-diri')],
+        ['label' => 'Holiday Camp (4–15 Tahun)', 'icon' => 'sun', 'tone' => 'blue', 'url' => route('layanan.holiday-camp')],
     ];
 @endphp
 <section class="p2-marquee-strip" aria-label="Spektrum Layanan Psikologi P2JAPSI" data-marquee data-marquee-duration="34">
@@ -343,7 +344,7 @@
                     <strong>P2JAPSI – Layanan Jasa Psikologi</strong> adalah konsultan dan biro layanan jasa psikologi yang berlokasi di kawasan Harapan Indah, Kota Bekasi. Kami hadir untuk menjawab kebutuhan pendampingan psikologis masyarakat secara komprehensif, humanis, dan terstruktur.
                 </p>
                 <p class="mb-4">
-                    P2JAPSI menyediakan layanan konsultasi psikologi anak dan remaja, psikolog dewasa dan pasangan, psikologi pendidikan, psikologi industri dan organisasi, hipnoterapi, psikoterapi, psikotes, serta berbagai kelas pengembangan diri bagi individu, kalangan psikologi, dan komunitas.
+                    P2JAPSI menyediakan layanan Psikolog Anak, Psikolog Remaja dan Dewasa, Psikolog Pasangan/Keluarga, psikologi pendidikan, psikologi industri dan organisasi, hipnoterapi, psikoterapi, psikotes, serta berbagai kelas pengembangan diri bagi individu, kalangan psikologi, dan komunitas.
                 </p>
 
                 <div class="p-4 rounded-4" style="background-color: var(--p2-cream); border: 1px solid var(--p2-border);">
@@ -472,13 +473,13 @@
                     </div>
                 </div>
                 <div class="col-md-7 col-lg-8">
-                    <span class="p2-pill-tag p2-pill-tag--orange mb-3">Founder P2JAPSI &bull; Psikolog Remaja - Dewasa</span>
+                    <span class="p2-pill-tag p2-pill-tag--orange mb-3">Founder P2JAPSI &bull; Psikolog Remaja dan Dewasa &bull; Pasangan/Keluarga</span>
                     <h2 class="p2-section-title mb-2">Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog</h2>
                     <p class="fw-semibold mb-1" style="color: var(--p2-blue-dark);">
                         Founder P2JAPSI – Layanan Jasa Psikologi
                     </p>
                     <p class="small text-muted mb-3">
-                        SIPP: 20150132-2025-04-2002 &bull; STR.PK: PA00002069839687
+                        SIPP: 20150132-2025-04-2002 &bull; STR.PK: PA00002069839687 &bull; <strong class="text-dark">Pengalaman praktek ± 14 Tahun</strong>
                     </p>
                     <p class="mb-3">
                         Sebagai Founder P2JAPSI, Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog membangun dan mengarahkan P2JAPSI sebagai biro layanan jasa psikologi di kawasan Harapan Indah, Bekasi yang berpegang teguh pada standar profesionalisme dan pembelajaran berkelanjutan (<em>continuous improvement</em>).
@@ -542,7 +543,12 @@
                         <h3 class="h5 fw-bold mb-1">
                             <a href="{{ $psikolog['detail_url'] }}" class="text-dark text-decoration-none">{{ $psikolog['name'] }}</a>
                         </h3>
-                        <p class="small text-muted mb-2">{{ $psikolog['licenses'][0] }}</p>
+                        <p class="small text-muted mb-2">
+                            {{ $psikolog['licenses'][0] }}
+                            @if (!empty($psikolog['experience']))
+                                &bull; <strong class="text-dark">{{ $psikolog['experience'] }}</strong>
+                            @endif
+                        </p>
                         <p class="small text-muted p2-team-summary mb-3">{{ $psikolog['summary'] }}</p>
                         <a href="{{ $psikolog['detail_url'] }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2 mt-auto pt-2">
                             <span>Lihat Profil Lengkap</span>
@@ -655,33 +661,33 @@
         <div class="row g-4">
             <div class="col-lg-4 reveal-up">
                 <div class="p2-card d-flex flex-column">
-                    <span class="p2-pill-tag mb-3 align-self-start">Anak, Remaja &amp; Keluarga</span>
-                    <h3 class="h5 fw-bold mb-2">Pendampingan Tumbuh Kembang</h3>
-                    <p class="mb-4 flex-grow-1">Bantu anak dan remaja mengenali emosi, membangun kepercayaan diri, dan mengatasi tantangan belajar maupun sosial bersama psikolog.</p>
-                    <a href="{{ route('layanan.anak-remaja') }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2">
-                        <span>Jelajahi Layanan Anak &amp; Remaja</span>
+                    <span class="p2-pill-tag mb-3 align-self-start">Psikolog Anak</span>
+                    <h3 class="h5 fw-bold mb-2">Pendampingan Tumbuh Kembang Anak</h3>
+                    <p class="mb-4 flex-grow-1">Bantu anak mengenali emosi, membangun kepercayaan diri, menangani kesulitan belajar maupun ABK, serta pendampingan pola asuh orang tua.</p>
+                    <a href="{{ route('layanan.psikolog-anak') }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2">
+                        <span>Jelajahi Psikolog Anak</span>
                         <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
             <div class="col-lg-4 reveal-up">
                 <div class="p2-card d-flex flex-column">
-                    <span class="p2-pill-tag p2-pill-tag--orange mb-3 align-self-start">Dewasa &amp; Pasangan</span>
-                    <h3 class="h5 fw-bold mb-2">Keseimbangan Diri &amp; Relasi</h3>
-                    <p class="mb-4 flex-grow-1">Ruang konseling profesional bagi individu dewasa dan pasangan untuk mengurai stres, memperkuat komunikasi, dan menjaga kesehatan mental.</p>
-                    <a href="{{ route('layanan.dewasa-pasangan') }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2">
-                        <span>Jelajahi Layanan Dewasa &amp; Pasangan</span>
+                    <span class="p2-pill-tag p2-pill-tag--green mb-3 align-self-start">Psikolog Remaja dan Dewasa</span>
+                    <h3 class="h5 fw-bold mb-2">Keseimbangan Emosi &amp; Kesehatan Mental</h3>
+                    <p class="mb-4 flex-grow-1">Ruang konseling profesional bagi remaja dan individu dewasa untuk mengurai stres, kecemasan, trauma, pencarian jati diri, hingga pengembangan karier.</p>
+                    <a href="{{ route('layanan.remaja-dewasa') }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2">
+                        <span>Jelajahi Remaja &amp; Dewasa</span>
                         <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
             <div class="col-lg-4 reveal-up">
                 <div class="p2-card d-flex flex-column">
-                    <span class="p2-pill-tag p2-pill-tag--green mb-3 align-self-start">Edukasi &amp; Pendaftaran</span>
-                    <h3 class="h5 fw-bold mb-2">Jadwalkan Sesi dengan Mudah</h3>
-                    <p class="mb-4 flex-grow-1">Pelajari alur pendaftaran konsultasi, cek jam layanan kami di Harapan Indah Bekasi, atau baca artikel edukasi psikologi terlebih dahulu.</p>
-                    <a href="{{ route('pendaftaran') }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2">
-                        <span>Lihat Informasi &amp; Pendaftaran</span>
+                    <span class="p2-pill-tag p2-pill-tag--orange mb-3 align-self-start">Psikolog Pasangan/Keluarga</span>
+                    <h3 class="h5 fw-bold mb-2">Harmoni Relasi &amp; Rumah Tangga</h3>
+                    <p class="mb-4 flex-grow-1">Pendampingan netral untuk pasangan pranikah, suami-istri, dan keluarga dalam memperbaiki komunikasi positif serta menyelesaikan konflik relasi.</p>
+                    <a href="{{ route('layanan.pasangan-keluarga') }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2">
+                        <span>Jelajahi Pasangan/Keluarga</span>
                         <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
                     </a>
                 </div>
