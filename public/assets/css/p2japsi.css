@@ -2052,9 +2052,35 @@ a:hover {
         box-shadow 0.28s var(--p2-ease);
 }
 
-.p2-back-to-top svg,
-.p2-back-to-top i {
+.p2-back-to-top .p2-btt-arrow {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.p2-btt-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+.p2-btt-ring-track {
+    fill: none;
+    stroke: rgba(30, 127, 195, 0.14);
+    stroke-width: 2.5;
+}
+
+.p2-btt-ring-progress {
+    fill: none;
+    stroke: var(--p2-blue);
+    stroke-width: 2.5;
+    stroke-linecap: round;
 }
 
 .p2-back-to-top.is-visible {
@@ -2074,10 +2100,8 @@ a:hover {
     transform: translate3d(0, -3px, 0) scale(1.08);
 }
 
-.p2-back-to-top:hover svg,
-.p2-back-to-top:hover i,
-.p2-back-to-top:focus-visible svg,
-.p2-back-to-top:focus-visible i {
+.p2-back-to-top:hover .p2-btt-arrow,
+.p2-back-to-top:focus-visible .p2-btt-arrow {
     animation: p2BackTopArrowUp 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
 }
 
@@ -3016,4 +3040,72 @@ html:not(.gsap-active) .p2-clients-marquee:hover .p2-clients-track {
 
 .p2-cta-banner:hover {
     transform: translate3d(0, -3px, 0);
+}
+
+/* Copy-to-Clipboard Button & Floating Toast */
+.p2-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 7px 12px;
+    border-radius: var(--p2-radius-pill);
+    border: 1px dashed rgba(30, 127, 195, 0.34);
+    background: rgba(30, 127, 195, 0.04);
+    color: var(--p2-blue-dark);
+    font-family: var(--p2-font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.24s var(--p2-ease), border-color 0.24s var(--p2-ease), color 0.24s var(--p2-ease);
+}
+
+.p2-copy-btn:hover,
+.p2-copy-btn:focus-visible {
+    background: var(--p2-blue-soft);
+    border-color: var(--p2-blue);
+    color: var(--p2-blue-dark);
+}
+
+.p2-copy-btn.is-copied {
+    background: #E8F8EE;
+    border-color: #2E9E5B;
+    color: #1F7441;
+}
+
+.p2-copy-btn--compact {
+    width: auto;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+}
+
+.p2-copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 1080;
+    transform: translateX(-50%);
+    padding: 10px 18px;
+    border-radius: var(--p2-radius-pill);
+    background: var(--p2-ink);
+    color: var(--p2-white);
+    font-family: var(--p2-font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    box-shadow: 0 14px 32px -10px rgba(31, 50, 71, 0.38);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.p2-copy-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.p2-form-control.is-invalid,
+.p2-form-select.is-invalid {
+    border-color: #D96B27;
+    box-shadow: 0 0 0 3px rgba(217, 107, 39, 0.16);
 }
