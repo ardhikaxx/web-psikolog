@@ -857,7 +857,9 @@
                 let visible = 0;
                 const shown = [];
                 cards.forEach((card) => {
-                    const match = selected === 'Semua' || card.getAttribute('data-category') === selected;
+                    const categoriesAttr = card.getAttribute('data-categories') || card.getAttribute('data-category') || '';
+                    const cardCategories = categoriesAttr.split('|').map((item) => item.trim());
+                    const match = selected === 'Semua' || cardCategories.includes(selected);
                     card.classList.toggle('d-none', !match);
                     if (match) {
                         visible += 1;
