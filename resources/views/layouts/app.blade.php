@@ -52,7 +52,7 @@
             "Praktek Psikolog Harapan Indah Bekasi",
             "Klinik Hipnoterapi Bekasi P2JAPSI"
         ],
-        "description": "Konsultan dan biro layanan jasa psikologi berlokasi di kawasan Harapan Indah, Bekasi. Menyediakan layanan konsultasi psikologi anak dan remaja, dewasa dan pasangan, psikologi pendidikan, psikologi industri dan organisasi, hipnoterapi, psikoterapi, psikotes, tes IQ, tes minat bakat, Program Pengembangan Diri Evaforia Academy, serta Holiday Camp untuk anak usia 4–15 tahun.",
+        "description": "Konsultan dan biro layanan jasa psikologi berlokasi di kawasan Harapan Indah, Bekasi. Menyediakan layanan Psikolog Anak, Psikolog Remaja dan Dewasa, Psikolog Pasangan/Keluarga, psikologi pendidikan, psikologi industri dan organisasi, hipnoterapi, psikoterapi, psikotes, tes IQ, tes minat bakat, Program Pengembangan Diri Evaforia Academy, serta Holiday Camp untuk anak usia 4–15 tahun.",
         "slogan": "P2Japsi #melayani dengan hati dan empati",
         "keywords": "{{ $pageKeywords !== '' ? $pageKeywords . ', ' . $baseKeywords : $baseKeywords }}",
         "areaServed": [
@@ -64,14 +64,14 @@
         "url": "{{ url('/') }}",
         "logo": "{{ asset('assets/P2JAPSI.png') }}",
         "image": "{{ asset('assets/images/hero-konsultasi.webp') }}",
-        "telephone": "+6281299984321",
+        "telephone": "+6281901122321",
         "founder": {
             "@@type": "Person",
             "name": "Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog"
         },
         "address": {
             "@@type": "PostalAddress",
-            "streetAddress": "Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya",
+            "streetAddress": "Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blok HN5, Pusaka Rakyat, Kec. Tarumajaya",
             "addressLocality": "Kabupaten Bekasi",
             "addressRegion": "Jawa Barat",
             "postalCode": "17211",
@@ -80,15 +80,17 @@
         "openingHoursSpecification": [
             {
                 "@@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
                 "opens": "08:00",
-                "closes": "21:00"
+                "closes": "19:00"
             }
         ],
         "sameAs": [
+            "https://www.facebook.com/people/Layanan-Jasa-Psikologi-P2japsi/61595826675700/",
             "https://www.instagram.com/p2japsi.id/",
-            "https://www.youtube.com/@p2japsichannel",
-            "https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29"
+            "https://www.threads.com/@p2japsi.id",
+            "https://www.youtube.com/channel/UCvg_V-2R4Tws20R9UAzy6lQ",
+            "https://share.google/rGa5jaThbTL31jg6i"
         ]
     }
     </script>
