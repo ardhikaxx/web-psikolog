@@ -35,11 +35,15 @@
                     </div>
                     <h2 class="h5 fw-bold mb-1">Nomor Telepon</h2>
                     <p class="small mb-3">Layanan panggilan langsung pada jam operasional kantor.</p>
-                    <div class="mt-auto">
+                    <div class="mt-auto d-flex flex-column gap-2">
                         <a href="tel:+6281299984321" class="btn-p2-outline w-100 tabular-nums">
                             <i data-lucide="phone-call" width="17" height="17" aria-hidden="true"></i>
                             <span>081299984321</span>
                         </a>
+                        <button type="button" class="p2-copy-btn" data-copy-text="081299984321" data-copy-label="Nomor Telepon">
+                            <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
+                            <span>Salin Nomor Telepon</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -51,11 +55,15 @@
                     </div>
                     <h2 class="h5 fw-bold mb-1">WhatsApp Resmi</h2>
                     <p class="small mb-3">Respon cepat untuk pendaftaran dan informasi jadwal konsultasi.</p>
-                    <div class="mt-auto">
+                    <div class="mt-auto d-flex flex-column gap-2">
                         <a href="https://wa.me/6281901122321" target="_blank" rel="noopener noreferrer" class="btn-p2-green w-100 tabular-nums">
                             <i data-lucide="message-circle" width="17" height="17" aria-hidden="true"></i>
                             <span>081901122321</span>
                         </a>
+                        <button type="button" class="p2-copy-btn" data-copy-text="081901122321" data-copy-label="Nomor WhatsApp">
+                            <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
+                            <span>Salin Nomor WhatsApp</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -111,10 +119,20 @@
                             allowfullscreen></iframe>
                     </div>
 
-                    <a href="https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29" target="_blank" rel="noopener noreferrer" class="btn-p2-primary w-100">
-                        <i data-lucide="navigation" width="18" height="18" aria-hidden="true"></i>
-                        <span>Petunjuk Arah via Google Maps</span>
-                    </a>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <a href="https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29" target="_blank" rel="noopener noreferrer" class="btn-p2-primary flex-grow-1">
+                            <i data-lucide="navigation" width="18" height="18" aria-hidden="true"></i>
+                            <span>Petunjuk Arah via Google Maps</span>
+                        </a>
+                        <button
+                            type="button"
+                            class="btn-p2-outline px-3"
+                            data-copy-text="Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211"
+                            data-copy-label="Alamat P2JAPSI">
+                            <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
+                            <span>Salin Alamat</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
