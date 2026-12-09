@@ -32,7 +32,7 @@
             'tone' => 'green',
         ],
         [
-            'number' => 3000,
+            'number' => 3007,
             'suffix' => '+',
             'label' => 'Klien yang Ditangani',
             'sub' => 'Individu, Anak, Remaja &amp; Pasangan',
