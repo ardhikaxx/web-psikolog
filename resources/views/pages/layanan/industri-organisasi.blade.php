@@ -45,7 +45,7 @@
         ],
         [
             'q' => 'Apakah P2JAPSI dapat menangani proyek rekrutmen maupun asesmen untuk perusahaan berskala kecil hingga besar?',
-            'a' => 'Tentu. P2JAPSI telah bermitra dengan 20+ partner perusahaan dari berbagai sektor dan siap menyesuaikan skala layanan sesuai kebutuhan organisasi Anda.',
+            'a' => 'Tentu. P2JAPSI telah bermitra dengan 30+ partner perusahaan dari berbagai sektor dan siap menyesuaikan skala layanan sesuai kebutuhan organisasi Anda.',
         ],
         [
             'q' => 'Bagaimana format laporan hasil asesmen untuk HRD?',
@@ -70,7 +70,7 @@
         ])
         <div class="row align-items-center g-5">
             <div class="col-lg-6 reveal-up">
-                <span class="p2-pill-tag mb-3">Solusi HRD &amp; Korporasi &middot; 20+ Partner Perusahaan</span>
+                <span class="p2-pill-tag mb-3">Solusi HRD &amp; Korporasi &middot; 30+ Partner Perusahaan</span>
                 <h1 class="p2-page-title">Mitra Strategis Asesmen SDM, Rekrutmen, dan Pengembangan Organisasi</h1>
                 <p class="p2-lead mb-4">
                     Dirancang khusus bagi perusahaan, organisasi, tim HRD, instansi, dan pelaku bisnis untuk membantu proses rekrutmen yang akurat, pemetaan potensi talenta, serta penguatan kinerja dan kesejahteraan karyawan.
@@ -134,7 +134,7 @@
                     Kesalahan penempatan kandidat atau kurangnya pemetaan kompetensi dapat berdampak langsung pada produktivitas dan retensi tim. Pendekatan psikologi industri dan organisasi P2JAPSI memberikan dasar objektif bagi manajemen maupun HRD.
                 </p>
                 <p class="mb-4">
-                    Bersama pengalaman melayani <strong>20+ partner perusahaan</strong>, kami memastikan proses asesmen berjalan tertib, etis, tepat waktu, dan menghasilkan rekomendasi yang aplikatif.
+                    Bersama pengalaman melayani <strong>30+ partner perusahaan</strong>, kami memastikan proses asesmen berjalan tertib, etis, tepat waktu, dan menghasilkan rekomendasi yang aplikatif.
                 </p>
                 <a href="{{ $waCorporate }}" target="_blank" rel="noopener noreferrer" class="btn-p2-warm">
                     <i data-lucide="message-circle" width="18" height="18" aria-hidden="true"></i>
