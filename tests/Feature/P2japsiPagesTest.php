@@ -18,8 +18,9 @@ test('all static p2japsi pages return successful responses', function (string $u
     'hipnoterapis index' => ['/hipnoterapis', 'Kenali Diri Lebih Dalam Melalui Pendekatan Hipnoterapi Profesional'],
     'hipnoterapis yusron detail' => ['/hipnoterapis/yusron-afinanto', 'Yusron Afinanto, S.T., CH., CHt., CPHt.'],
     'layanan index' => ['/layanan-psikologi', 'Solusi Layanan Psikologi'],
-    'layanan anak remaja' => ['/layanan-psikologi/anak-remaja', 'Psikolog Anak &amp; Remaja'],
-    'layanan dewasa pasangan' => ['/layanan-psikologi/dewasa-pasangan', 'Psikolog Dewasa &amp; Pasangan'],
+    'layanan psikolog anak' => ['/layanan-psikologi/psikolog-anak', 'Layanan Psikolog Anak'],
+    'layanan remaja dewasa' => ['/layanan-psikologi/remaja-dewasa', 'Psikolog Remaja dan Dewasa'],
+    'layanan pasangan keluarga' => ['/layanan-psikologi/pasangan-keluarga', 'Psikolog Pasangan/Keluarga'],
     'layanan pendidikan' => ['/layanan-psikologi/pendidikan', 'Psikologi Pendidikan'],
     'layanan industri organisasi' => ['/layanan-psikologi/industri-organisasi', 'Diskusikan Kebutuhan Perusahaan Anda'],
     'layanan pengembangan diri' => ['/layanan-psikologi/pengembangan-diri', 'Evaforia Academy'],
@@ -48,12 +49,91 @@ test('beranda includes official statistics, tagline, and copyright', function ()
         ->assertSee('2026 P2JAPSI. All Rights Reserved.');
 });
 
-test('schedule pages never advertise saturday hours', function () {
-    foreach (['/', '/pendaftaran', '/kontak'] as $url) {
+test('legacy layanan routes redirect permanently to updated service pages', function () {
+    $this->get('/layanan-psikologi/anak-remaja')
+        ->assertRedirect('/layanan-psikologi/psikolog-anak')
+        ->assertStatus(301);
+
+    $this->get('/layanan-psikologi/dewasa-pasangan')
+        ->assertRedirect('/layanan-psikologi/remaja-dewasa')
+        ->assertStatus(301);
+});
+
+test('schedule pages advertise senin to sabtu 08.00 to 19.00 and minggu by appointment', function () {
+    foreach (['/', '/pendaftaran', '/kontak', '/psikolog/sitti-rahmah-marsidi', '/hipnoterapis'] as $url) {
         $response = $this->get($url);
-        $response->assertStatus(200);
-        $response->assertDontSee('Sabtu');
+        $response->assertStatus(200)
+            ->assertSee('Sabtu')
+            ->assertSee('08.00')
+            ->assertSee('19.00')
+            ->assertSee('Minggu')
+            ->assertDontSee('21.00')
+            ->assertDontSee('Senin–Jumat')
+            ->assertDontSee('Senin – Jumat');
     }
+});
+
+test('contact numbers, admin 2 without whatsapp link, social media, google maps, and blok hn5 address are rendered accurately', function () {
+    foreach (['/', '/kontak', '/pendaftaran', '/psikolog/sitti-rahmah-marsidi'] as $url) {
+        $response = $this->get($url);
+        $response->assertStatus(200)
+            ->assertSee('tel:+6281901122321', false)
+            ->assertSee('https://wa.me/6281901122321', false)
+            ->assertSee('No Admin (2)')
+            ->assertSee('081299984321')
+            ->assertDontSee('wa.me/6281299984321', false)
+            ->assertSee('https://www.facebook.com/people/Layanan-Jasa-Psikologi-P2japsi/61595826675700/', false)
+            ->assertSee('https://www.instagram.com/p2japsi.id/', false)
+            ->assertSee('https://www.threads.com/@p2japsi.id', false)
+            ->assertSee('https://www.youtube.com/channel/UCvg_V-2R4Tws20R9UAzy6lQ', false)
+            ->assertSee('https://share.google/rGa5jaThbTL31jg6i', false)
+            ->assertSee('Blok HN5')
+            ->assertDontSee('Blk HN5')
+            ->assertDontSee('maps.app.goo.gl')
+            ->assertDontSee('p2japsichannel');
+    }
+});
+
+test('experience years and psychologist service divisions are accurate', function () {
+    $this->get('/')
+        ->assertStatus(200)
+        ->assertSee('Pengalaman praktek ± 14 Tahun')
+        ->assertSee('Pengalaman ± 3 Tahun');
+
+    $this->get('/psikolog/sitti-rahmah-marsidi')
+        ->assertStatus(200)
+        ->assertSee('Pengalaman praktek ± 14 Tahun');
+
+    $this->get('/hipnoterapis')
+        ->assertStatus(200)
+        ->assertSee('Pengalaman ± 3 Tahun');
+
+    $this->get('/hipnoterapis/yusron-afinanto')
+        ->assertStatus(200)
+        ->assertSee('Pengalaman ± 3 Tahun');
+
+    $this->get('/psikolog')
+        ->assertStatus(200)
+        ->assertSee('data-psikolog-filter="Psikolog Anak"', false)
+        ->assertSee('data-psikolog-filter="Psikolog Remaja dan Dewasa"', false)
+        ->assertSee('data-psikolog-filter="Psikolog Pasangan/Keluarga"', false)
+        ->assertSee('data-psikolog-filter="Hipnoterapis"', false)
+        ->assertSee('Pengalaman praktek ± 14 Tahun')
+        ->assertSee('Pengalaman ± 3 Tahun');
+
+    $timData = require resource_path('views/partials/tim-data.php');
+    $bySlug = collect($timData['psychologists'])
+        ->merge(collect($timData['hypnotherapists'])->where('slug', 'yusron-afinanto'))
+        ->keyBy('slug');
+
+    expect($bySlug['sitti-rahmah-marsidi']['categories'])->toBe(['Psikolog Remaja dan Dewasa', 'Psikolog Pasangan/Keluarga']);
+    expect($bySlug['dewi-indah-farazini']['categories'])->toBe(['Psikolog Remaja dan Dewasa', 'Psikolog Pasangan/Keluarga']);
+    expect($bySlug['durah-amajida']['categories'])->toBe(['Psikolog Remaja dan Dewasa', 'Psikolog Pasangan/Keluarga']);
+    expect($bySlug['erviana-yuliani']['categories'])->toBe(['Psikolog Remaja dan Dewasa', 'Psikolog Pasangan/Keluarga']);
+    expect($bySlug['wiwin-setyawati']['categories'])->toBe(['Psikolog Anak']);
+    expect($bySlug['hanum-swandarini']['categories'])->toBe(['Psikolog Anak']);
+    expect($bySlug['muhammad-rizky-ramadhan']['categories'])->toBe(['Psikolog Anak']);
+    expect($bySlug['yusron-afinanto']['categories'])->toBe(['Hipnoterapis']);
 });
 
 test('seo metadata and json-ld schema are rendered', function () {
@@ -173,10 +253,10 @@ test('beranda renders p2japsi clients rounded auto-scroll marquee with all 15 hd
         'swi-logistics.webp',
         'ori-composite-company.webp',
         'bsp.webp',
-        'a-and-a.webp',
+        'pt-denapella-lestari.webp',
         'pt-sadhana-ekapraya-amitra.webp',
-        'cv-b.webp',
-        'partner-tb.webp',
+        'pt-citra-vita-buana.webp',
+        'kncv.webp',
         'berindo-jaya.webp',
         'pt-samamaju-prima.webp',
         'ott-logistics.webp',
@@ -194,6 +274,9 @@ test('beranda renders p2japsi clients rounded auto-scroll marquee with all 15 hd
         ->assertSee('p2-client-circle', false)
         ->assertSee('p2-client-name', false)
         ->assertSee('PT. Motasa Indonesia')
+        ->assertSee('PT Denapella Lestari')
+        ->assertSee('PT. Citra Vita Buana')
+        ->assertSee('KNCV')
         ->assertSee('SakuraLand');
 
     foreach ($expectedLogos as $logo) {
@@ -219,7 +302,10 @@ test('pengembangan diri uses cheerful dedicated image and holiday camp service i
 
     $this->get('/layanan-psikologi')
         ->assertStatus(200)
-        ->assertSee('Enam Bidang Layanan Utama')
+        ->assertSee('Tujuh Bidang Layanan Utama')
+        ->assertSee('Psikolog Anak')
+        ->assertSee('Psikolog Remaja dan Dewasa')
+        ->assertSee('Psikolog Pasangan/Keluarga')
         ->assertSee('assets/images/layanan-pengembangan-diri.webp', false)
         ->assertSee('assets/images/layanan-holiday-camp.webp', false)
         ->assertDontSee('assets/images/artikel-kepercayaan-diri.webp', false)
