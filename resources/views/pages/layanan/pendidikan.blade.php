@@ -44,7 +44,7 @@
         ],
         [
             'q' => 'Apakah P2JAPSI melayani kerja sama asesmen untuk sekolah secara kolektif?',
-            'a' => 'Ya. Hingga saat ini P2JAPSI telah dipercaya oleh 5+ partner sekolah untuk pelaksanaan psikotes siswa, pemetaan minat bakat jurusan, hingga program psikoedukasi bagi guru dan orang tua.',
+            'a' => 'Ya. Hingga saat ini P2JAPSI telah dipercaya oleh 8+ partner sekolah untuk pelaksanaan psikotes siswa, pemetaan minat bakat jurusan, hingga program psikoedukasi bagi guru dan orang tua.',
         ],
         [
             'q' => 'Bagaimana prosedur sekolah yang ingin mengajukan kerja sama?',
@@ -152,7 +152,7 @@
                             <i data-lucide="school" width="26" height="26" aria-hidden="true"></i>
                         </div>
                         <div>
-                            <div class="p2-stat-number" style="font-size: 1.75rem;">5+ Partner Sekolah</div>
+                            <div class="p2-stat-number" style="font-size: 1.75rem;">8+ Partner Sekolah</div>
                             <div class="small text-muted fw-semibold">Program Kemitraan Institusi Pendidikan</div>
                         </div>
                     </div>
