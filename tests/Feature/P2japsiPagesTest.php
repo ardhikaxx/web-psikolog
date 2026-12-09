@@ -41,9 +41,9 @@ test('beranda includes official statistics, tagline, and copyright', function ()
     $response = $this->get('/');
 
     $response->assertStatus(200)
-        ->assertSee('data-counter="5"', false)
-        ->assertSee('data-counter="20"', false)
-        ->assertSee('data-counter="1079"', false)
+        ->assertSee('data-counter="8"', false)
+        ->assertSee('data-counter="30"', false)
+        ->assertSee('data-counter="3000"', false)
         ->assertSee('P2Japsi #melayani dengan hati dan empati')
         ->assertSee('2026 P2JAPSI. All Rights Reserved.');
 });
