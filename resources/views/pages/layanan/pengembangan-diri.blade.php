@@ -117,7 +117,7 @@
             <div class="col-lg-6 reveal-fade">
                 <div class="p2-hero-photo-frame">
                     <img
-                        src="{{ asset('assets/images/artikel-kepercayaan-diri.webp') }}"
+                        src="{{ asset('assets/images/layanan-pengembangan-diri.webp') }}"
                         alt="Program Pengembangan Diri Evaforia Academy P2JAPSI untuk anak, remaja, dan dewasa">
                 </div>
             </div>
