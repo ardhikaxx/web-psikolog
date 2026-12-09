@@ -35,8 +35,9 @@
     ];
 
     $serviceChoices = [
-        'Konsultasi Psikologi Anak & Remaja',
-        'Konsultasi Psikologi Dewasa & Pasangan',
+        'Psikolog Anak',
+        'Psikolog Remaja dan Dewasa',
+        'Psikolog Pasangan/Keluarga',
         'Psikologi Pendidikan & Psikotes (IQ / Kesiapan SD / Minat Bakat)',
         'Hipnoterapi',
         'Psikoterapi',
@@ -132,9 +133,9 @@
                                 <label for="regJadwal" class="p2-form-label">Preferensi Jadwal <span class="text-danger">*</span></label>
                                 <select class="form-select p2-form-select" id="regJadwal" required>
                                     <option value="">-- Pilih Preferensi Hari --</option>
-                                    <option value="Senin–Jumat (Pagi: 08.00–12.00 WIB)">Senin–Jumat (Pagi: 08.00–12.00 WIB)</option>
-                                    <option value="Senin–Jumat (Siang: 12.00–16.00 WIB)">Senin–Jumat (Siang: 12.00–16.00 WIB)</option>
-                                    <option value="Senin–Jumat (Sore/Malam: 16.00–21.00 WIB)">Senin–Jumat (Sore/Malam: 16.00–21.00 WIB)</option>
+                                    <option value="Senin–Sabtu (Pagi: 08.00–12.00 WIB)">Senin–Sabtu (Pagi: 08.00–12.00 WIB)</option>
+                                    <option value="Senin–Sabtu (Siang: 12.00–16.00 WIB)">Senin–Sabtu (Siang: 12.00–16.00 WIB)</option>
+                                    <option value="Senin–Sabtu (Sore: 16.00–19.00 WIB)">Senin–Sabtu (Sore: 16.00–19.00 WIB)</option>
                                     <option value="Minggu (Dengan Perjanjian)">Minggu (Dengan Perjanjian)</option>
                                 </select>
                             </div>
@@ -169,8 +170,8 @@
                         </div>
                         <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
                             <li class="d-flex justify-content-between py-2 border-bottom">
-                                <span class="fw-semibold text-dark">Senin – Jumat</span>
-                                <span class="tabular-nums fw-bold" style="color: var(--p2-blue-dark);">08.00 – 21.00 WIB</span>
+                                <span class="fw-semibold text-dark">Senin – Sabtu</span>
+                                <span class="tabular-nums fw-bold" style="color: var(--p2-blue-dark);">08.00 – 19.00 WIB</span>
                             </li>
                             <li class="d-flex justify-content-between py-2">
                                 <span class="fw-semibold text-dark">Minggu</span>
@@ -217,12 +218,12 @@
                     <div class="p2-card" style="background-color: var(--p2-blue-soft); border-color: transparent;">
                         <h3 class="h5 fw-bold mb-3">Lokasi &amp; Kontak Resmi</h3>
                         <p class="small text-dark mb-3">
-                            Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211
+                            Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blok HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211
                         </p>
                         <div class="d-flex flex-column gap-2 small mb-3">
                             <div class="d-flex align-items-center justify-content-between gap-2">
-                                <span><strong>Telepon:</strong> <a href="tel:+6281299984321" class="tabular-nums">081299984321</a></span>
-                                <button type="button" class="p2-copy-btn p2-copy-btn--compact" data-copy-text="081299984321" data-copy-label="Nomor Telepon" aria-label="Salin nomor telepon">
+                                <span><strong>Telp:</strong> <a href="tel:+6281901122321" class="tabular-nums">081901122321</a></span>
+                                <button type="button" class="p2-copy-btn p2-copy-btn--compact" data-copy-text="081901122321" data-copy-label="Nomor Telepon" aria-label="Salin nomor telepon">
                                     <i data-lucide="copy" width="13" height="13" aria-hidden="true"></i>
                                     <span>Salin</span>
                                 </button>
@@ -234,16 +235,23 @@
                                     <span>Salin</span>
                                 </button>
                             </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <span><strong>No Admin (2):</strong> <a href="tel:+6281299984321" class="tabular-nums">081299984321</a></span>
+                                <button type="button" class="p2-copy-btn p2-copy-btn--compact" data-copy-text="081299984321" data-copy-label="No Admin (2)" aria-label="Salin No Admin (2)">
+                                    <i data-lucide="copy" width="13" height="13" aria-hidden="true"></i>
+                                    <span>Salin</span>
+                                </button>
+                            </div>
                         </div>
                         <div class="d-flex flex-column gap-2">
-                            <a href="https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29" target="_blank" rel="noopener noreferrer" class="btn-p2-outline bg-white w-100">
+                            <a href="https://share.google/rGa5jaThbTL31jg6i" target="_blank" rel="noopener noreferrer" class="btn-p2-outline bg-white w-100">
                                 <i data-lucide="map-pin" width="17" height="17" aria-hidden="true"></i>
                                 <span>Buka Petunjuk Arah Google Maps</span>
                             </a>
                             <button
                                 type="button"
                                 class="p2-copy-btn bg-white"
-                                data-copy-text="Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211"
+                                data-copy-text="Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blok HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211"
                                 data-copy-label="Alamat P2JAPSI">
                                 <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
                                 <span>Salin Alamat Klinik</span>
