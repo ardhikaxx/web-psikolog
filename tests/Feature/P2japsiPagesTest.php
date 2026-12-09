@@ -23,6 +23,7 @@ test('all static p2japsi pages return successful responses', function (string $u
     'layanan pendidikan' => ['/layanan-psikologi/pendidikan', 'Psikologi Pendidikan'],
     'layanan industri organisasi' => ['/layanan-psikologi/industri-organisasi', 'Diskusikan Kebutuhan Perusahaan Anda'],
     'layanan pengembangan diri' => ['/layanan-psikologi/pengembangan-diri', 'Evaforia Academy'],
+    'layanan holiday camp' => ['/layanan-psikologi/holiday-camp', 'Holiday Camp (Usia 4–15 Tahun)'],
     'pendaftaran' => ['/pendaftaran', 'Informasi &amp; Pendaftaran Konsultasi P2JAPSI'],
     'kontak' => ['/kontak', '081299984321'],
     'artikel index' => ['/artikel', 'Artikel &amp; Wawasan Psikologi'],
@@ -199,4 +200,32 @@ test('beranda renders p2japsi clients rounded auto-scroll marquee with all 15 hd
         $response->assertSee('assets/logo-partners/'.$logo, false);
         expect(file_exists(public_path('assets/logo-partners/'.$logo)))->toBeTrue();
     }
+});
+
+test('pengembangan diri uses cheerful dedicated image and holiday camp service is integrated', function () {
+    expect(file_exists(public_path('assets/images/layanan-pengembangan-diri.webp')))->toBeTrue();
+    expect(file_exists(public_path('assets/images/layanan-holiday-camp.webp')))->toBeTrue();
+
+    $this->get('/layanan-psikologi/pengembangan-diri')
+        ->assertStatus(200)
+        ->assertSee('assets/images/layanan-pengembangan-diri.webp', false)
+        ->assertDontSee('assets/images/artikel-kepercayaan-diri.webp', false);
+
+    $this->get('/layanan-psikologi/holiday-camp')
+        ->assertStatus(200)
+        ->assertSee('Holiday Camp (Usia 4–15 Tahun)')
+        ->assertSee('4–15 tahun')
+        ->assertSee('assets/images/layanan-holiday-camp.webp', false);
+
+    $this->get('/layanan-psikologi')
+        ->assertStatus(200)
+        ->assertSee('Enam Bidang Layanan Utama')
+        ->assertSee('assets/images/layanan-pengembangan-diri.webp', false)
+        ->assertSee('assets/images/layanan-holiday-camp.webp', false)
+        ->assertDontSee('assets/images/artikel-kepercayaan-diri.webp', false)
+        ->assertSee(route('layanan.holiday-camp'), false);
+
+    $this->get('/pendaftaran')
+        ->assertStatus(200)
+        ->assertSee('Holiday Camp (Kegiatan Liburan Anak Usia 4–15 Tahun)');
 });
