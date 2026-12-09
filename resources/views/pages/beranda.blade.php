@@ -16,7 +16,7 @@
         ->values();
     $stats = [
         [
-            'number' => 5,
+            'number' => 8,
             'suffix' => '+',
             'label' => 'Partner Sekolah',
             'sub' => 'Asesmen &amp; Psikoedukasi Sekolah',
@@ -24,7 +24,7 @@
             'tone' => 'blue',
         ],
         [
-            'number' => 20,
+            'number' => 30,
             'suffix' => '+',
             'label' => 'Partner Perusahaan',
             'sub' => 'Rekrutmen &amp; Pengembangan SDM',
@@ -32,7 +32,7 @@
             'tone' => 'green',
         ],
         [
-            'number' => 1079,
+            'number' => 3000,
             'suffix' => '+',
             'label' => 'Klien yang Ditangani',
             'sub' => 'Individu, Anak, Remaja &amp; Pasangan',
@@ -618,7 +618,7 @@
                             <div class="p2-icon-box bg-white mx-auto" style="color: var(--p2-blue-dark);">
                                 <i data-lucide="school" width="26" height="26" aria-hidden="true"></i>
                             </div>
-                            <div class="p2-stat-number mb-1">5+</div>
+                            <div class="p2-stat-number mb-1">8+</div>
                             <h3 class="h5 fw-bold mb-2">Partner Sekolah</h3>
                             <p class="small mb-0">Kolaborasi psikotes kesiapan masuk SD, pemetaan minat bakat siswa, hingga konsultasi pendidikan.</p>
                         </div>
@@ -628,7 +628,7 @@
                             <div class="p2-icon-box bg-white mx-auto" style="color: var(--p2-green-dark);">
                                 <i data-lucide="building-2" width="26" height="26" aria-hidden="true"></i>
                             </div>
-                            <div class="p2-stat-number mb-1">20+</div>
+                            <div class="p2-stat-number mb-1">30+</div>
                             <h3 class="h5 fw-bold mb-2">Partner Perusahaan</h3>
                             <p class="small mb-0">Mendukung rekrutmen, psikotes karyawan, asesmen center, head hunter, dan psikoedukasi SDM.</p>
                         </div>
