@@ -52,9 +52,21 @@
         let openedByHoverAt = 0;
 
         const setOpen = (open) => {
+            const wasOpen = dropdown.classList.contains('is-open');
             dropdown.classList.toggle('is-open', open);
             if (trigger) {
                 trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            if (open && !wasOpen && !prefersReducedMotion && typeof window.gsap !== 'undefined') {
+                const items = dropdown.querySelectorAll('.p2-dropdown-item, .p2-dropdown-footer');
+                if (items.length) {
+                    window.gsap.killTweensOf(items);
+                    window.gsap.fromTo(
+                        items,
+                        { opacity: 0, y: 8 },
+                        { opacity: 1, y: 0, duration: 0.26, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' }
+                    );
+                }
             }
         };
 
@@ -113,6 +125,7 @@
         }
 
         const setDrawerOpen = (open) => {
+            const wasOpen = drawer.classList.contains('is-open');
             drawer.classList.toggle('is-open', open);
             toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
             const openIcon = toggleBtn.querySelector('[data-icon-open]');
@@ -120,6 +133,17 @@
             if (openIcon && closeIcon) {
                 openIcon.classList.toggle('d-none', open);
                 closeIcon.classList.toggle('d-none', !open);
+            }
+            if (open && !wasOpen && !prefersReducedMotion && typeof window.gsap !== 'undefined') {
+                const links = drawer.querySelectorAll(':scope > .p2-mobile-link, :scope > .pt-2');
+                if (links.length) {
+                    window.gsap.killTweensOf(links);
+                    window.gsap.fromTo(
+                        links,
+                        { opacity: 0, x: -10 },
+                        { opacity: 1, x: 0, duration: 0.26, stagger: 0.028, ease: 'power2.out', clearProps: 'transform,opacity' }
+                    );
+                }
             }
         };
 
@@ -136,6 +160,17 @@
                 const chevron = subToggle.querySelector('.p2-nav-chevron');
                 if (chevron) {
                     chevron.style.transform = !isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+                }
+                if (!isOpen && !prefersReducedMotion && typeof window.gsap !== 'undefined') {
+                    const subLinks = subMenu.querySelectorAll('.p2-mobile-sublink');
+                    if (subLinks.length) {
+                        window.gsap.killTweensOf(subLinks);
+                        window.gsap.fromTo(
+                            subLinks,
+                            { opacity: 0, x: -6 },
+                            { opacity: 1, x: 0, duration: 0.24, stagger: 0.024, ease: 'power2.out', clearProps: 'transform,opacity' }
+                        );
+                    }
                 }
             });
         }
@@ -242,6 +277,37 @@
         counters.forEach((el) => observer.observe(el));
     }
 
+    function shakeInvalidFields(fields) {
+        const validFields = fields.filter(Boolean);
+        if (!validFields.length) {
+            return;
+        }
+        validFields.forEach((field) => {
+            field.classList.add('is-invalid');
+            const clearInvalid = () => field.classList.remove('is-invalid');
+            field.addEventListener('input', clearInvalid, { once: true });
+            field.addEventListener('change', clearInvalid, { once: true });
+        });
+        validFields[0].focus();
+        if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+            window.gsap.fromTo(
+                validFields,
+                { x: 0 },
+                {
+                    keyframes: [
+                        { x: -5, duration: 0.06 },
+                        { x: 5, duration: 0.06 },
+                        { x: -3, duration: 0.06 },
+                        { x: 3, duration: 0.06 },
+                        { x: 0, duration: 0.06 }
+                    ],
+                    ease: 'power2.inOut',
+                    clearProps: 'transform'
+                }
+            );
+        }
+    }
+
     function initWhatsAppForms() {
         const registrationForm = document.getElementById('p2RegistrationForm');
         if (registrationForm) {
@@ -249,18 +315,32 @@
                 event.preventDefault();
                 clearFormAlert(registrationForm);
 
-                const nama = (registrationForm.querySelector('#regNama')?.value || '').trim();
-                const whatsapp = (registrationForm.querySelector('#regWhatsapp')?.value || '').trim();
-                const kategori = (registrationForm.querySelector('#regKategori')?.value || '').trim();
-                const jadwal = (registrationForm.querySelector('#regJadwal')?.value || '').trim();
-                const pesan = (registrationForm.querySelector('#regPesan')?.value || '').trim();
+                const namaEl = registrationForm.querySelector('#regNama');
+                const whatsappEl = registrationForm.querySelector('#regWhatsapp');
+                const kategoriEl = registrationForm.querySelector('#regKategori');
+                const jadwalEl = registrationForm.querySelector('#regJadwal');
+                const pesanEl = registrationForm.querySelector('#regPesan');
 
-                if (!nama || !whatsapp || !kategori || !jadwal) {
+                const nama = (namaEl?.value || '').trim();
+                const whatsapp = (whatsappEl?.value || '').trim();
+                const kategori = (kategoriEl?.value || '').trim();
+                const jadwal = (jadwalEl?.value || '').trim();
+                const pesan = (pesanEl?.value || '').trim();
+
+                const missing = [];
+                if (!nama) missing.push(namaEl);
+                if (!whatsapp) missing.push(whatsappEl);
+                if (!kategori) missing.push(kategoriEl);
+                if (!jadwal) missing.push(jadwalEl);
+
+                if (missing.length) {
+                    shakeInvalidFields(missing);
                     showFormAlert(registrationForm, 'Mohon lengkapi nama lengkap, nomor WhatsApp, kategori layanan, dan preferensi jadwal terlebih dahulu.', 'warning');
                     return;
                 }
 
                 if (!isValidPhone(whatsapp)) {
+                    shakeInvalidFields([whatsappEl]);
                     showFormAlert(registrationForm, 'Nomor WhatsApp belum sesuai. Gunakan angka yang valid (minimal 9 digit, contoh: 081234567890).', 'warning');
                     return;
                 }
@@ -286,23 +366,38 @@
                 event.preventDefault();
                 clearFormAlert(contactForm);
 
-                const nama = (contactForm.querySelector('#contactNama')?.value || '').trim();
-                const email = (contactForm.querySelector('#contactEmail')?.value || '').trim();
-                const telepon = (contactForm.querySelector('#contactTelepon')?.value || '').trim();
-                const subjek = (contactForm.querySelector('#contactSubjek')?.value || '').trim();
-                const pesan = (contactForm.querySelector('#contactPesan')?.value || '').trim();
+                const namaEl = contactForm.querySelector('#contactNama');
+                const emailEl = contactForm.querySelector('#contactEmail');
+                const teleponEl = contactForm.querySelector('#contactTelepon');
+                const subjekEl = contactForm.querySelector('#contactSubjek');
+                const pesanEl = contactForm.querySelector('#contactPesan');
 
-                if (!nama || !telepon || !subjek || !pesan) {
+                const nama = (namaEl?.value || '').trim();
+                const email = (emailEl?.value || '').trim();
+                const telepon = (teleponEl?.value || '').trim();
+                const subjek = (subjekEl?.value || '').trim();
+                const pesan = (pesanEl?.value || '').trim();
+
+                const missing = [];
+                if (!nama) missing.push(namaEl);
+                if (!telepon) missing.push(teleponEl);
+                if (!subjek) missing.push(subjekEl);
+                if (!pesan) missing.push(pesanEl);
+
+                if (missing.length) {
+                    shakeInvalidFields(missing);
                     showFormAlert(contactForm, 'Mohon lengkapi nama, nomor telepon, subjek, dan isi pesan sebelum mengirim.', 'warning');
                     return;
                 }
 
                 if (!isValidPhone(telepon)) {
+                    shakeInvalidFields([teleponEl]);
                     showFormAlert(contactForm, 'Nomor telepon belum valid. Pastikan berisi minimal 9 digit angka.', 'warning');
                     return;
                 }
 
                 if (email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    shakeInvalidFields([emailEl]);
                     showFormAlert(contactForm, 'Format alamat email belum valid.', 'warning');
                     return;
                 }
@@ -349,6 +444,13 @@
         const cls = type === 'success' ? 'alert alert-success mt-3 mb-0' : 'alert alert-warning mt-3 mb-0';
         alertBox.className = cls;
         alertBox.textContent = text;
+        if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+            window.gsap.fromTo(
+                alertBox,
+                { opacity: 0, y: 8, scale: 0.98 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity' }
+            );
+        }
     }
 
     function initArticleExplorer() {
@@ -369,6 +471,7 @@
         let currentCategory = 'Semua';
         let currentQuery = '';
         let currentPage = 1;
+        let hasRenderedOnce = false;
 
         function getFilteredCards() {
             return cards.filter((card) => {
@@ -432,12 +535,39 @@
 
             const startIdx = (currentPage - 1) * perPage;
             const endIdx = startIdx + perPage;
+            const visibleCards = filtered.slice(startIdx, endIdx);
+
+            const canAnimateFlip = hasRenderedOnce && !prefersReducedMotion && typeof window.gsap !== 'undefined' && typeof window.Flip !== 'undefined';
+            const state = canAnimateFlip ? window.Flip.getState(cards) : null;
 
             cards.forEach((card) => card.classList.add('d-none'));
-            filtered.slice(startIdx, endIdx).forEach((card) => card.classList.remove('d-none'));
+            visibleCards.forEach((card) => card.classList.remove('d-none'));
+
+            if (canAnimateFlip && state) {
+                window.Flip.from(state, {
+                    duration: 0.38,
+                    ease: 'power2.out',
+                    stagger: 0.03,
+                    absolute: false,
+                    onEnter: (els) => window.gsap.fromTo(
+                        els,
+                        { opacity: 0, y: 14, scale: 0.97 },
+                        { opacity: 1, y: 0, scale: 1, duration: 0.34, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+                    )
+                });
+            } else if (hasRenderedOnce && !prefersReducedMotion && typeof window.gsap !== 'undefined' && visibleCards.length) {
+                window.gsap.fromTo(
+                    visibleCards,
+                    { opacity: 0, y: 14, scale: 0.98 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.34, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' }
+                );
+            }
 
             if (emptyState) {
                 emptyState.classList.toggle('d-none', total > 0);
+                if (total === 0 && hasRenderedOnce && !prefersReducedMotion && typeof window.gsap !== 'undefined') {
+                    window.gsap.fromTo(emptyState, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity' });
+                }
             }
 
             if (countLabel) {
@@ -445,6 +575,7 @@
             }
 
             renderPagination(total);
+            hasRenderedOnce = true;
         }
 
         categoryBtns.forEach((btn) => {
@@ -891,8 +1022,214 @@
         initGsapMarquee();
         initGsapStatCounters();
         initGsapSimpleReveals();
+        initGsapFaqAccordion();
+        initGsapMagneticButtons();
+        initGsapBackToTopRing();
+        initGsapSoftImageReveals();
 
         return true;
+    }
+
+    function initGsapFaqAccordion() {
+        if (prefersReducedMotion || typeof window.gsap === 'undefined') {
+            return;
+        }
+        const collapses = document.querySelectorAll('.p2-accordion .accordion-collapse');
+        if (!collapses.length) {
+            return;
+        }
+
+        collapses.forEach((collapseEl) => {
+            collapseEl.addEventListener('show.bs.collapse', () => {
+                const body = collapseEl.querySelector('.accordion-body');
+                if (!body) {
+                    return;
+                }
+                window.gsap.killTweensOf(body);
+                window.gsap.fromTo(
+                    body,
+                    { opacity: 0, y: 8 },
+                    { opacity: 1, y: 0, duration: 0.34, delay: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
+                );
+            });
+        });
+    }
+
+    function initGsapMagneticButtons() {
+        if (prefersReducedMotion || typeof window.gsap === 'undefined') {
+            return;
+        }
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            return;
+        }
+
+        const buttons = document.querySelectorAll('.btn-p2-primary, .btn-p2-warm, .btn-p2-green, .p2-nav-cta');
+        buttons.forEach((btn) => {
+            const xTo = window.gsap.quickTo(btn, 'x', { duration: 0.28, ease: 'power2.out' });
+            const yTo = window.gsap.quickTo(btn, 'y', { duration: 0.28, ease: 'power2.out' });
+
+            btn.addEventListener('pointermove', (event) => {
+                const rect = btn.getBoundingClientRect();
+                const relX = (event.clientX - rect.left) / rect.width - 0.5;
+                const relY = (event.clientY - rect.top) / rect.height - 0.5;
+                xTo(relX * 6);
+                yTo(relY * 5);
+            });
+
+            btn.addEventListener('pointerleave', () => {
+                window.gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.45,
+                    ease: 'elastic.out(1, 0.5)',
+                    clearProps: 'transform'
+                });
+            });
+        });
+    }
+
+    function initGsapBackToTopRing() {
+        const backToTop = document.getElementById('p2BackToTop');
+        const ringCircle = backToTop ? backToTop.querySelector('.p2-btt-ring-progress') : null;
+        if (!backToTop || !ringCircle) {
+            return;
+        }
+
+        const radius = parseFloat(ringCircle.getAttribute('r') || '20');
+        const circumference = 2 * Math.PI * radius;
+        ringCircle.style.strokeDasharray = `${circumference}`;
+        ringCircle.style.strokeDashoffset = `${circumference}`;
+
+        if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+            window.gsap.to(ringCircle, {
+                strokeDashoffset: 0,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: document.documentElement,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: prefersReducedMotion ? false : 0.15
+                }
+            });
+        }
+    }
+
+    function initGsapSoftImageReveals() {
+        if (prefersReducedMotion || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
+            return;
+        }
+
+        const images = document.querySelectorAll('.p2-hero-photo-frame img, .p2-media-thumb img, .p2-team-photo img, .p2-article-thumb img');
+        images.forEach((img) => {
+            if (isAlreadyInOrAboveViewport(img)) {
+                return;
+            }
+            window.gsap.fromTo(
+                img,
+                { scale: 1.05, opacity: 0.88 },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    duration: 0.82,
+                    ease: 'power2.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: img,
+                        start: 'top 90%',
+                        once: true
+                    }
+                }
+            );
+        });
+    }
+
+    function initCopyToClipboard() {
+        const triggers = document.querySelectorAll('[data-copy-text]');
+        if (!triggers.length) {
+            return;
+        }
+
+        let toastEl = document.getElementById('p2CopyToast');
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.id = 'p2CopyToast';
+            toastEl.className = 'p2-copy-toast';
+            toastEl.setAttribute('role', 'status');
+            toastEl.setAttribute('aria-live', 'polite');
+            document.body.appendChild(toastEl);
+        }
+
+        let hideTimer = null;
+
+        const showToast = (message) => {
+            toastEl.textContent = message;
+            toastEl.classList.add('is-visible');
+            if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+                window.gsap.killTweensOf(toastEl);
+                window.gsap.fromTo(
+                    toastEl,
+                    { opacity: 0, y: 14, scale: 0.94 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.6)' }
+                );
+            }
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => {
+                if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+                    window.gsap.to(toastEl, {
+                        opacity: 0,
+                        y: 10,
+                        scale: 0.96,
+                        duration: 0.24,
+                        ease: 'power2.in',
+                        onComplete: () => toastEl.classList.remove('is-visible')
+                    });
+                } else {
+                    toastEl.classList.remove('is-visible');
+                }
+            }, 2400);
+        };
+
+        const copyValue = async (text) => {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return true;
+            }
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            const ok = document.execCommand('copy');
+            helper.remove();
+            return ok;
+        };
+
+        triggers.forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const value = btn.getAttribute('data-copy-text') || '';
+                const label = btn.getAttribute('data-copy-label') || 'Teks';
+                if (!value) {
+                    return;
+                }
+                try {
+                    await copyValue(value);
+                    btn.classList.add('is-copied');
+                    if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+                        window.gsap.fromTo(
+                            btn,
+                            { scale: 0.92 },
+                            { scale: 1, duration: 0.36, ease: 'back.out(2.2)', clearProps: 'transform' }
+                        );
+                    }
+                    showToast(`${label} berhasil disalin`);
+                    setTimeout(() => btn.classList.remove('is-copied'), 1600);
+                } catch (_err) {
+                    showToast(`Gagal menyalin ${label.toLowerCase()}`);
+                }
+            });
+        });
     }
 
     function initFloatingWhatsApp() {
@@ -999,6 +1336,7 @@
         initTeamCarousel();
         initFloatingWhatsApp();
         initButtonRipples();
+        initCopyToClipboard();
         initGsapExperience();
     });
 })();
