@@ -20,8 +20,11 @@ Route::view('/hipnoterapis/yusron-afinanto', 'pages.hipnoterapis.yusron-afinanto
 
 Route::prefix('layanan-psikologi')->name('layanan.')->group(function () {
     Route::view('/', 'pages.layanan.index')->name('index');
-    Route::view('/anak-remaja', 'pages.layanan.anak-remaja')->name('anak-remaja');
-    Route::view('/dewasa-pasangan', 'pages.layanan.dewasa-pasangan')->name('dewasa-pasangan');
+    Route::view('/psikolog-anak', 'pages.layanan.psikolog-anak')->name('psikolog-anak');
+    Route::view('/remaja-dewasa', 'pages.layanan.remaja-dewasa')->name('remaja-dewasa');
+    Route::view('/pasangan-keluarga', 'pages.layanan.pasangan-keluarga')->name('pasangan-keluarga');
+    Route::redirect('/anak-remaja', '/layanan-psikologi/psikolog-anak', 301)->name('anak-remaja');
+    Route::redirect('/dewasa-pasangan', '/layanan-psikologi/remaja-dewasa', 301)->name('dewasa-pasangan');
     Route::view('/pendidikan', 'pages.layanan.pendidikan')->name('pendidikan');
     Route::view('/industri-organisasi', 'pages.layanan.industri-organisasi')->name('industri-organisasi');
     Route::view('/pengembangan-diri', 'pages.layanan.pengembangan-diri')->name('pengembangan-diri');
