@@ -887,15 +887,105 @@
 
         initGsapScrollProgress();
         initGsapSlidingNavPill();
+        initGsapHeroExperience();
         initGsapMarquee();
         initGsapStatCounters();
-
-        if (!prefersReducedMotion) {
-            initGsapHeroExperience();
-            initGsapSimpleReveals();
-        }
+        initGsapSimpleReveals();
 
         return true;
+    }
+
+    function initFloatingWhatsApp() {
+        const waBtn = document.getElementById('p2FloatingWa');
+        if (!waBtn) {
+            return;
+        }
+
+        const COLLAPSED_MS = 5000;
+        const EXPANDED_MS = 3000;
+        const BLOP_MS = 640;
+
+        let cycleTimer = null;
+        let blopTimer = null;
+        let isHovered = false;
+        let isExpanded = false;
+
+        const triggerBlop = (cls) => {
+            waBtn.classList.remove('is-blop-expand', 'is-blop-collapse');
+            void waBtn.offsetWidth;
+            waBtn.classList.add(cls);
+            clearTimeout(blopTimer);
+            blopTimer = setTimeout(() => {
+                waBtn.classList.remove('is-blop-expand', 'is-blop-collapse');
+            }, BLOP_MS);
+        };
+
+        const setExpanded = (expand) => {
+            if (isExpanded === expand) {
+                return;
+            }
+            isExpanded = expand;
+            waBtn.classList.toggle('is-expanded', expand);
+            triggerBlop(expand ? 'is-blop-expand' : 'is-blop-collapse');
+        };
+
+        const scheduleNext = (delay, nextExpand) => {
+            clearTimeout(cycleTimer);
+            cycleTimer = setTimeout(() => {
+                if (isHovered && !nextExpand) {
+                    scheduleNext(EXPANDED_MS, false);
+                    return;
+                }
+                setExpanded(nextExpand);
+                scheduleNext(nextExpand ? EXPANDED_MS : COLLAPSED_MS, !nextExpand);
+            }, delay);
+        };
+
+        waBtn.addEventListener('mouseenter', () => {
+            isHovered = true;
+            clearTimeout(cycleTimer);
+            setExpanded(true);
+        });
+
+        waBtn.addEventListener('mouseleave', () => {
+            isHovered = false;
+            setExpanded(false);
+            scheduleNext(COLLAPSED_MS, true);
+        });
+
+        waBtn.addEventListener('focus', () => {
+            isHovered = true;
+            clearTimeout(cycleTimer);
+            setExpanded(true);
+        });
+
+        waBtn.addEventListener('blur', () => {
+            isHovered = false;
+            setExpanded(false);
+            scheduleNext(COLLAPSED_MS, true);
+        });
+
+        scheduleNext(COLLAPSED_MS, true);
+    }
+
+    function initButtonRipples() {
+        const selector = '.btn-p2-primary, .btn-p2-warm, .btn-p2-outline, .btn-p2-green, .p2-nav-cta, .p2-filter-btn';
+        document.addEventListener('pointerdown', (event) => {
+            const target = event.target.closest(selector);
+            if (!target) {
+                return;
+            }
+            const rect = target.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const ripple = document.createElement('span');
+            ripple.className = 'p2-ripple';
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+            ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+            target.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 580);
+        });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -907,6 +997,8 @@
         initArticleExplorer();
         initPsikologFilter();
         initTeamCarousel();
+        initFloatingWhatsApp();
+        initButtonRipples();
         initGsapExperience();
     });
 })();
