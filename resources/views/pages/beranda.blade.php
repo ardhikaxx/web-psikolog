@@ -307,6 +307,7 @@
         ['label' => 'Cognitive Behavior Therapy', 'icon' => 'brain', 'tone' => 'orange', 'url' => route('layanan.dewasa-pasangan')],
         ['label' => 'Parenting & Tumbuh Kembang', 'icon' => 'users', 'tone' => 'blue', 'url' => route('layanan.anak-remaja')],
         ['label' => 'Kelas Pengembangan Diri', 'icon' => 'trending-up', 'tone' => 'green', 'url' => route('layanan.pengembangan-diri')],
+        ['label' => 'Holiday Camp (4–15 Tahun)', 'icon' => 'sun', 'tone' => 'orange', 'url' => route('layanan.holiday-camp')],
     ];
 @endphp
 <section class="p2-marquee-strip" aria-label="Spektrum Layanan Psikologi P2JAPSI" data-marquee data-marquee-duration="34">
