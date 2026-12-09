@@ -1,5 +1,11 @@
 <button type="button" class="p2-back-to-top" id="p2BackToTop" aria-label="Kembali ke atas">
-    <i data-lucide="arrow-up" width="18" height="18" aria-hidden="true"></i>
+    <svg class="p2-btt-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="p2-btt-ring-track" cx="22" cy="22" r="20"></circle>
+        <circle class="p2-btt-ring-progress" cx="22" cy="22" r="20"></circle>
+    </svg>
+    <span class="p2-btt-arrow" aria-hidden="true">
+        <i data-lucide="arrow-up" width="18" height="18"></i>
+    </span>
 </button>
 
 <a
