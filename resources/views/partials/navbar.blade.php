@@ -25,18 +25,25 @@
                     <i data-lucide="chevron-down" class="p2-nav-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="p2-dropdown-panel" id="p2ServicesPanel" role="menu">
-                    <a href="{{ route('layanan.anak-remaja') }}" class="p2-dropdown-item {{ request()->routeIs('layanan.anak-remaja') ? 'is-active' : '' }}" data-accent="blue" role="menuitem">
+                    <a href="{{ route('layanan.psikolog-anak') }}" class="p2-dropdown-item {{ request()->routeIs('layanan.psikolog-anak') ? 'is-active' : '' }}" data-accent="blue" role="menuitem">
                         <span class="p2-dropdown-icon"><i data-lucide="smile" width="18" height="18" aria-hidden="true"></i></span>
                         <span>
-                            <span class="p2-dropdown-title">Psikolog Anak &amp; Remaja</span>
-                            <span class="p2-dropdown-desc">Pendampingan emosi, perilaku, belajar, dan tumbuh kembang.</span>
+                            <span class="p2-dropdown-title">Psikolog Anak</span>
+                            <span class="p2-dropdown-desc">Tumbuh kembang, emosi, belajar, ABK, dan pola asuh anak.</span>
                         </span>
                     </a>
-                    <a href="{{ route('layanan.dewasa-pasangan') }}" class="p2-dropdown-item {{ request()->routeIs('layanan.dewasa-pasangan') ? 'is-active' : '' }}" data-accent="orange" role="menuitem">
+                    <a href="{{ route('layanan.remaja-dewasa') }}" class="p2-dropdown-item {{ request()->routeIs('layanan.remaja-dewasa') ? 'is-active' : '' }}" data-accent="green" role="menuitem">
+                        <span class="p2-dropdown-icon"><i data-lucide="user-check" width="18" height="18" aria-hidden="true"></i></span>
+                        <span>
+                            <span class="p2-dropdown-title">Psikolog Remaja dan Dewasa</span>
+                            <span class="p2-dropdown-desc">Konsultasi remaja &amp; dewasa, stres, kecemasan, dan psikoterapi.</span>
+                        </span>
+                    </a>
+                    <a href="{{ route('layanan.pasangan-keluarga') }}" class="p2-dropdown-item {{ request()->routeIs('layanan.pasangan-keluarga') ? 'is-active' : '' }}" data-accent="orange" role="menuitem">
                         <span class="p2-dropdown-icon"><i data-lucide="heart-handshake" width="18" height="18" aria-hidden="true"></i></span>
                         <span>
-                            <span class="p2-dropdown-title">Psikolog Dewasa &amp; Pasangan</span>
-                            <span class="p2-dropdown-desc">Konsultasi individu, relasi, stres, dan dinamika pasangan.</span>
+                            <span class="p2-dropdown-title">Psikolog Pasangan/Keluarga</span>
+                            <span class="p2-dropdown-desc">Konseling pranikah, pernikahan, rumah tangga, dan terapi keluarga.</span>
                         </span>
                     </a>
                     <a href="{{ route('layanan.pendidikan') }}" class="p2-dropdown-item {{ request()->routeIs('layanan.pendidikan') ? 'is-active' : '' }}" data-accent="green" role="menuitem">
@@ -121,8 +128,9 @@
         <div class="p2-mobile-submenu {{ request()->routeIs('layanan.*') ? 'is-open' : '' }}" id="p2MobileServicesSubmenu">
             <div class="p2-mobile-submenu-inner">
                 <a href="{{ route('layanan.index') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.index') ? 'is-active' : '' }}">Semua Layanan Psikologi</a>
-                <a href="{{ route('layanan.anak-remaja') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.anak-remaja') ? 'is-active' : '' }}">Psikolog Anak &amp; Remaja</a>
-                <a href="{{ route('layanan.dewasa-pasangan') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.dewasa-pasangan') ? 'is-active' : '' }}">Psikolog Dewasa &amp; Pasangan</a>
+                <a href="{{ route('layanan.psikolog-anak') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.psikolog-anak') ? 'is-active' : '' }}">Psikolog Anak</a>
+                <a href="{{ route('layanan.remaja-dewasa') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.remaja-dewasa') ? 'is-active' : '' }}">Psikolog Remaja dan Dewasa</a>
+                <a href="{{ route('layanan.pasangan-keluarga') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.pasangan-keluarga') ? 'is-active' : '' }}">Psikolog Pasangan/Keluarga</a>
                 <a href="{{ route('layanan.pendidikan') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.pendidikan') ? 'is-active' : '' }}">Psikologi Pendidikan</a>
                 <a href="{{ route('layanan.industri-organisasi') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.industri-organisasi') ? 'is-active' : '' }}">Psikologi Industri &amp; Organisasi</a>
                 <a href="{{ route('layanan.pengembangan-diri') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.pengembangan-diri') ? 'is-active' : '' }}">Program Pengembangan Diri (Evaforia Academy)</a>
