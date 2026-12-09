@@ -57,7 +57,7 @@
         ],
         [
             'q' => 'Kapan waktu pelayanan konsultasi dewasa dan pasangan di P2JAPSI?',
-            'a' => 'Layanan tersedia setiap Senin–Jumat pukul 08.00–21.00 WIB dan hari Minggu dengan perjanjian terlebih dahulu melalui admin WhatsApp P2JAPSI.',
+            'a' => 'Layanan tersedia setiap Senin–Sabtu pukul 08.00–19.00 WIB dan hari Minggu dengan perjanjian terlebih dahulu melalui admin WhatsApp P2JAPSI.',
         ],
     ];
 @endphp
