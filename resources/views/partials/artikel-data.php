@@ -17,8 +17,8 @@ $articles = [
         'image' => asset('assets/images/artikel-kepercayaan-diri.webp'),
         'image_alt' => 'Seseorang sedang merenung dan mengelola rasa ragu untuk membangun kepercayaan diri',
         'summary' => 'Kepercayaan diri memengaruhi cara seseorang menilai kemampuan diri, menghadapi situasi sosial, dan mengelola rasa cemas agar tetap berani bertindak.',
-        'service_title' => 'Konseling Dewasa & Pengembangan Diri',
-        'service_url' => route('layanan.dewasa-pasangan'),
+        'service_title' => 'Layanan Psikolog Remaja dan Dewasa P2JAPSI',
+        'service_url' => route('layanan.remaja-dewasa'),
         'sections' => [
             [
                 'heading' => null,
@@ -72,8 +72,8 @@ $articles = [
         'image' => asset('assets/images/artikel-emosi-anak.webp'),
         'image_alt' => 'Ibu mendampingi anak menggambar dengan penuh kesabaran dan kehangatan di rumah',
         'summary' => 'Kemampuan anak mengatur emosi masih bertumbuh. Respons orang tua yang tenang, hangat, dan konsisten membantu anak belajar mengelola perasaan tanpa hukuman keras.',
-        'service_title' => 'Layanan Psikolog Anak & Remaja P2JAPSI',
-        'service_url' => route('layanan.anak-remaja'),
+        'service_title' => 'Layanan Psikolog Anak P2JAPSI',
+        'service_url' => route('layanan.psikolog-anak'),
         'sections' => [
             [
                 'heading' => null,
@@ -121,8 +121,8 @@ $articles = [
         'image' => asset('assets/images/artikel-komunikasi-pasangan.webp'),
         'image_alt' => 'Pasangan berkomunikasi hangat dan terbuka dalam membangun kesiapan rumah tangga',
         'summary' => 'Konseling pranikah bukan tanda hubungan bermasalah, melainkan langkah preventif untuk menyelaraskan kesiapan emosional, komunikasi, nilai hidup, dan resolusi konflik.',
-        'service_title' => 'Konseling Dewasa & Pasangan P2JAPSI',
-        'service_url' => route('layanan.dewasa-pasangan'),
+        'service_title' => 'Layanan Psikolog Pasangan/Keluarga P2JAPSI',
+        'service_url' => route('layanan.pasangan-keluarga'),
         'sections' => [
             [
                 'heading' => null,
@@ -214,8 +214,8 @@ $articles = [
         'image' => asset('assets/images/artikel-mendampingi-remaja.webp'),
         'image_alt' => 'Dua remaja tersenyum akrab saat berinteraksi sosial dan berekspresi bersama',
         'summary' => 'Memahami dinamika psikologi remaja dari fase awal hingga akhir serta peran penting keluarga, teman sebaya, dan literasi media sosial.',
-        'service_title' => 'Konsultasi Remaja di P2JAPSI',
-        'service_url' => route('layanan.anak-remaja'),
+        'service_title' => 'Layanan Psikolog Remaja dan Dewasa P2JAPSI',
+        'service_url' => route('layanan.remaja-dewasa'),
         'sections' => [
             [
                 'heading' => null,
@@ -265,7 +265,7 @@ $articles = [
         'image_alt' => 'Pekerja dewasa menghadapi tekanan pekerjaan di depan laptop dengan kepala tegang',
         'summary' => 'Mengenali perbedaan stres akut dan kronis, tanda fisik serta mental yang muncul, hingga metode evaluasi dan manajemen stres yang sehat.',
         'service_title' => 'Konseling Stres & Dewasa P2JAPSI',
-        'service_url' => route('layanan.dewasa-pasangan'),
+        'service_url' => route('layanan.remaja-dewasa'),
         'sections' => [
             [
                 'heading' => null,
