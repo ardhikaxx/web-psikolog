@@ -73,7 +73,7 @@
         ],
         [
             'q' => 'Bagaimana cara menjadwalkan konsultasi hipnoterapi di P2JAPSI?',
-            'a' => 'Anda dapat mendaftar melalui halaman Informasi &amp; Pendaftaran atau menghubungi admin kami via WhatsApp di 081901122321 pada jam pelayanan Senin–Jumat pukul 08.00–21.00 maupun Minggu dengan perjanjian.',
+            'a' => 'Anda dapat mendaftar melalui halaman Informasi &amp; Pendaftaran atau menghubungi admin kami via WhatsApp di 081901122321 pada jam pelayanan Senin–Sabtu pukul 08.00–19.00 maupun Minggu dengan perjanjian.',
         ],
     ];
 @endphp
@@ -249,8 +249,11 @@
                             <a href="{{ $hipno['detail_url'] }}" class="text-dark text-decoration-none">{{ $hipno['name'] }}</a>
                         </h3>
 
-                        <div class="mb-3">
+                        <div class="d-flex flex-wrap gap-2 mb-3">
                             <span class="badge rounded-pill text-bg-light border text-dark fw-semibold" style="font-size: 0.78rem;">{{ $hipno['licenses'][0] }}</span>
+                            @if (!empty($hipno['experience']))
+                                <span class="badge rounded-pill fw-semibold" style="font-size: 0.78rem; background: var(--p2-orange-soft); color: var(--p2-orange-dark);">{{ $hipno['experience'] }}</span>
+                            @endif
                         </div>
 
                         <p class="mb-3">{{ $hipno['summary'] }}</p>
