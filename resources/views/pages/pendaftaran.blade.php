@@ -41,6 +41,7 @@
         'Hipnoterapi',
         'Psikoterapi',
         'Program Pengembangan Diri – Evaforia Academy (Anak, Remaja, Dewasa)',
+        'Holiday Camp (Kegiatan Liburan Anak Usia 4–15 Tahun)',
         'Kelas Mahir Alat Tes Psikologi',
         'Psikologi Industri & Organisasi (Perusahaan / HRD)',
     ];
@@ -203,7 +204,7 @@
                             </li>
                             <li class="d-flex align-items-start gap-2">
                                 <i data-lucide="check" width="16" height="16" class="text-primary flex-shrink-0 mt-1" aria-hidden="true"></i>
-                                <span>Pengembangan Diri, Mahir Alat Tes Psikologi, Asesmen Center, Head Hunter, &amp; Psikoedukasi</span>
+                                <span>Pengembangan Diri, Holiday Camp (4–15 Tahun), Mahir Alat Tes Psikologi, Asesmen Center, Head Hunter, &amp; Psikoedukasi</span>
                             </li>
                         </ul>
                         <a href="{{ route('layanan.index') }}" class="font-display fw-bold small text-decoration-none d-inline-flex align-items-center gap-1">
