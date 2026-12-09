@@ -61,6 +61,9 @@
                     @foreach ($member['licenses'] as $lic)
                         <span class="badge rounded-pill text-bg-light border fw-semibold text-dark px-3 py-2">{{ $lic }}</span>
                     @endforeach
+                    @if (!empty($member['experience']))
+                        <span class="badge rounded-pill border fw-semibold px-3 py-2" style="background: var(--p2-orange-soft); color: var(--p2-orange-dark); border-color: transparent;">{{ $member['experience'] }}</span>
+                    @endif
                 </div>
                 <p class="p2-lead mb-4">{{ $member['summary'] }}</p>
                 <div class="d-flex flex-wrap gap-3">
@@ -150,11 +153,20 @@
                                     @endforeach
                                 </div>
                             </li>
+                            @if (!empty($member['experience']))
+                                <li class="d-flex align-items-start gap-2">
+                                    <i data-lucide="award" width="18" height="18" class="flex-shrink-0 mt-1 text-primary" aria-hidden="true"></i>
+                                    <div>
+                                        <strong class="d-block text-dark">Pengalaman Praktik</strong>
+                                        <span>{{ $member['experience'] }}</span>
+                                    </div>
+                                </li>
+                            @endif
                             <li class="d-flex align-items-start gap-2">
                                 <i data-lucide="clock" width="18" height="18" class="flex-shrink-0 mt-1 text-primary" aria-hidden="true"></i>
                                 <div>
                                     <strong class="d-block text-dark">Jam Operasional P2JAPSI</strong>
-                                    Senin–Jumat: 08.00–21.00 WIB<br>
+                                    Senin – Sabtu: 08.00–19.00 WIB<br>
                                     Minggu: Dengan perjanjian
                                 </div>
                             </li>
@@ -162,15 +174,16 @@
                                 <i data-lucide="map-pin" width="18" height="18" class="flex-shrink-0 mt-1 text-primary" aria-hidden="true"></i>
                                 <div>
                                     <strong class="d-block text-dark">Lokasi Praktik</strong>
-                                    Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kab. Bekasi, Jawa Barat 17211
+                                    Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blok HN5, Pusaka Rakyat, Kec. Tarumajaya, Kab. Bekasi, Jawa Barat 17211
                                 </div>
                             </li>
                             <li class="d-flex align-items-start gap-2">
                                 <i data-lucide="phone" width="18" height="18" class="flex-shrink-0 mt-1 text-primary" aria-hidden="true"></i>
                                 <div>
                                     <strong class="d-block text-dark">Kontak Resmi</strong>
-                                    Telp: <a href="tel:+6281299984321">081299984321</a><br>
-                                    WhatsApp: <a href="https://wa.me/6281901122321" target="_blank" rel="noopener noreferrer">081901122321</a>
+                                    Telp: <a href="tel:+6281901122321">081901122321</a><br>
+                                    WhatsApp: <a href="https://wa.me/6281901122321" target="_blank" rel="noopener noreferrer">081901122321</a><br>
+                                    No Admin (2): <a href="tel:+6281299984321">081299984321</a>
                                 </div>
                             </li>
                         </ul>
