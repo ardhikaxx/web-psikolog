@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kontak Kami & Lokasi P2JAPSI Bekasi | P2JAPSI – Layanan Jasa Psikologi')
-@section('meta_description', 'Alamat klinik psikologi dan praktek psikolog terdekat di Harapan Indah, Bekasi (P2JAPSI). Hubungi telepon 081299984321 atau WhatsApp 081901122321 untuk jadwal konsultasi.')
+@section('meta_description', 'Alamat klinik psikologi dan praktek psikolog terdekat di Harapan Indah, Bekasi (P2JAPSI). Hubungi telepon / WhatsApp 081901122321 atau No Admin (2) 081299984321 untuk jadwal konsultasi.')
 @section('meta_keywords', 'alamat psikolog terdekat, kantor psikolog terdekat, tempat psikolog terdekat, klinik psikolog bekasi, praktek psikolog terdekat, psikolog harapan indah')
 
 @section('content')
@@ -33,16 +33,20 @@
                     <div class="p2-icon-box p2-icon-box--blue">
                         <i data-lucide="phone" width="24" height="24" aria-hidden="true"></i>
                     </div>
-                    <h2 class="h5 fw-bold mb-1">Nomor Telepon</h2>
-                    <p class="small mb-3">Layanan panggilan langsung pada jam operasional kantor.</p>
+                    <h2 class="h5 fw-bold mb-1">Nomor Telepon &amp; Admin</h2>
+                    <p class="small mb-3">Panggilan langsung pada jam operasional kantor.</p>
                     <div class="mt-auto d-flex flex-column gap-2">
-                        <a href="tel:+6281299984321" class="btn-p2-outline w-100 tabular-nums">
-                            <i data-lucide="phone-call" width="17" height="17" aria-hidden="true"></i>
-                            <span>081299984321</span>
+                        <a href="tel:+6281901122321" class="btn-p2-outline w-100 tabular-nums py-2">
+                            <i data-lucide="phone-call" width="16" height="16" aria-hidden="true"></i>
+                            <span>Telp: 081901122321</span>
                         </a>
-                        <button type="button" class="p2-copy-btn" data-copy-text="081299984321" data-copy-label="Nomor Telepon">
+                        <a href="tel:+6281299984321" class="btn-p2-outline w-100 tabular-nums py-2" style="font-size: 0.85rem;">
+                            <i data-lucide="phone" width="15" height="15" aria-hidden="true"></i>
+                            <span>No Admin (2): 081299984321</span>
+                        </a>
+                        <button type="button" class="p2-copy-btn" data-copy-text="081299984321" data-copy-label="No Admin (2)">
                             <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
-                            <span>Salin Nomor Telepon</span>
+                            <span>Salin No Admin (2)</span>
                         </button>
                     </div>
                 </div>
@@ -74,7 +78,7 @@
                         <i data-lucide="clock" width="24" height="24" aria-hidden="true"></i>
                     </div>
                     <h2 class="h5 fw-bold mb-1">Jam Pelayanan</h2>
-                    <p class="small mb-2 text-dark fw-semibold">Senin – Jumat: 08.00 – 21.00 WIB</p>
+                    <p class="small mb-2 text-dark fw-semibold">Senin – Sabtu: 08.00 – 19.00 WIB</p>
                     <p class="small mb-0">Minggu: Dengan perjanjian terlebih dahulu.</p>
                 </div>
             </div>
@@ -87,13 +91,25 @@
                     <h2 class="h5 fw-bold mb-2">Media Sosial Resmi</h2>
                     <p class="small mb-3">Ikuti edukasi psikologi dan kabar kegiatan P2JAPSI.</p>
                     <div class="d-flex flex-column gap-2 mt-auto">
+                        <a href="https://www.facebook.com/people/Layanan-Jasa-Psikologi-P2japsi/61595826675700/" target="_blank" rel="noopener noreferrer" class="btn-p2-outline py-2 px-3" style="font-size: 0.85rem;">
+                            <i data-lucide="facebook" width="16" height="16" aria-hidden="true"></i>
+                            <span>Facebook P2JAPSI</span>
+                        </a>
                         <a href="https://www.instagram.com/p2japsi.id/" target="_blank" rel="noopener noreferrer" class="btn-p2-outline py-2 px-3" style="font-size: 0.85rem;">
                             <i data-lucide="instagram" width="16" height="16" aria-hidden="true"></i>
-                            <span>@p2japsi.id</span>
+                            <span>Instagram @p2japsi.id</span>
                         </a>
-                        <a href="https://www.youtube.com/@p2japsichannel" target="_blank" rel="noopener noreferrer" class="btn-p2-outline py-2 px-3" style="font-size: 0.85rem;">
+                        <a href="https://www.threads.com/@p2japsi.id" target="_blank" rel="noopener noreferrer" class="btn-p2-outline py-2 px-3" style="font-size: 0.85rem;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 12a7 7 0 1 0-2.5 5.4"/>
+                                <path d="M16 12c0 2.5-1.5 4-3.5 4a3.2 3.2 0 0 1-3.3-3.2c0-1.8 1.4-3.1 3.3-3.1 1.6 0 2.9.8 3.5 2.3"/>
+                                <path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.2 6.9"/>
+                            </svg>
+                            <span>Threads @p2japsi.id</span>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCvg_V-2R4Tws20R9UAzy6lQ" target="_blank" rel="noopener noreferrer" class="btn-p2-outline py-2 px-3" style="font-size: 0.85rem;">
                             <i data-lucide="youtube" width="16" height="16" aria-hidden="true"></i>
-                            <span>YouTube @p2japsichannel</span>
+                            <span>YouTube P2JAPSI</span>
                         </a>
                     </div>
                 </div>
@@ -107,27 +123,27 @@
                     <span class="p2-pill-tag p2-pill-tag--green mb-3">Lokasi Praktik Bekasi</span>
                     <h2 class="h3 fw-bold mb-3">Alamat Lengkap P2JAPSI</h2>
                     <p class="text-dark mb-4">
-                        Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211
+                        Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blok HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211
                     </p>
 
                     <div class="p2-map-frame mb-4">
                         <iframe
                             title="Peta Lokasi P2JAPSI Bekasi"
-                            src="https://maps.google.com/maps?q=Jl.%20Taman%20Heliconia%20No.92%20Blk%20HN5%2C%20Pusaka%20Rakyat%2C%20Tarumajaya%2C%20Bekasi%2017211&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            src="https://maps.google.com/maps?q=Jl.%20Taman%20Heliconia%20No.92%20Blok%20HN5%2C%20Pusaka%20Rakyat%2C%20Tarumajaya%2C%20Bekasi%2017211&t=&z=15&ie=UTF8&iwloc=&output=embed"
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"
                             allowfullscreen></iframe>
                     </div>
 
                     <div class="d-flex flex-column flex-sm-row gap-2">
-                        <a href="https://maps.app.goo.gl/pbrr5qaL9KsMp7Q29" target="_blank" rel="noopener noreferrer" class="btn-p2-primary flex-grow-1">
+                        <a href="https://share.google/rGa5jaThbTL31jg6i" target="_blank" rel="noopener noreferrer" class="btn-p2-primary flex-grow-1">
                             <i data-lucide="navigation" width="18" height="18" aria-hidden="true"></i>
                             <span>Petunjuk Arah via Google Maps</span>
                         </a>
                         <button
                             type="button"
                             class="btn-p2-outline px-3"
-                            data-copy-text="Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blk HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211"
+                            data-copy-text="Dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blok HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211"
                             data-copy-label="Alamat P2JAPSI">
                             <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
                             <span>Salin Alamat</span>
