@@ -7,7 +7,10 @@
     target="_blank"
     rel="noopener noreferrer"
     class="p2-floating-wa"
+    id="p2FloatingWa"
     aria-label="Chat WhatsApp P2JAPSI 081901122321">
-    <i data-lucide="message-circle" width="20" height="20" aria-hidden="true"></i>
+    <span class="p2-floating-wa-icon" aria-hidden="true">
+        <i data-lucide="message-circle" width="22" height="22"></i>
+    </span>
     <span class="p2-floating-wa-text">WhatsApp Kami</span>
 </a>
