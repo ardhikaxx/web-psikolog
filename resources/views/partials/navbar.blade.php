@@ -60,6 +60,13 @@
                             <span class="p2-dropdown-desc">Evaforia Academy: kelas percaya diri, public speaking, art therapy, dll.</span>
                         </span>
                     </a>
+                    <a href="{{ route('layanan.holiday-camp') }}" class="p2-dropdown-item {{ request()->routeIs('layanan.holiday-camp') ? 'is-active' : '' }}" data-accent="orange" role="menuitem">
+                        <span class="p2-dropdown-icon"><i data-lucide="sun" width="18" height="18" aria-hidden="true"></i></span>
+                        <span>
+                            <span class="p2-dropdown-title">Holiday Camp</span>
+                            <span class="p2-dropdown-desc">Kegiatan liburan edukatif &amp; ceria untuk anak usia 4–15 tahun.</span>
+                        </span>
+                    </a>
                     <div class="p2-dropdown-footer">
                         <a href="{{ route('layanan.index') }}" class="p2-dropdown-all">
                             <span>Lihat Seluruh Layanan Psikologi</span>
@@ -119,6 +126,7 @@
                 <a href="{{ route('layanan.pendidikan') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.pendidikan') ? 'is-active' : '' }}">Psikologi Pendidikan</a>
                 <a href="{{ route('layanan.industri-organisasi') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.industri-organisasi') ? 'is-active' : '' }}">Psikologi Industri &amp; Organisasi</a>
                 <a href="{{ route('layanan.pengembangan-diri') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.pengembangan-diri') ? 'is-active' : '' }}">Program Pengembangan Diri (Evaforia Academy)</a>
+                <a href="{{ route('layanan.holiday-camp') }}" class="p2-mobile-sublink {{ request()->routeIs('layanan.holiday-camp') ? 'is-active' : '' }}">Holiday Camp (Usia 4–15 Tahun)</a>
             </div>
         </div>
 
