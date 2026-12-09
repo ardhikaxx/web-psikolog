@@ -43,6 +43,7 @@
                     <li><a href="{{ route('layanan.pendidikan') }}">Psikologi Pendidikan</a></li>
                     <li><a href="{{ route('layanan.industri-organisasi') }}">Psikologi Industri &amp; Organisasi</a></li>
                     <li><a href="{{ route('layanan.pengembangan-diri') }}">Program Pengembangan Diri</a></li>
+                    <li><a href="{{ route('layanan.holiday-camp') }}">Holiday Camp (4–15 Tahun)</a></li>
                 </ul>
             </div>
 
