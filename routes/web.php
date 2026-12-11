@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/feed.xml', [SeoController::class, 'feed'])->name('feed');
 
 Route::view('/', 'pages.beranda')->name('home');
 
