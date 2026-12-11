@@ -1,7 +1,34 @@
 @extends('layouts.app')
 
 @section('title', 'Layanan Psikologi Lengkap | P2JAPSI Bekasi')
-@section('meta_description', 'Daftar lengkap layanan P2JAPSI: Psikolog Anak, Psikolog Remaja dan Dewasa, Psikolog Pasangan/Keluarga, Psikologi Pendidikan, Industri & Organisasi, Hipnoterapi, Psikoterapi, Psikotes, Pengembangan Diri, dan Holiday Camp anak usia 4–15 tahun.')
+@section('meta_description', 'Daftar lengkap layanan P2JAPSI: Psikolog Anak, Psikolog Remaja dan Dewasa, Psikolog Pasangan/Keluarga, Psikologi Pendidikan, Industri & Organisasi, Hipnoterapi, Psikotes, Evaforia Academy, dan Holiday Camp.')
+@section('meta_keywords', 'layanan psikologi bekasi, psikolog anak bekasi, psikolog remaja dewasa bekasi, konseling keluarga bekasi, psikotes bekasi, hipnoterapi bekasi, evaforia academy, holiday camp bekasi')
+@section('og_image_alt', 'Daftar Layanan Psikologi Terpadu P2JAPSI Harapan Indah, Bekasi')
+
+@php
+    $serviceListSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        'name' => 'Layanan Psikologi Lengkap P2JAPSI Bekasi',
+        'url' => url()->current(),
+        'mainEntity' => [
+            '@type' => 'ItemList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Psikolog Anak', 'url' => route('layanan.psikolog-anak')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Psikolog Remaja dan Dewasa', 'url' => route('layanan.remaja-dewasa')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => 'Psikolog Pasangan/Keluarga', 'url' => route('layanan.pasangan-keluarga')],
+                ['@type' => 'ListItem', 'position' => 4, 'name' => 'Psikologi Pendidikan', 'url' => route('layanan.pendidikan')],
+                ['@type' => 'ListItem', 'position' => 5, 'name' => 'Psikologi Industri & Organisasi', 'url' => route('layanan.industri-organisasi')],
+                ['@type' => 'ListItem', 'position' => 6, 'name' => 'Program Pengembangan Diri (Evaforia Academy)', 'url' => route('layanan.pengembangan-diri')],
+                ['@type' => 'ListItem', 'position' => 7, 'name' => 'Holiday Camp (Usia 4–15 Tahun)', 'url' => route('layanan.holiday-camp')],
+            ],
+        ],
+    ];
+@endphp
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode($serviceListSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 @php
