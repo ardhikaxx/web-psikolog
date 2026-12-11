@@ -10,6 +10,37 @@
 
 @section('title', 'Artikel Edukasi Psikologi | P2JAPSI Bekasi')
 @section('meta_description', 'Pusat artikel dan edukasi psikologi P2JAPSI: psikologi anak, remaja, dewasa, hubungan & keluarga, pendidikan, dunia kerja, pengembangan diri, dan kesehatan mental.')
+@section('meta_keywords', 'artikel psikologi, edukasi kesehatan mental, tips parenting anak, psikologi remaja, psikotes kerja, pengembangan diri, psikolog bekasi')
+@section('og_image', $featuredArticle['image'])
+@section('og_image_alt', $featuredArticle['image_alt'])
+
+@php
+    $articleListItems = array_values($articles);
+    $artikelListSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        'name' => 'Artikel Edukasi Psikologi P2JAPSI',
+        'url' => url()->current(),
+        'mainEntity' => [
+            '@type' => 'ItemList',
+            'numberOfItems' => count($articleListItems),
+            'itemListElement' => array_map(
+                static fn (array $item, int $index): array => [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'url' => route('artikel.' . $item['slug']),
+                    'name' => $item['title'],
+                ],
+                $articleListItems,
+                array_keys($articleListItems)
+            ),
+        ],
+    ];
+@endphp
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode($artikelListSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <section class="p2-page-hero">
@@ -103,7 +134,7 @@
                             data-summary="{{ $item['publisher'] }} {{ $item['summary'] }}">
                             <article class="p2-media-card">
                                 <div class="p2-media-thumb">
-                                    <img src="{{ $item['image'] }}" alt="{{ $item['image_alt'] }}">
+                                    <img src="{{ $item['image'] }}" alt="{{ $item['image_alt'] }}" loading="lazy" decoding="async">
                                 </div>
                                 <div class="p2-media-body">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
