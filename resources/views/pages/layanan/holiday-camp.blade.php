@@ -3,6 +3,8 @@
 @section('title', 'Holiday Camp Anak & Remaja (Usia 4–15 Tahun) | P2JAPSI Bekasi')
 @section('meta_description', 'Holiday Camp P2JAPSI Bekasi: kegiatan liburan edukatif, kreatif, dan penuh keceriaan untuk anak usia 4–15 tahun. Melatih kemandirian, keterampilan sosial, kreativitas, dan kepercayaan diri.')
 @section('meta_keywords', 'holiday camp bekasi, holiday camp anak, kegiatan liburan anak bekasi, kelas liburan anak 4-15 tahun, program liburan psikologi anak')
+@section('og_image', asset('assets/images/layanan-holiday-camp.webp'))
+@section('og_image_alt', 'Kegiatan Holiday Camp Anak Usia 4–15 Tahun P2JAPSI Bekasi')
 
 @section('content')
 @php
@@ -86,6 +88,15 @@
     ];
 @endphp
 
+@include('partials.service-schema', [
+    'name' => 'Holiday Camp Anak & Remaja (Usia 4–15 Tahun) P2JAPSI Bekasi',
+    'description' => 'Kegiatan liburan sekolah edukatif dan kreatif untuk anak usia 4–15 tahun di Bekasi guna melatih kemandirian, keterampilan sosial, regulasi emosi, dan kepercayaan diri.',
+    'serviceType' => 'Holiday Camp Anak',
+    'image' => asset('assets/images/layanan-holiday-camp.webp'),
+    'audience' => 'Anak dan Remaja Usia 4–15 Tahun',
+])
+@include('partials.faq-schema', ['faqs' => $faqs])
+
 <section class="p2-page-hero">
     <div class="container">
         @include('partials.breadcrumb', [
@@ -119,7 +130,9 @@
                 <div class="p2-hero-photo-frame">
                     <img
                         src="{{ asset('assets/images/layanan-holiday-camp.webp') }}"
-                        alt="Kegiatan Holiday Camp P2JAPSI yang ceria untuk anak usia 4 hingga 15 tahun">
+                        alt="Kegiatan Holiday Camp P2JAPSI yang ceria untuk anak usia 4 hingga 15 tahun"
+                        fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
         </div>
