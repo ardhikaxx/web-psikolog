@@ -24,7 +24,8 @@ test('sitemap.xml returns valid xml with all public urls and excludes 301 legacy
     $response = $this->get('/sitemap.xml');
 
     $response->assertStatus(200)
-        ->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+        ->assertHeader('X-Robots-Tag', 'all');
 
     $xml = simplexml_load_string($response->getContent());
     expect($xml)->not->toBeFalse();
@@ -53,9 +54,30 @@ test('robots.txt allows crawling and references dynamic sitemap url', function (
 
     $response->assertStatus(200)
         ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+        ->assertHeader('X-Robots-Tag', 'all')
         ->assertSee('User-agent: *', false)
         ->assertSee('Allow: /', false)
         ->assertSee('Sitemap: '.url('/sitemap.xml'), false);
+});
+
+test('feed.xml returns valid rss feed with articles and web manifest exists', function () {
+    $response = $this->get('/feed.xml');
+
+    $response->assertStatus(200)
+        ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8')
+        ->assertHeader('X-Robots-Tag', 'all');
+
+    $xml = simplexml_load_string($response->getContent());
+    expect($xml)->not->toBeFalse();
+    expect($response->getContent())
+        ->toContain('<rss version="2.0"')
+        ->toContain(route('artikel.perkembangan-emosi-anak'))
+        ->toContain(route('artikel.memahami-kesehatan-mental'));
+
+    expect(file_exists(public_path('site.webmanifest')))->toBeTrue();
+    $manifest = json_decode((string) file_get_contents(public_path('site.webmanifest')), true);
+    expect($manifest)->toBeArray();
+    expect($manifest['short_name'])->toBe('P2JAPSI');
 });
 
 test('all public pages include canonical, robots, hreflang, open graph, deduplicated keywords, and valid json-ld', function (string $url) {
@@ -69,6 +91,8 @@ test('all public pages include canonical, robots, hreflang, open graph, deduplic
         ->assertSee('<link rel="canonical" href="'.url($url).'">', false)
         ->assertSee('<link rel="alternate" hreflang="id-ID" href="'.url($url).'">', false)
         ->assertSee('<link rel="sitemap" type="application/xml" title="Sitemap"', false)
+        ->assertSee('<link rel="alternate" type="application/rss+xml"', false)
+        ->assertSee('<link rel="manifest"', false)
         ->assertSee('<meta property="og:image:alt"', false)
         ->assertSee('<meta name="twitter:image:alt"', false);
 
@@ -99,9 +123,11 @@ test('all public pages include canonical, robots, hreflang, open graph, deduplic
     'artikel detail' => ['/artikel/perkembangan-emosi-anak'],
 ]);
 
-test('beranda renders website and local business schema with offer catalog', function () {
+test('beranda renders website, local business, and faq schemas plus article links', function () {
     $response = $this->get('/');
-    $response->assertStatus(200);
+    $response->assertStatus(200)
+        ->assertSee(route('artikel.mengembangkan-kepercayaan-diri'), false)
+        ->assertSee('id="faq-p2japsi"', false);
 
     $blocks = extractJsonLdBlocks($response->getContent());
     $graph = $blocks[0]['@graph'] ?? [];
@@ -110,6 +136,19 @@ test('beranda renders website and local business schema with offer catalog', fun
     expect($graph[0]['@type'])->toBe('WebSite');
     expect($graph[1]['@type'])->toBe(['ProfessionalService', 'MedicalBusiness']);
     expect($graph[1]['hasOfferCatalog']['itemListElement'])->toHaveCount(8);
+
+    $types = collect($blocks)->pluck('@type')->all();
+    expect($types)->toContain('FAQPage');
+});
+
+test('pendaftaran renders faqpage schema and registration faq', function () {
+    $response = $this->get('/pendaftaran');
+    $response->assertStatus(200)
+        ->assertSee('FAQ Pendaftaran');
+
+    $blocks = extractJsonLdBlocks($response->getContent());
+    $types = collect($blocks)->pluck('@type')->all();
+    expect($types)->toContain('FAQPage')->toContain('BreadcrumbList');
 });
 
 test('service and hipnoterapis pages render breadcrumb, service, and faq schemas', function (string $url) {
