@@ -2,6 +2,9 @@
 
 @section('title', 'Psikologi Industri & Organisasi | P2JAPSI Bekasi')
 @section('meta_description', 'Layanan psikologi industri dan organisasi P2JAPSI untuk perusahaan, HRD, dan instansi: psikotes karyawan, asesmen center, head hunter, asesmen kompetensi, dan psikoedukasi.')
+@section('meta_keywords', 'psikologi industri organisasi bekasi, psikotes karyawan bekasi, asesmen center bekasi, jasa head hunter bekasi, rekrutmen sdm bekasi, konsultan hrd bekasi')
+@section('og_image', asset('assets/images/layanan-industri-organisasi.webp'))
+@section('og_image_alt', 'Layanan Psikologi Industri dan Organisasi P2JAPSI untuk Perusahaan & HRD')
 
 @section('content')
 @php
@@ -60,6 +63,15 @@
     $waCorporate = 'https://wa.me/6281901122321?text=' . urlencode('Halo P2JAPSI, kami dari perusahaan/instansi ingin mendiskusikan kebutuhan layanan Psikologi Industri & Organisasi.');
 @endphp
 
+@include('partials.service-schema', [
+    'name' => 'Layanan Psikologi Industri & Organisasi P2JAPSI Bekasi',
+    'description' => 'Psikotes karyawan, asesmen center, head hunter, asesmen kompetensi SDM, dan psikoedukasi lingkungan kerja untuk perusahaan dan instansi.',
+    'serviceType' => 'Psikologi Industri dan Organisasi',
+    'image' => asset('assets/images/layanan-industri-organisasi.webp'),
+    'audience' => 'Perusahaan, Tim HRD, dan Instansi',
+])
+@include('partials.faq-schema', ['faqs' => $faqs])
+
 <section class="p2-page-hero">
     <div class="container">
         @include('partials.breadcrumb', [
@@ -89,7 +101,9 @@
                 <div class="p2-hero-photo-frame">
                     <img
                         src="{{ asset('assets/images/layanan-industri-organisasi.webp') }}"
-                        alt="Diskusi asesmen kompetensi dan pengembangan sumber daya manusia bersama tim HRD">
+                        alt="Diskusi asesmen kompetensi dan pengembangan sumber daya manusia bersama tim HRD"
+                        fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
         </div>
