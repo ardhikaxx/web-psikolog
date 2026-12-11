@@ -138,6 +138,8 @@
     <link rel="alternate" hreflang="id-ID" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl }}">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
+    <link rel="alternate" type="application/rss+xml" title="Artikel Edukasi Psikologi P2JAPSI" href="{{ route('feed') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('assets/favicon-p2japsi.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/favicon-p2japsi.png') }}">
