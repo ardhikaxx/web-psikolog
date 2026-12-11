@@ -9,6 +9,7 @@
     $pageRobots = trim((string) $__env->yieldContent('meta_robots')) ?: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     $pageAuthor = trim((string) $__env->yieldContent('meta_author')) ?: 'P2JAPSI – Layanan Jasa Psikologi';
     $canonicalUrl = url()->current();
+    $gtmId = trim((string) config('services.google_tag_manager.id'));
 
     $baseKeywords = 'psikolog, psikolog bekasi, psikolog di bekasi, psikolog harapan indah, psikolog terdekat, konsultasi psikolog bekasi, konsultasi psikolog di bekasi, konsultasi psikologi bekasi, konsultasi psikolog terdekat, konsul psikolog terdekat, konseling psikologi terdekat, klinik psikologi di bekasi, klinik psikolog bekasi, klinik psikologi terdekat, praktek psikolog terdekat, layanan psikolog terdekat, alamat psikolog terdekat, kantor psikolog terdekat, tempat psikolog terdekat, info psikolog terdekat, psikolog anak bekasi, psikolog keluarga bekasi, konsultasi pasangan bekasi, tes iq bekasi, tes minat bakat bekasi, psikotes bekasi, psikotes terdekat, hipnoterapi bekasi, hipnoterapi di bekasi, hipnoterapi harapan indah, hipnoterapi terdekat, hypnotherapy bekasi, hypnotherapy di bekasi, klinik hipnoterapi bekasi, biaya psikolog bekasi, biaya konsultasi psikolog di bekasi, harga psikolog di bekasi, biaya hipnoterapi bekasi, dokter psikolog bekasi, dokter psikolog di bekasi, dr psikolog di bekasi, dr psikolog terdekat, dokter psikologi terdekat, dokter psikolog terdekat, rumah sakit psikolog terdekat, evaforia academy, holiday camp bekasi, holiday camp anak, p2japsi';
     $pageKeywords = trim((string) $__env->yieldContent('meta_keywords'));
@@ -126,6 +127,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $pageTitle }}</title>
+    @if ($gtmId !== '')
+        <!-- Google Tag Manager -->
+        <script async src="https://www.googletagmanager.com/gtm.js?id={{ $gtmId }}"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
+        <!-- End Google Tag Manager -->
+    @endif
     <meta name="description" content="{{ $pageDescription }}">
     <meta name="keywords" content="{{ $mergedKeywords }}">
     <meta name="robots" content="{{ $pageRobots }}">
@@ -180,6 +191,11 @@
     @stack('schema')
 </head>
 <body>
+    @if ($gtmId !== '')
+        <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+    @endif
     <div class="p2-scroll-progress" aria-hidden="true">
         <span class="p2-scroll-progress-bar" data-scroll-progress></span>
     </div>
