@@ -3,6 +3,19 @@
 @section('title', 'Kontak Kami & Lokasi P2JAPSI Bekasi | P2JAPSI – Layanan Jasa Psikologi')
 @section('meta_description', 'Alamat klinik psikologi dan praktek psikolog terdekat di Harapan Indah, Bekasi (P2JAPSI). Hubungi telepon / WhatsApp 081901122321 atau No Admin (2) 081299984321 untuk jadwal konsultasi.')
 @section('meta_keywords', 'alamat psikolog terdekat, kantor psikolog terdekat, tempat psikolog terdekat, klinik psikolog bekasi, praktek psikolog terdekat, psikolog harapan indah')
+@section('og_image_alt', 'Kontak dan Alamat Klinik Psikologi P2JAPSI Harapan Indah, Bekasi')
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'ContactPage',
+    'name' => 'Kontak Kami & Lokasi P2JAPSI Bekasi',
+    'url' => url()->current(),
+    'mainEntity' => [
+        '@id' => url('/') . '#organization',
+    ],
+], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <section class="p2-page-hero">
