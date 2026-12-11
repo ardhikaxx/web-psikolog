@@ -12,25 +12,49 @@
 
 @extends('layouts.app')
 
-@section('title', $member['name'] . ' | Tim Profesional P2JAPSI')
+@section('title', $member['name'] . ' | ' . $member['parent_label'] . ' P2JAPSI Bekasi')
 @section('meta_description', $member['summary'])
+@section('meta_keywords', implode(', ', array_merge([$member['name'], strtolower($member['role_badge']), 'psikolog bekasi', 'psikolog harapan indah'], array_slice($member['cases'], 0, 5))))
+@section('og_type', 'profile')
 @section('og_image', $member['image'])
+@section('og_image_alt', $member['image_alt'])
+
+@php
+    $knowsAbout = array_values(array_unique(array_merge($member['cases'] ?? [], $member['skills'] ?? [])));
+    $personSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Person',
+        '@id' => url()->current() . '#person',
+        'name' => $member['name'],
+        'jobTitle' => $member['role_badge'],
+        'description' => $member['summary'],
+        'image' => $member['image'],
+        'url' => url()->current(),
+        'worksFor' => [
+            '@type' => 'MedicalBusiness',
+            '@id' => url('/') . '#organization',
+            'name' => 'P2JAPSI – Layanan Jasa Psikologi',
+        ],
+    ];
+
+    if (! empty($member['education'])) {
+        $personSchema['alumniOf'] = array_map(
+            static fn (string $edu): array => ['@type' => 'EducationalOrganization', 'name' => $edu],
+            $member['education']
+        );
+    }
+
+    if (! empty($knowsAbout)) {
+        $personSchema['knowsAbout'] = $knowsAbout;
+    }
+
+    if (! empty($member['licenses'])) {
+        $personSchema['identifier'] = $member['licenses'];
+    }
+@endphp
 
 @push('schema')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "Person",
-    "name": "{{ $member['name'] }}",
-    "jobTitle": "{{ $member['role_badge'] }}",
-    "description": "{{ $member['summary'] }}",
-    "image": "{{ $member['image'] }}",
-    "worksFor": {
-        "@@type": "MedicalBusiness",
-        "name": "P2JAPSI – Layanan Jasa Psikologi"
-    }
-}
-</script>
+<script type="application/ld+json">{!! json_encode($personSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endpush
 
 @section('content')
