@@ -3,6 +3,30 @@
 @section('title', 'Informasi & Pendaftaran Konsultasi | P2JAPSI Bekasi')
 @section('meta_description', 'Info pendaftaran, jadwal, dan biaya psikolog Bekasi, biaya konsultasi psikolog, psikotes, serta biaya hipnoterapi Bekasi di P2JAPSI Harapan Indah. Daftar mudah via WhatsApp.')
 @section('meta_keywords', 'biaya psikolog bekasi, biaya konsultasi psikolog di bekasi, harga psikolog di bekasi, biaya hipnoterapi bekasi, info psikolog terdekat, konsul psikolog terdekat')
+@section('og_image_alt', 'Informasi Pendaftaran Konsultasi Psikolog dan Hipnoterapi P2JAPSI Bekasi')
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'WebPage',
+    'name' => 'Informasi & Pendaftaran Konsultasi P2JAPSI Bekasi',
+    'url' => url()->current(),
+    'about' => [
+        '@id' => url('/') . '#organization',
+    ],
+    'potentialAction' => [
+        '@type' => 'ReserveAction',
+        'target' => [
+            '@type' => 'EntryPoint',
+            'urlTemplate' => 'https://wa.me/6281901122321',
+        ],
+        'result' => [
+            '@type' => 'Reservation',
+            'name' => 'Janji Temu Konsultasi Psikologi P2JAPSI',
+        ],
+    ],
+], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 @php
