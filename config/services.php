@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'google_tag_manager' => [
+        'id' => env('GTM_CONTAINER_ID', 'GTM-5WF6MXR5'),
+    ],
+
 ];
