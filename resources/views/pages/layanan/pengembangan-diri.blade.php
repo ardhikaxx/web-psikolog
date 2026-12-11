@@ -2,6 +2,9 @@
 
 @section('title', 'Program Pengembangan Diri – Evaforia Academy | P2JAPSI Bekasi')
 @section('meta_description', 'Program Pengembangan Diri (Anak, Remaja, Dewasa) Evaforia Academy by P2JAPSI Bekasi: kelas keterampilan sosial, kelas kepercayaan diri, kontrol kecemasan, public speaking, kelola amarah, art therapy, dan lainnya.')
+@section('meta_keywords', 'evaforia academy, program pengembangan diri bekasi, kelas percaya diri anak bekasi, kelas public speaking bekasi, kontrol kecemasan, kelola amarah, art therapy bekasi')
+@section('og_image', asset('assets/images/layanan-pengembangan-diri.webp'))
+@section('og_image_alt', 'Program Pengembangan Diri Evaforia Academy by P2JAPSI Bekasi')
 
 @section('content')
 @php
@@ -85,6 +88,15 @@
     ];
 @endphp
 
+@include('partials.service-schema', [
+    'name' => 'Program Pengembangan Diri – Evaforia Academy P2JAPSI',
+    'description' => 'Kelas keterampilan sosial, kepercayaan diri, kontrol kecemasan, public speaking, kelola amarah, dan art therapy untuk anak, remaja, dan dewasa di Bekasi.',
+    'serviceType' => 'Program Pengembangan Diri',
+    'image' => asset('assets/images/layanan-pengembangan-diri.webp'),
+    'audience' => 'Anak, Remaja, dan Dewasa',
+])
+@include('partials.faq-schema', ['faqs' => $faqs])
+
 <section class="p2-page-hero">
     <div class="container">
         @include('partials.breadcrumb', [
@@ -118,7 +130,9 @@
                 <div class="p2-hero-photo-frame">
                     <img
                         src="{{ asset('assets/images/layanan-pengembangan-diri.webp') }}"
-                        alt="Program Pengembangan Diri Evaforia Academy P2JAPSI untuk anak, remaja, dan dewasa">
+                        alt="Program Pengembangan Diri Evaforia Academy P2JAPSI untuk anak, remaja, dan dewasa"
+                        fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
         </div>
