@@ -1,5 +1,42 @@
 @props(['items' => []])
 
+@php
+    $breadcrumbSchemaItems = [
+        [
+            '@type' => 'ListItem',
+            'position' => 1,
+            'name' => 'Beranda',
+            'item' => route('home'),
+        ],
+    ];
+
+    foreach ($items as $index => $item) {
+        $entry = [
+            '@type' => 'ListItem',
+            'position' => $index + 2,
+            'name' => html_entity_decode(strip_tags((string) $item['label']), ENT_QUOTES, 'UTF-8'),
+        ];
+
+        if (! empty($item['url'])) {
+            $entry['item'] = $item['url'];
+        } elseif ($index === count($items) - 1) {
+            $entry['item'] = url()->current();
+        }
+
+        $breadcrumbSchemaItems[] = $entry;
+    }
+
+    $breadcrumbSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => $breadcrumbSchemaItems,
+    ];
+@endphp
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 <nav class="p2-breadcrumb-nav" aria-label="Breadcrumb">
     <ol class="p2-breadcrumb">
         <li class="p2-breadcrumb-item">
