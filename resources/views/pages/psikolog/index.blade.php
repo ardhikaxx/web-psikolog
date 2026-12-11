@@ -13,6 +13,35 @@
 
 @section('title', 'Kenali Psikolog Kami | P2JAPSI – Layanan Jasa Psikologi Bekasi')
 @section('meta_description', 'Direktori lengkap 7 psikolog profesional P2JAPSI Bekasi beserta profil keahlian, nomor SIPP resmi, serta bidang penanganan anak, remaja, dewasa, dan keluarga.')
+@section('meta_keywords', 'daftar psikolog bekasi, psikolog harapan indah, psikolog anak bekasi, psikolog remaja bekasi, psikolog keluarga bekasi, psikolog berlisensi sipp, hipnoterapis bekasi')
+@section('og_image_alt', 'Direktori Tim Psikolog dan Hipnoterapis Profesional P2JAPSI Bekasi')
+
+@php
+    $teamListSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        'name' => 'Kenali Psikolog Kami | P2JAPSI Bekasi',
+        'url' => url()->current(),
+        'mainEntity' => [
+            '@type' => 'ItemList',
+            'numberOfItems' => count($psychologists),
+            'itemListElement' => array_values(array_map(
+                static fn (array $member, int $index): array => [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'url' => $member['detail_url'],
+                    'name' => $member['name'],
+                ],
+                $psychologists,
+                array_keys($psychologists)
+            )),
+        ],
+    ];
+@endphp
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode($teamListSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <section class="p2-page-hero">
@@ -72,7 +101,9 @@
                                         <img
                                             src="{{ $psikolog['image'] }}"
                                             alt="{{ $psikolog['image_alt'] }}"
-                                            class="p2-portrait-cutout">
+                                            class="p2-portrait-cutout"
+                                            loading="lazy"
+                                            decoding="async">
                                     </div>
                                 </a>
                             </div>
