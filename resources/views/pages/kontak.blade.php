@@ -135,8 +135,11 @@
                 <div class="p2-card p-4 p-lg-5 h-100">
                     <span class="p2-pill-tag p2-pill-tag--green mb-3">Lokasi Praktik Bekasi</span>
                     <h2 class="h3 fw-bold mb-3">Alamat Lengkap P2JAPSI</h2>
-                    <p class="text-dark mb-4">
+                    <p class="text-dark mb-2">
                         Dekat Growing Tree Daycare &amp; Preschool, Jl. Taman Heliconia No.92 Blok HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211
+                    </p>
+                    <p class="small text-muted mb-4">
+                        Area layanan utama: kawasan Harapan Indah, Tarumajaya, Kota Bekasi, Kabupaten Bekasi, Jakarta Timur, dan sekitarnya.
                     </p>
 
                     <div class="p2-map-frame mb-4">
