@@ -3,6 +3,8 @@
 @section('title', 'Layanan Hipnoterapis Profesional | P2JAPSI Bekasi')
 @section('meta_description', 'Klinik hipnoterapi Bekasi & hypnotherapy Harapan Indah di P2JAPSI. Layanan hipnoterapi terdekat yang aman bersama praktisi bersertifikat PRAHIPTI. Konsultasikan jadwal dan biaya hipnoterapi Bekasi.')
 @section('meta_keywords', 'hipnoterapi bekasi, hipnoterapi di bekasi, hipnoterapi harapan indah, hipnoterapi terdekat, hypnotherapy bekasi, hypnotherapy di bekasi, klinik hipnoterapi bekasi, biaya hipnoterapi bekasi')
+@section('og_image', asset('assets/images/hipnoterapis-sesi.webp'))
+@section('og_image_alt', 'Sesi Hipnoterapi Klinis Profesional di P2JAPSI Harapan Indah, Bekasi')
 
 @section('content')
 @php
@@ -78,6 +80,15 @@
     ];
 @endphp
 
+@include('partials.service-schema', [
+    'name' => 'Layanan Hipnoterapi Profesional P2JAPSI Bekasi',
+    'description' => 'Layanan hipnoterapi klinis di Harapan Indah, Bekasi bersama praktisi bersertifikat PRAHIPTI untuk relaksasi terfokus, pengelolaan stres, kecemasan, dan kebiasaan positif.',
+    'serviceType' => 'Hipnoterapi Klinis',
+    'image' => asset('assets/images/hipnoterapis-sesi.webp'),
+    'audience' => 'Remaja dan Dewasa',
+])
+@include('partials.faq-schema', ['faqs' => $faqs])
+
 <section class="p2-page-hero">
     <div class="container">
         @include('partials.breadcrumb', [
@@ -108,7 +119,9 @@
                         src="{{ asset('assets/images/hipnoterapis-sesi.webp') }}"
                         alt="Suasana sesi pendampingan psikologi dan hipnoterapi yang tenang di P2JAPSI"
                         width="1200"
-                        height="900">
+                        height="900"
+                        fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
         </div>
