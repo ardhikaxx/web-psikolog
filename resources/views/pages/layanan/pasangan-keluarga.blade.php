@@ -3,6 +3,8 @@
 @section('title', 'Psikolog Pasangan/Keluarga Bekasi | P2JAPSI – Layanan Jasa Psikologi')
 @section('meta_description', 'Layanan Psikolog Pasangan/Keluarga di P2JAPSI Harapan Indah, Bekasi untuk konseling pranikah, pernikahan, komunikasi rumah tangga, parenting, dan terapi keluarga.')
 @section('meta_keywords', 'konsultasi pasangan bekasi, psikolog keluarga bekasi, konseling pernikahan bekasi, terapi keluarga bekasi, psikolog harapan indah')
+@section('og_image', asset('assets/images/layanan-dewasa-pasangan.webp'))
+@section('og_image_alt', 'Layanan Psikolog Pasangan dan Keluarga P2JAPSI Harapan Indah, Bekasi')
 
 @section('content')
 @php
@@ -62,6 +64,15 @@
     ];
 @endphp
 
+@include('partials.service-schema', [
+    'name' => 'Layanan Psikolog Pasangan & Keluarga P2JAPSI Bekasi',
+    'description' => 'Konseling pranikah, konsultasi pernikahan dan rumah tangga, penyelarasan pola asuh, dan terapi keluarga di Harapan Indah, Bekasi.',
+    'serviceType' => 'Psikolog Pasangan dan Keluarga',
+    'image' => asset('assets/images/layanan-dewasa-pasangan.webp'),
+    'audience' => 'Pasangan dan Keluarga',
+])
+@include('partials.faq-schema', ['faqs' => $faqs])
+
 <section class="p2-page-hero">
     <div class="container">
         @include('partials.breadcrumb', [
@@ -91,7 +102,9 @@
                 <div class="p2-hero-photo-frame">
                     <img
                         src="{{ asset('assets/images/layanan-dewasa-pasangan.webp') }}"
-                        alt="Suasana konsultasi pasangan dan keluarga yang hangat dan tenang bersama psikolog">
+                        alt="Suasana konsultasi pasangan dan keluarga yang hangat dan tenang bersama psikolog"
+                        fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
         </div>
