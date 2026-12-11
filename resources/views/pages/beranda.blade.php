@@ -3,6 +3,8 @@
 @section('title', 'P2JAPSI – Layanan Jasa Psikologi | Konsultan Psikologi Bekasi')
 @section('meta_description', 'P2JAPSI adalah klinik psikologi dan praktek psikolog Bekasi di Harapan Indah. Layanan konsultasi psikolog anak, keluarga, pasangan, tes IQ Bekasi, tes minat bakat, psikotes, hipnoterapi Bekasi, dan Evaforia Academy.')
 @section('meta_keywords', 'psikolog bekasi, psikolog harapan indah, konsultasi psikolog di bekasi, klinik psikologi di bekasi, praktek psikolog terdekat, hipnoterapi bekasi, psikotes bekasi')
+@section('og_image', asset('assets/images/hero-konsultasi.webp'))
+@section('og_image_alt', 'Konsultasi Psikolog Profesional di P2JAPSI Harapan Indah, Bekasi')
 
 @section('content')
 @php
@@ -229,7 +231,9 @@
                 alt="Suasana konsultasi psikologi yang hangat dan nyaman bersama psikolog di ruang konseling"
                 class="p2-hero-visual-img"
                 width="1200"
-                height="900">
+                height="900"
+                fetchpriority="high"
+                decoding="async">
             <div class="p2-hero-visual-scrim"></div>
 
             <!-- Delicate orbital lines matching reference -->
@@ -469,7 +473,9 @@
                             alt="Foto profesional Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog – Founder P2JAPSI"
                             class="p2-portrait-cutout"
                             width="405"
-                            height="580">
+                            height="580"
+                            loading="lazy"
+                            decoding="async">
                     </div>
                 </div>
                 <div class="col-md-7 col-lg-8">
@@ -536,7 +542,9 @@
                                 <img
                                     src="{{ $psikolog['image'] }}"
                                     alt="{{ $psikolog['image_alt'] }}"
-                                    class="p2-portrait-cutout">
+                                    class="p2-portrait-cutout"
+                                    loading="lazy"
+                                    decoding="async">
                             </div>
                         </a>
                         <span class="p2-pill-tag p2-pill-tag--{{ $psikolog['tone'] }} align-self-start mb-2" style="font-size: 0.75rem;">{{ $psikolog['role_badge'] }}</span>
