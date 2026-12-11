@@ -3,6 +3,8 @@
 @section('title', 'Psikolog Remaja dan Dewasa Bekasi | P2JAPSI – Layanan Jasa Psikologi')
 @section('meta_description', 'Layanan Psikolog Remaja dan Dewasa di P2JAPSI Harapan Indah, Bekasi untuk pengelolaan stres, kecemasan, depresi, trauma, pengembangan diri, dan psikoterapi profesional.')
 @section('meta_keywords', 'psikolog remaja bekasi, psikolog dewasa bekasi, konseling psikologi terdekat, konsultasi psikolog bekasi, psikolog di bekasi')
+@section('og_image', asset('assets/images/hero-konsultasi.webp'))
+@section('og_image_alt', 'Konsultasi Psikolog Remaja dan Dewasa P2JAPSI Harapan Indah, Bekasi')
 
 @section('content')
 @php
@@ -62,6 +64,15 @@
     ];
 @endphp
 
+@include('partials.service-schema', [
+    'name' => 'Layanan Psikolog Remaja dan Dewasa P2JAPSI Bekasi',
+    'description' => 'Konseling remaja dan dewasa, pengelolaan stres, kecemasan, depresi, burnout, trauma, serta psikoterapi CBT dan ACT di Harapan Indah, Bekasi.',
+    'serviceType' => 'Psikolog Remaja dan Dewasa',
+    'image' => asset('assets/images/hero-konsultasi.webp'),
+    'audience' => 'Remaja dan Dewasa',
+])
+@include('partials.faq-schema', ['faqs' => $faqs])
+
 <section class="p2-page-hero">
     <div class="container">
         @include('partials.breadcrumb', [
@@ -91,7 +102,9 @@
                 <div class="p2-hero-photo-frame">
                     <img
                         src="{{ asset('assets/images/hero-konsultasi.webp') }}"
-                        alt="Suasana konsultasi psikolog remaja dan dewasa yang hangat dan nyaman di P2JAPSI">
+                        alt="Suasana konsultasi psikolog remaja dan dewasa yang hangat dan nyaman di P2JAPSI"
+                        fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
         </div>
