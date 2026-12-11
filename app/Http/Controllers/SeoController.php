@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 
 class SeoController extends Controller
 {
@@ -193,6 +194,55 @@ class SeoController extends Controller
 
         return response(implode("\n", $xmlLines), 200, [
             'Content-Type' => 'application/xml; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=3600',
+            'X-Robots-Tag' => 'all',
+        ]);
+    }
+
+    /**
+     * Render dynamic RSS 2.0 feed of P2JAPSI educational psychology articles.
+     */
+    public function feed(): Response
+    {
+        $artikelData = require resource_path('views/partials/artikel-data.php');
+        $articles = collect($artikelData['articles'])
+            ->sortByDesc('date_iso')
+            ->values();
+
+        $lastBuildDate = now()->toRssString();
+        $lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+            '    <channel>',
+            '        <title>'.e('P2JAPSI – Artikel Edukasi Psikologi Bekasi').'</title>',
+            '        <link>'.e(route('artikel.index')).'</link>',
+            '        <atom:link href="'.e(route('feed')).'" rel="self" type="application/rss+xml" />',
+            '        <description>'.e('Artikel edukasi psikologi anak, remaja, dewasa, pasangan, pendidikan, dunia kerja, dan kesehatan mental dari P2JAPSI Harapan Indah, Bekasi.').'</description>',
+            '        <language>id-ID</language>',
+            '        <lastBuildDate>'.e($lastBuildDate).'</lastBuildDate>',
+        ];
+
+        foreach ($articles as $article) {
+            $articleUrl = route('artikel.'.$article['slug']);
+            $pubDate = Carbon::parse($article['date_iso'])->toRssString();
+
+            $lines[] = '        <item>';
+            $lines[] = '            <title>'.e($article['title']).'</title>';
+            $lines[] = '            <link>'.e($articleUrl).'</link>';
+            $lines[] = '            <guid isPermaLink="true">'.e($articleUrl).'</guid>';
+            $lines[] = '            <category>'.e($article['category']).'</category>';
+            $lines[] = '            <pubDate>'.e($pubDate).'</pubDate>';
+            $lines[] = '            <description>'.e($article['summary']).'</description>';
+            $lines[] = '        </item>';
+        }
+
+        $lines[] = '    </channel>';
+        $lines[] = '</rss>';
+
+        return response(implode("\n", $lines), 200, [
+            'Content-Type' => 'application/rss+xml; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=3600',
+            'X-Robots-Tag' => 'all',
         ]);
     }
 
@@ -213,6 +263,8 @@ class SeoController extends Controller
 
         return response($content, 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=3600',
+            'X-Robots-Tag' => 'all',
         ]);
     }
 }
