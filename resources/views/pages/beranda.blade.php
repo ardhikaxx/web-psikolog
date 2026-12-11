@@ -120,7 +120,35 @@
             'tone' => 'green',
         ],
     ];
+
+    $artikelData = require resource_path('views/partials/artikel-data.php');
+    $homeArticles = collect($artikelData['articles'])->take(3);
+
+    $homeFaqs = [
+        [
+            'q' => 'Di mana alamat praktek psikolog & klinik psikologi P2JAPSI di Bekasi?',
+            'a' => 'P2JAPSI berlokasi di kawasan Harapan Indah, tepatnya di dekat Growing Tree Daycare & Preschool, Jl. Taman Heliconia No.92 Blok HN5, Pusaka Rakyat, Kec. Tarumajaya, Kabupaten Bekasi, Jawa Barat 17211, melayani klien dari Harapan Indah, Kota Bekasi, Kabupaten Bekasi, hingga Jakarta Timur.',
+        ],
+        [
+            'q' => 'Apa saja layanan psikolog, psikotes, dan hipnoterapi yang tersedia di P2JAPSI?',
+            'a' => 'Tersedia layanan konsultasi Psikolog Anak, Psikolog Remaja dan Dewasa, Psikolog Pasangan/Keluarga, Psikologi Pendidikan (Psikotes kesiapan masuk SD, tes IQ, tes minat dan bakat), Psikologi Industri & Organisasi (psikotes karyawan, asesmen center, head hunter), Hipnoterapi klinis, Psikoterapi, Program Pengembangan Diri Evaforia Academy, dan Holiday Camp anak usia 4–15 tahun.',
+        ],
+        [
+            'q' => 'Bagaimana cara mendaftar dan menanyakan biaya konsultasi psikolog atau hipnoterapi di Bekasi?',
+            'a' => 'Anda dapat mengisi formulir pada halaman Informasi & Pendaftaran atau menghubungi admin resmi P2JAPSI via telepon/WhatsApp 081901122321 (serta No Admin (2) 081299984321). Admin akan menyampaikan ketersediaan jadwal dan rincian ketentuan administrasi/biaya layanan secara transparan sesuai kebutuhan sesi Anda.',
+        ],
+        [
+            'q' => 'Kapan jam operasional layanan P2JAPSI Bekasi?',
+            'a' => 'Jam pelayanan reguler P2JAPSI buka setiap hari Senin hingga Sabtu pukul 08.00 – 19.00 WIB, serta hari Minggu dengan perjanjian terlebih dahulu.',
+        ],
+        [
+            'q' => 'Apakah psikolog dan hipnoterapis di P2JAPSI memiliki izin praktik resmi?',
+            'a' => 'Ya. Seluruh psikolog P2JAPSI memiliki izin praktik resmi (SIPP dan STR.PK aktif), dan praktisi hipnoterapi kami tersertifikasi resmi oleh PRAHIPTI sehingga pendampingan berlangsung aman, etis, dan profesional.',
+        ],
+    ];
 @endphp
+
+@include('partials.faq-schema', ['faqs' => $homeFaqs])
 
 <!-- 1. Hero Section (Two-Side Organic Split Layout) -->
 <section class="p2-hero">
@@ -698,6 +726,91 @@
                         <span>Jelajahi Pasangan/Keluarga</span>
                         <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
                     </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8b. Artikel & Edukasi Psikologi Terbaru -->
+<section class="p2-section p2-surface-white" id="artikel-terbaru">
+    <div class="container">
+        <div class="row justify-content-between align-items-end g-3 mb-5 reveal-up">
+            <div class="col-lg-7">
+                <span class="p2-pill-tag p2-pill-tag--green mb-3">Edukasi Kesehatan Mental</span>
+                <h2 class="p2-section-title mb-2">Artikel &amp; Wawasan Psikologi Terbaru</h2>
+                <p class="mb-0">
+                    Baca panduan tepercaya seputar pengasuhan emosi anak, kesehatan mental remaja dan dewasa, kepercayaan diri, hingga kesiapan karier.
+                </p>
+            </div>
+            <div class="col-lg-auto">
+                <a href="{{ route('artikel.index') }}" class="btn-p2-outline">
+                    <span>Semua Artikel Edukasi</span>
+                    <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @foreach ($homeArticles as $article)
+                <div class="col-md-6 col-lg-4 reveal-up">
+                    <article class="p2-media-card">
+                        <div class="p2-media-thumb">
+                            <img src="{{ $article['image'] }}" alt="{{ $article['image_alt'] }}" loading="lazy" decoding="async">
+                        </div>
+                        <div class="p2-media-body">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <span class="p2-pill-tag p2-pill-tag--{{ $article['tone'] }}" style="font-size: 0.75rem;">{{ $article['category'] }}</span>
+                                <span class="small text-muted">{{ $article['date'] }}</span>
+                            </div>
+                            <h3 class="h5 fw-bold mb-2">
+                                <a href="{{ route('artikel.' . $article['slug']) }}" class="text-dark text-decoration-none">{{ $article['title'] }}</a>
+                            </h3>
+                            <p class="small mb-4 flex-grow-1">{{ $article['summary'] }}</p>
+                            <a href="{{ route('artikel.' . $article['slug']) }}" class="font-display fw-bold text-decoration-none d-inline-flex align-items-center gap-2">
+                                <span>Baca Selengkapnya</span>
+                                <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- 8c. Pertanyaan Umum & Area Layanan Bekasi (FAQ) -->
+<section class="p2-section p2-surface-soft-blue" id="faq-p2japsi">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 reveal-up">
+                <div class="text-center mb-5">
+                    <span class="p2-pill-tag mb-3">Pertanyaan Umum (FAQ)</span>
+                    <h2 class="p2-section-title mb-2">Informasi Layanan Psikolog &amp; Hipnoterapi di Bekasi</h2>
+                    <p class="mb-0">
+                        Temukan jawaban cepat seputar lokasi praktik di Harapan Indah, pilihan layanan psikotes, jadwal, serta cara pendaftaran konsultasi di P2JAPSI.
+                    </p>
+                </div>
+
+                <div class="accordion p2-accordion" id="faqBerandaP2japsi">
+                    @foreach ($homeFaqs as $idx => $faq)
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button
+                                    class="accordion-button {{ $idx > 0 ? 'collapsed' : '' }}"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqBeranda{{ $idx }}"
+                                    aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}"
+                                    aria-controls="faqBeranda{{ $idx }}">
+                                    {{ $faq['q'] }}
+                                </button>
+                            </h3>
+                            <div id="faqBeranda{{ $idx }}" class="accordion-collapse collapse {{ $idx === 0 ? 'show' : '' }}" data-bs-parent="#faqBerandaP2japsi">
+                                <div class="accordion-body">{{ $faq['a'] }}</div>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
