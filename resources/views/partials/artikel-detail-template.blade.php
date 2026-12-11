@@ -11,33 +11,45 @@
 
 @section('title', $article['title'] . ' | Artikel Edukasi P2JAPSI')
 @section('meta_description', $article['summary'])
+@section('meta_keywords', implode(', ', [strtolower($article['category']), 'artikel psikologi', 'edukasi psikologi bekasi', 'psikolog bekasi', 'p2japsi']))
+@section('meta_author', $article['author'])
 @section('og_type', 'article')
 @section('og_image', $article['image'])
+@section('og_image_alt', $article['image_alt'])
+
+@push('meta')
+<meta property="article:published_time" content="{{ $article['date_iso'] }}">
+<meta property="article:section" content="{{ $article['category'] }}">
+@endpush
+
+@php
+    $articleSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => $article['title'],
+        'description' => $article['summary'],
+        'image' => $article['image'],
+        'datePublished' => $article['date_iso'],
+        'inLanguage' => 'id-ID',
+        'articleSection' => $article['category'],
+        'isBasedOn' => $article['source_url'],
+        'author' => [
+            '@type' => 'Person',
+            'name' => $article['author'],
+        ],
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => $article['publisher'],
+        ],
+        'mainEntityOfPage' => [
+            '@type' => 'WebPage',
+            '@id' => url()->current(),
+        ],
+    ];
+@endphp
 
 @push('schema')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "Article",
-    "headline": "{{ $article['title'] }}",
-    "description": "{{ $article['summary'] }}",
-    "image": "{{ $article['image'] }}",
-    "datePublished": "{{ $article['date_iso'] }}",
-    "isBasedOn": "{{ $article['source_url'] }}",
-    "author": {
-        "@@type": "Person",
-        "name": "{{ $article['author'] }}"
-    },
-    "publisher": {
-        "@@type": "Organization",
-        "name": "{{ $article['publisher'] }}"
-    },
-    "mainEntityOfPage": {
-        "@@type": "WebPage",
-        "@@id": "{{ url()->current() }}"
-    }
-}
-</script>
+<script type="application/ld+json">{!! json_encode($articleSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endpush
 
 @section('content')
