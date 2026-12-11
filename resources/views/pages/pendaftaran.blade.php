@@ -70,7 +70,28 @@
         'Kelas Mahir Alat Tes Psikologi',
         'Psikologi Industri & Organisasi (Perusahaan / HRD)',
     ];
+
+    $registrationFaqs = [
+        [
+            'q' => 'Bagaimana cara mengetahui biaya konsultasi psikolog, psikotes, dan hipnoterapi di P2JAPSI Bekasi?',
+            'a' => 'Informasi rincian biaya konsultasi psikolog Bekasi, psikotes (IQ, kesiapan masuk SD, minat bakat), maupun biaya hipnoterapi di P2JAPSI disesuaikan dengan jenis layanan dan kebutuhan sesi. Admin kami akan menginformasikan ketentuan administrasi secara jelas dan transparan melalui WhatsApp 081901122321 sebelum konfirmasi janji temu.',
+        ],
+        [
+            'q' => 'Apakah perlu membuat janji temu terlebih dahulu sebelum datang ke P2JAPSI?',
+            'a' => 'Ya, penjadwalan konsultasi dan psikotes dilakukan melalui konfirmasi terlebih dahulu agar psikolog atau hipnoterapis dapat menyiapkan waktu sesi yang nyaman dan privat untuk Anda. Layanan reguler buka Senin – Sabtu pukul 08.00 – 19.00 WIB, serta Minggu dengan perjanjian.',
+        ],
+        [
+            'q' => 'Apakah kerahasiaan data dan keluhan saat mendaftar dijamin aman?',
+            'a' => 'Tentu. Formulir persiapan pendaftaran di halaman ini hanya menyusun pesan ke WhatsApp resmi P2JAPSI tanpa menyimpan data pribadi di situs web, dan seluruh isi sesi konsultasi dilindungi kode etik profesi psikologi.',
+        ],
+        [
+            'q' => 'Apakah P2JAPSI melayani pendaftaran kolektif untuk sekolah dan perusahaan?',
+            'a' => 'Ya. Sekolah maupun tim HRD perusahaan dapat mendaftarkan layanan psikotes massal, asesmen center, head hunter, atau program psikoedukasi dengan menghubungi admin P2JAPSI melalui formulir ini maupun WhatsApp 081901122321.',
+        ],
+    ];
 @endphp
+
+@include('partials.faq-schema', ['faqs' => $registrationFaqs])
 
 <section class="p2-page-hero">
     <div class="container">
@@ -282,6 +303,42 @@
                             </button>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Informasi Pendaftaran & Ketentuan Administrasi -->
+<section class="p2-section p2-surface-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 reveal-up">
+                <div class="text-center mb-5">
+                    <span class="p2-pill-tag mb-3">FAQ Pendaftaran</span>
+                    <h2 class="p2-section-title mb-2">Pertanyaan Seputar Jadwal, Alur, &amp; Biaya Konsultasi</h2>
+                    <p class="mb-0">Penjelasan singkat sebelum Anda menjadwalkan sesi bersama psikolog maupun hipnoterapis P2JAPSI di Harapan Indah, Bekasi.</p>
+                </div>
+
+                <div class="accordion p2-accordion" id="faqPendaftaranP2japsi">
+                    @foreach ($registrationFaqs as $idx => $faq)
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button
+                                    class="accordion-button {{ $idx > 0 ? 'collapsed' : '' }}"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqDaftar{{ $idx }}"
+                                    aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}"
+                                    aria-controls="faqDaftar{{ $idx }}">
+                                    {{ $faq['q'] }}
+                                </button>
+                            </h3>
+                            <div id="faqDaftar{{ $idx }}" class="accordion-collapse collapse {{ $idx === 0 ? 'show' : '' }}" data-bs-parent="#faqPendaftaranP2japsi">
+                                <div class="accordion-body">{{ $faq['a'] }}</div>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
