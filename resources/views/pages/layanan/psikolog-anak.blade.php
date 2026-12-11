@@ -3,6 +3,8 @@
 @section('title', 'Psikolog Anak Bekasi | P2JAPSI – Layanan Jasa Psikologi')
 @section('meta_description', 'Layanan Psikolog Anak di P2JAPSI Harapan Indah, Bekasi. Mendampingi tumbuh kembang anak, emosi, perilaku, kesulitan belajar, anak berkebutuhan khusus, dan pola asuh orang tua.')
 @section('meta_keywords', 'psikolog anak bekasi, konsultasi psikolog anak, tumbuh kembang anak bekasi, psikolog harapan indah, praktek psikolog terdekat')
+@section('og_image', asset('assets/images/layanan-anak-remaja.webp'))
+@section('og_image_alt', 'Layanan Konsultasi Psikolog Anak P2JAPSI Harapan Indah, Bekasi')
 
 @section('content')
 @php
@@ -62,6 +64,15 @@
     ];
 @endphp
 
+@include('partials.service-schema', [
+    'name' => 'Layanan Psikolog Anak P2JAPSI Bekasi',
+    'description' => 'Konsultasi psikologi anak, tumbuh kembang, pendampingan ABK, asesmen kesiapan sekolah, dan pola asuh orang tua di Harapan Indah, Bekasi.',
+    'serviceType' => 'Psikolog Anak',
+    'image' => asset('assets/images/layanan-anak-remaja.webp'),
+    'audience' => 'Anak dan Orang Tua',
+])
+@include('partials.faq-schema', ['faqs' => $faqs])
+
 <section class="p2-page-hero">
     <div class="container">
         @include('partials.breadcrumb', [
@@ -91,7 +102,9 @@
                 <div class="p2-hero-photo-frame">
                     <img
                         src="{{ asset('assets/images/layanan-anak-remaja.webp') }}"
-                        alt="Psikolog Anak berinteraksi hangat bersama anak dan orang tua dalam ruang konsultasi yang nyaman">
+                        alt="Psikolog Anak berinteraksi hangat bersama anak dan orang tua dalam ruang konsultasi yang nyaman"
+                        fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
         </div>
