@@ -3,6 +3,8 @@
 @section('title', 'Psikologi Pendidikan & Psikotes Bekasi | P2JAPSI')
 @section('meta_description', 'Layanan psikotes Bekasi, tes IQ Bekasi, tes minat bakat Bekasi, dan kesiapan masuk SD di P2JAPSI Harapan Indah untuk siswa, orang tua, guru, serta kerja sama sekolah.')
 @section('meta_keywords', 'tes iq bekasi, tes minat bakat bekasi, psikotes bekasi, psikotes terdekat, klinik psikologi di bekasi')
+@section('og_image', asset('assets/images/layanan-pendidikan.webp'))
+@section('og_image_alt', 'Layanan Psikologi Pendidikan, Tes IQ, dan Minat Bakat P2JAPSI Bekasi')
 
 @section('content')
 @php
@@ -53,6 +55,15 @@
     ];
 @endphp
 
+@include('partials.service-schema', [
+    'name' => 'Layanan Psikologi Pendidikan & Psikotes P2JAPSI Bekasi',
+    'description' => 'Psikotes kesiapan masuk SD, tes inteligensi/IQ, asesmen minat bakat siswa, konsultasi pendidikan, dan kemitraan sekolah di Bekasi.',
+    'serviceType' => 'Psikologi Pendidikan dan Psikotes',
+    'image' => asset('assets/images/layanan-pendidikan.webp'),
+    'audience' => 'Siswa, Orang Tua, dan Institusi Pendidikan',
+])
+@include('partials.faq-schema', ['faqs' => $faqs])
+
 <section class="p2-page-hero">
     <div class="container">
         @include('partials.breadcrumb', [
@@ -86,7 +97,9 @@
                 <div class="p2-hero-photo-frame">
                     <img
                         src="{{ asset('assets/images/layanan-pendidikan.webp') }}"
-                        alt="Siswa mengikuti sesi asesmen dan pendampingan psikologi pendidikan">
+                        alt="Siswa mengikuti sesi asesmen dan pendampingan psikologi pendidikan"
+                        fetchpriority="high"
+                        decoding="async">
                 </div>
             </div>
         </div>
