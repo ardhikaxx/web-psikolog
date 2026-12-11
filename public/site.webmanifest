@@ -1,0 +1,17 @@
+{
+    "name": "P2JAPSI – Layanan Jasa Psikologi Bekasi",
+    "short_name": "P2JAPSI",
+    "description": "Klinik dan konsultan layanan jasa psikologi di Harapan Indah, Bekasi: psikolog anak, remaja, dewasa, pasangan, psikotes, hipnoterapi, dan Evaforia Academy.",
+    "lang": "id-ID",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#FAF6EF",
+    "theme_color": "#1E7FC3",
+    "icons": [
+        {
+            "src": "/assets/favicon-p2japsi.png",
+            "sizes": "256x256",
+            "type": "image/png"
+        }
+    ]
+}
