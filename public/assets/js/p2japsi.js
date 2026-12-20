@@ -1065,7 +1065,7 @@
             return;
         }
 
-        const buttons = document.querySelectorAll('.btn-p2-primary, .btn-p2-warm, .btn-p2-green, .p2-nav-cta');
+        const buttons = document.querySelectorAll('.btn-p2-primary, .btn-p2-warm, .btn-p2-green, .btn-p2-wa, .p2-nav-cta');
         buttons.forEach((btn) => {
             const xTo = window.gsap.quickTo(btn, 'x', { duration: 0.28, ease: 'power2.out' });
             const yTo = window.gsap.quickTo(btn, 'y', { duration: 0.28, ease: 'power2.out' });
@@ -1307,8 +1307,47 @@
         scheduleNext(COLLAPSED_MS, true);
     }
 
+    function initIntroVideoPlayers() {
+        const players = document.querySelectorAll('[data-intro-video-player]');
+        if (!players.length) {
+            return;
+        }
+
+        players.forEach((player) => {
+            if (player.dataset.introVideoBound === '1') {
+                return;
+            }
+            const video = player.querySelector('video');
+            const trigger = player.querySelector('[data-intro-video-trigger]');
+            if (!video || !trigger) {
+                return;
+            }
+
+            player.dataset.introVideoBound = '1';
+
+            trigger.addEventListener('click', () => {
+                player.classList.add('is-playing');
+                const playPromise = video.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        video.focus();
+                    });
+                }
+            });
+
+            video.addEventListener('play', () => {
+                player.classList.add('is-playing');
+            });
+
+            video.addEventListener('ended', () => {
+                player.classList.remove('is-playing');
+                video.currentTime = 0;
+            });
+        });
+    }
+
     function initButtonRipples() {
-        const selector = '.btn-p2-primary, .btn-p2-warm, .btn-p2-outline, .btn-p2-green, .p2-nav-cta, .p2-filter-btn';
+        const selector = '.btn-p2-primary, .btn-p2-warm, .btn-p2-outline, .btn-p2-green, .btn-p2-wa, .p2-nav-cta, .p2-filter-btn';
         document.addEventListener('pointerdown', (event) => {
             const target = event.target.closest(selector);
             if (!target) {
@@ -1337,6 +1376,7 @@
         initPsikologFilter();
         initTeamCarousel();
         initFloatingWhatsApp();
+        initIntroVideoPlayers();
         initButtonRipples();
         initCopyToClipboard();
         initGsapExperience();
