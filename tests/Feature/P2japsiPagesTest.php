@@ -315,3 +315,69 @@ test('pengembangan diri uses cheerful dedicated image and holiday camp service i
         ->assertStatus(200)
         ->assertSee('Holiday Camp (Kegiatan Liburan Anak Usia 4–15 Tahun)');
 });
+
+test('beranda renders inline whatsapp cta sections above layanan unggulan, founder, and mengapa p2japsi', function () {
+    $response = $this->get('/');
+
+    $response->assertOk()
+        ->assertSeeInOrder([
+            'id="mengenal-p2japsi"',
+            'id="cta-wa-layanan"',
+            'https://wa.me/6281901122321?text=',
+            'Chat WhatsApp Sekarang',
+            'Layanan Unggulan untuk Setiap Kebutuhan',
+            'id="cta-wa-founder"',
+            'https://wa.me/6281901122321?text=',
+            'Tanya via WhatsApp',
+            'Founder P2JAPSI – Layanan Jasa Psikologi',
+            'id="tim-psikolog-beranda"',
+            'id="cta-wa-mengapa"',
+            'https://wa.me/6281901122321?text=',
+            'Jadwalkan via WhatsApp',
+            'Mengapa P2JAPSI',
+        ], false)
+        ->assertDontSee('wa.me/6281299984321', false);
+
+    expect(substr_count((string) $response->getContent(), 'class="p2-wa-cta-card'))->toBe(3);
+});
+
+test('beranda renders compressed 9:16 intro video section above mengenal p2japsi with poster and schema', function () {
+    expect(file_exists(public_path('assets/videos/video-pembuka.mp4')))->toBeTrue();
+    expect(file_exists(public_path('assets/videos/video-pembuka-poster.webp')))->toBeTrue();
+    expect(filesize(public_path('assets/videos/video-pembuka.mp4')))->toBeLessThan(15 * 1024 * 1024);
+
+    $response = $this->get('/');
+
+    $response->assertOk()
+        ->assertSeeInOrder([
+            'data-marquee',
+            'id="video-pembuka"',
+            'assets/videos/video-pembuka-poster.webp',
+            'assets/videos/video-pembuka.mp4',
+            'id="mengenal-p2japsi"',
+        ], false)
+        ->assertSee('preload="none"', false)
+        ->assertSee('playsinline', false)
+        ->assertSee('"@type": "VideoObject"', false);
+});
+
+test('layout appends cache-busting versions to assets and beranda includes resilient inline component styles', function () {
+    $response = $this->get('/');
+    $html = (string) $response->getContent();
+
+    $response->assertOk()
+        ->assertSeeInOrder([
+            'assets/css/p2japsi.css?v=',
+            '.p2-video-frame',
+            '.p2-wa-cta-card',
+            '<!-- Google tag (gtag.js) -->',
+            '</head>',
+        ], false)
+        ->assertSee('assets/js/p2japsi.js?v=', false)
+        ->assertDontSee('class="p2-wa-cta-card p2-wa-cta-card--green reveal-up"', false)
+        ->assertDontSee('class="p2-wa-cta-card p2-wa-cta-card--blue reveal-up"', false)
+        ->assertDontSee('class="p2-wa-cta-card p2-wa-cta-card--warm reveal-up"', false);
+
+    expect($html)->toMatch('/assets\/css\/p2japsi\.css\?v=\d+/');
+    expect($html)->toMatch('/assets\/js\/p2japsi\.js\?v=\d+/');
+});
