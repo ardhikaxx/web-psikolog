@@ -365,8 +365,11 @@
     </div>
 </section>
 
+<!-- 2c. Video Pembuka P2JAPSI (9:16) -->
+@include('partials.video-pembuka')
+
 <!-- 3. Mengenal Lebih Dekat P2JAPSI (Pinned Split-Scroll Storytelling) -->
-<section class="p2-section p2-surface-white" id="mengenal-p2japsi">
+<section class="p2-section p2-surface-white pb-5" id="mengenal-p2japsi">
     <div class="container">
         <div class="row g-5 align-items-start" data-pin-container>
             <div class="col-lg-5" data-pin-content>
@@ -441,6 +444,17 @@
     </div>
 </section>
 
+<!-- CTA WhatsApp sebelum Layanan Unggulan -->
+@include('partials.cta-whatsapp', [
+    'id' => 'cta-wa-layanan',
+    'surface' => 'white',
+    'tone' => 'green',
+    'title' => 'Butuh Saran Layanan Psikologi yang Paling Tepat?',
+    'text' => 'Ceritakan kebutuhan Anda atau keluarga secara singkat. Admin P2JAPSI siap membantu mengarahkan layanan serta jadwal konsultasi yang paling sesuai.',
+    'buttonText' => 'Chat WhatsApp Sekarang',
+    'waMessage' => 'Halo Admin P2JAPSI, saya ingin berkonsultasi untuk memilih layanan psikologi yang sesuai dengan kebutuhan saya.',
+])
+
 <!-- Dynamic Wave Transition White -> Cream -->
 <div class="p2-wave-divider p2-wave-divider--to-cream" data-wave-divider aria-hidden="true">
     <svg viewBox="0 0 1440 56" preserveAspectRatio="none">
@@ -449,7 +463,7 @@
 </div>
 
 <!-- 4. Layanan Unggulan -->
-<section class="p2-section p2-surface-cream">
+<section class="p2-section p2-surface-cream pb-5">
     <div class="container">
         <div class="row justify-content-between align-items-end g-3 mb-5 reveal-up">
             <div class="col-lg-7">
@@ -488,6 +502,17 @@
         </div>
     </div>
 </section>
+
+<!-- CTA WhatsApp sebelum Founder P2JAPSI -->
+@include('partials.cta-whatsapp', [
+    'id' => 'cta-wa-founder',
+    'surface' => 'cream',
+    'tone' => 'blue',
+    'title' => 'Ingin Tanya Jadwal & Biaya Layanan P2JAPSI?',
+    'text' => 'Dapatkan informasi ketersediaan jadwal konsultasi, psikotes, hipnoterapi, hingga kelas pengembangan diri langsung bersama admin resmi kami.',
+    'buttonText' => 'Tanya via WhatsApp',
+    'waMessage' => 'Halo Admin P2JAPSI, saya ingin menanyakan informasi jadwal dan biaya layanan psikologi di P2JAPSI.',
+])
 
 <!-- 5. Section Khusus Founder -->
 <section class="p2-section p2-surface-white">
@@ -537,7 +562,7 @@
 </section>
 
 <!-- 6. Tim Psikolog P2JAPSI -->
-<section class="p2-section p2-surface-cream" id="tim-psikolog-beranda">
+<section class="p2-section p2-surface-cream pb-5" id="tim-psikolog-beranda">
     <div class="container">
         <div class="row justify-content-between align-items-end g-3 mb-5 reveal-up">
             <div class="col-lg-7">
@@ -596,6 +621,17 @@
         </div>
     </div>
 </section>
+
+<!-- CTA WhatsApp sebelum Mengapa P2JAPSI -->
+@include('partials.cta-whatsapp', [
+    'id' => 'cta-wa-mengapa',
+    'surface' => 'cream',
+    'tone' => 'warm',
+    'title' => 'Sudah Menemukan Psikolog atau Hipnoterapis Pilihan Anda?',
+    'text' => 'Hubungi admin P2JAPSI melalui WhatsApp untuk mengecek jadwal praktik psikolog pilihan Anda dan mengatur sesi konsultasi.',
+    'buttonText' => 'Jadwalkan via WhatsApp',
+    'waMessage' => 'Halo Admin P2JAPSI, saya ingin menanyakan jadwal praktik psikolog atau hipnoterapis untuk sesi konsultasi.',
+])
 
 <!-- Dynamic Wave Transition Cream -> Soft Blue -->
 <div class="p2-wave-divider p2-wave-divider--cream-to-blue" data-wave-divider aria-hidden="true">
