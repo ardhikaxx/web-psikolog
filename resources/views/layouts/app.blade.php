@@ -9,6 +9,17 @@
     $pageRobots = trim((string) $__env->yieldContent('meta_robots')) ?: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     $pageAuthor = trim((string) $__env->yieldContent('meta_author')) ?: 'P2JAPSI – Layanan Jasa Psikologi';
     $canonicalUrl = url()->current();
+    $documentRoot = isset($_SERVER['DOCUMENT_ROOT']) ? rtrim((string) $_SERVER['DOCUMENT_ROOT'], '/\\') : '';
+    $cssFile = public_path('assets/css/p2japsi.css');
+    if (! is_file($cssFile) && $documentRoot !== '') {
+        $cssFile = $documentRoot . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'p2japsi.css';
+    }
+    $jsFile = public_path('assets/js/p2japsi.js');
+    if (! is_file($jsFile) && $documentRoot !== '') {
+        $jsFile = $documentRoot . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'js' . DIRECTORY_SEPARATOR . 'p2japsi.js';
+    }
+    $cssVersion = is_file($cssFile) ? (string) filemtime($cssFile) : '20261220-2';
+    $jsVersion = is_file($jsFile) ? (string) filemtime($jsFile) : '20261220-2';
 
     $baseKeywords = 'psikolog, psikolog bekasi, psikolog di bekasi, psikolog harapan indah, psikolog terdekat, konsultasi psikolog bekasi, konsultasi psikolog di bekasi, konsultasi psikologi bekasi, konsultasi psikolog terdekat, konsul psikolog terdekat, konseling psikologi terdekat, klinik psikologi di bekasi, klinik psikolog bekasi, klinik psikologi terdekat, praktek psikolog terdekat, layanan psikolog terdekat, alamat psikolog terdekat, kantor psikolog terdekat, tempat psikolog terdekat, info psikolog terdekat, psikolog anak bekasi, psikolog keluarga bekasi, konsultasi pasangan bekasi, tes iq bekasi, tes minat bakat bekasi, psikotes bekasi, psikotes terdekat, hipnoterapi bekasi, hipnoterapi di bekasi, hipnoterapi harapan indah, hipnoterapi terdekat, hypnotherapy bekasi, hypnotherapy di bekasi, klinik hipnoterapi bekasi, biaya psikolog bekasi, biaya konsultasi psikolog di bekasi, harga psikolog di bekasi, biaya hipnoterapi bekasi, dokter psikolog bekasi, dokter psikolog di bekasi, dr psikolog di bekasi, dr psikolog terdekat, dokter psikologi terdekat, dokter psikolog terdekat, rumah sakit psikolog terdekat, evaforia academy, holiday camp bekasi, holiday camp anak, p2japsi';
     $pageKeywords = trim((string) $__env->yieldContent('meta_keywords'));
@@ -181,11 +192,22 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
     <!-- Custom P2JAPSI Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('assets/css/p2japsi.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/p2japsi.css') }}?v={{ $cssVersion }}">
+    @stack('styles')
 
     <!-- Organization & Website Schema Markup (JSON-LD) -->
     <script type="application/ld+json">{!! json_encode($globalSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @stack('schema')
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-653803056"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-653803056');
+    </script>
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -217,7 +239,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
 
     <!-- Custom P2JAPSI Scripts -->
-    <script src="{{ asset('assets/js/p2japsi.js') }}" defer></script>
+    <script src="{{ asset('assets/js/p2japsi.js') }}?v={{ $jsVersion }}" defer></script>
     @stack('scripts')
 </body>
 </html>
